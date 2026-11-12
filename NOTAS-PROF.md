@@ -1,12 +1,13 @@
 # HTML
 
+### PONTOS POSITIVOS
+
 - O conteúdo está bem estruturado, ficou ótimo.
 - Ótimo uso de tag section.
 - Ótimo uso de hierarquia e títulos.
 - Vejo bastante classes, lembra de não usar tudo com tailwind depois, a ideia é que pratiquem o CSS depois.
 
-
-## SUGESTÕES DE MELHORIAS
+### SUGESTÕES DE MELHORIAS
 
 - Na meta tag de keyworks da página é ideal que ela possua palavras que representem o site, no seu caso seria da barbearia.
 
@@ -25,3 +26,29 @@
 - Lembrar que comentários em arquivos HTML não são identificados com //
 
 - Bora completar essas páginas. Poderia existir um footer e outras páginas além dessa. Lembra de praticar, usa a IA para dúvidas.
+
+
+
+# CSS
+
+### PONTOS POSITIVOS
+
+- Variáveis CSS bem organizadas
+- Uso flexbox e grid
+- Responsividade com media query muito boa
+- Ótimo uso de pseudo classes e customização de checkbox
+- Usou pseudo-elementos
+- Usou alguns elementos de animaçõa e transição
+- Inclui documentações e códigos bem organizados.
+
+
+### SUGESTÕES DE MELHORIAS
+
+- Tomar cuidado com as media query, às vezes ter muitos breakpoints de tamanho de tela pode ficar complexo demais. Estabelece alguns pontos padrão que fazem real diferença no uso, por exemplo, tamanho para mobile, tablet e desktop.
+
+- Tem fontes sendo declaradas mas não importadas.
+
+- Alguns seletores ficaram extensos e difíceis de ler e manter (exemplo: #container-agendamento[data-passo-atual="1"] #passo-2, #container-agendamento[data-passo-atual="1"] #passo-3 ...).
+Tente utilizar CSS nesting para reduzir o código. Também é bastante válido reduzir usando classes para componentes com estilo comum ao invés de ID.
+
+- Identificar componentes e códigos CSS que podem ser reusados, já que ficou bastante longo (por exemplo, css de botao há muito estilo separado para cada botão existente, se você pesquisar por `botao` verá que há uma quantidade enorme de css apenas para botões). Alguns casos o CSS nesting pode ajudar a reduzir código. Também, padronizar um ou dois estilos de botão para o site ajuda a definir com clareza os estilos possíveis, e ajuda na manutenção.
