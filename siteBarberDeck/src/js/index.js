@@ -1,133 +1,69 @@
-// CONTROLADOR DA PÁGINA INICIAL E BUSCA DE BARBEARIAS (index.js)
-document.addEventListener('DOMContentLoaded', () => {
-    const formBusca = document.getElementById('form-busca-barbearias');
-    const inputNome = document.getElementById('nome-barbearia');
-    const inputCidade = document.getElementById('cidade-barbearia');
-    const avisoFiltro = document.getElementById('aviso-filtro-busca');
-    const textoResultado = document.getElementById('texto-resultado-busca');
-    const botaoLimpar = document.getElementById('botao-limpar-busca');
+document.addEventListener('DOMContentLoaded', async () => {
+    if (!await window.DadosBarberDeck.pronto) return;
+    const formulario = document.getElementById('form-busca-barbearias');
+    const campoNome = document.getElementById('nome-barbearia');
+    const campoCidade = document.getElementById('cidade-barbearia');
+    const aviso = document.getElementById('aviso-filtro-busca');
+    const resultado = document.getElementById('texto-resultado-busca');
+    const destaque = document.getElementById('grade-barbearias-destaque');
+    const novas = document.getElementById('grade-barbearias-novas');
+    const modelo = document.getElementById('modelo-cartao-barbearia');
 
-    const gradeDestaque = document.getElementById('grade-barbearias-destaque');
-    const secaoNovas = document.getElementById('barbearias-novas');
-    const divisorNovas = document.getElementById('divisor-barbearias-novas');
-    const gradeNovas = document.getElementById('grade-barbearias-novas');
+    const normalizar = (texto = '') => texto.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-    function criarCartaoBarbeariaHTML(barb) {
-        const classeStatus = barb.aberta ? 'aberto' : 'fechado';
-        const textoStatus = barb.aberta ? 'aberto' : 'fechado';
-        const notaFormatada = Number(barb.nota || 5.0).toFixed(1);
-        const qtdAval = barb.totalAvaliacoes || 0;
-        const imagem = barb.fotoCapa || '../images/imagem-topo-barber.jpg';
-
-        return `
-            <article class="cartao-barbearia" data-barbearia-id="${barb.id}">
-                <div class="container-imagem-cartao">
-                    <span class="selo-status ${classeStatus}">${textoStatus}</span>
-                    <img src="${imagem}" alt="Ambiente da ${barb.nome}">
-                </div>
-                <div class="informacoes-cartao">
-                    <h3>${barb.nome}</h3>
-                    <p class="localizacao">${barb.bairro}, ${barb.cidade}</p>
-                    <div class="rodape-cartao">
-                        <span class="avaliacao">⭐ ${notaFormatada} <small class="qtd-avaliacoes-cartao">(${qtdAval})</small></span>
-                        <a href="agendamento.html?barbearia=${barb.id}" class="botao-agendar">Agendar</a>
-                    </div>
-                </div>
-            </article>
-        `;
+    function criarCartao(barbearia) {
+        const cartao = modelo.content.firstElementChild.cloneNode(true);
+        cartao.dataset.barbeariaId = barbearia.id;
+        const status = cartao.querySelector('.selo-status');
+        status.classList.add(barbearia.aberta ? 'aberto' : 'fechado');
+        status.textContent = barbearia.aberta ? 'aberto' : 'fechado';
+        const imagem = cartao.querySelector('img');
+        imagem.src = barbearia.fotoCapa || '../images/imagem-topo-client.jpg';
+        imagem.alt = window.InterfaceBarberDeck.descreverImagem(imagem.src, barbearia.nome);
+        cartao.querySelector('h3').textContent = barbearia.nome;
+        cartao.querySelector('.localizacao').textContent = `${barbearia.bairro}, ${barbearia.cidade}`;
+        cartao.querySelector('.nota-cartao').textContent = `★ ${Number(barbearia.nota ?? 5).toFixed(1)}`;
+        cartao.querySelector('.qtd-avaliacoes-cartao').textContent = `(${barbearia.totalAvaliacoes || 0})`;
+        cartao.querySelector('a').href = `agendamento.html?barbearia=${barbearia.id}`;
+        return cartao;
     }
 
-    function renderizarVitrine(filtroNome = '', filtroCidade = '') {
-        if (!window.BarberDeckStore || !gradeDestaque || !gradeNovas) return;
-
-        const estado = window.BarberDeckStore.obterEstado();
-        const todas = estado.barbearias || [];
-
-        const termoNome = filtroNome.trim().toLowerCase();
-        const termoCidade = filtroCidade.trim().toLowerCase();
-        const temFiltro = Boolean(termoNome || termoCidade);
-
-        if (!temFiltro) {
-            if (avisoFiltro) avisoFiltro.hidden = true;
-            if (secaoNovas) secaoNovas.hidden = false;
-            if (divisorNovas) divisorNovas.hidden = false;
-
-            const destaques = todas.filter(b => b.destaque || !b.nova).slice(0, 3);
-            const novas = todas.filter(b => b.nova).slice(0, 3);
-
-            gradeDestaque.innerHTML = destaques.map(criarCartaoBarbeariaHTML).join('');
-            gradeNovas.innerHTML = novas.map(criarCartaoBarbeariaHTML).join('');
-            return;
-        }
-
-        const filtradas = todas.filter((barb) => {
-            const matchNome = !termoNome || barb.nome.toLowerCase().includes(termoNome) || (barb.descricao || '').toLowerCase().includes(termoNome);
-            const matchLocal = !termoCidade || barb.cidade.toLowerCase().includes(termoCidade) || barb.bairro.toLowerCase().includes(termoCidade);
-            return matchNome && matchLocal;
-        });
-
-        if (avisoFiltro && textoResultado) {
-            avisoFiltro.hidden = false;
-            textoResultado.textContent = filtradas.length > 0
-                ? `Encontrada(s) ${filtradas.length} barbearia(s) para sua pesquisa:`
-                : 'Nenhuma barbearia encontrada com esses termos.';
-        }
-
-        if (secaoNovas) secaoNovas.hidden = true;
-        if (divisorNovas) divisorNovas.hidden = true;
-
-        if (filtradas.length > 0) {
-            gradeDestaque.innerHTML = filtradas.map(criarCartaoBarbeariaHTML).join('');
-        } else {
-            gradeDestaque.innerHTML = `
-                <div class="estado-vazio-busca">
-                    <p>Não encontramos barbearias para os termos pesquisados.</p>
-                    <button type="button" class="botao-agendar" id="botao-ver-todas-vazio">Ver todas as barbearias</button>
-                </div>
-            `;
-            const btnVazio = document.getElementById('botao-ver-todas-vazio');
-            if (btnVazio) {
-                btnVazio.addEventListener('click', limparBusca);
-            }
+    function renderizarVitrine() {
+        const todas = window.DadosBarberDeck.obterEstado().barbearias;
+        const nome = normalizar(campoNome.value);
+        const cidade = normalizar(campoCidade.value);
+        const temFiltro = Boolean(nome || cidade);
+        aviso.hidden = !temFiltro;
+        document.getElementById('barbearias-novas').hidden = temFiltro;
+        document.getElementById('divisor-barbearias-novas').hidden = temFiltro;
+        const filtradas = temFiltro ? todas.filter((barbearia) =>
+            (!nome || normalizar(`${barbearia.nome} ${barbearia.descricao}`).includes(nome)) &&
+            (!cidade || normalizar(`${barbearia.cidade} ${barbearia.bairro}`).includes(cidade))
+        ) : todas.filter(barbearia => barbearia.destaque || !barbearia.nova).slice(0, 3);
+        destaque.replaceChildren(...filtradas.map(criarCartao));
+        novas.replaceChildren(...todas.filter(barbearia => barbearia.nova).slice(-3).reverse().map(criarCartao));
+        resultado.textContent = `Encontradas ${filtradas.length} barbearia(s) para sua pesquisa.`;
+        if (filtradas.length === 0) {
+            const vazio = document.createElement('div');
+            vazio.className = 'estado-vazio-busca';
+            vazio.innerHTML = '<p>Não encontramos barbearias para os termos pesquisados.</p><button type="button" class="botao botao-primario">Ver todas as barbearias</button>';
+            vazio.querySelector('button').addEventListener('click', limparBusca);
+            destaque.append(vazio);
         }
     }
 
     function limparBusca() {
-        if (inputNome) inputNome.value = '';
-        if (inputCidade) inputCidade.value = '';
-        renderizarVitrine('', '');
+        formulario.reset();
+        renderizarVitrine();
     }
 
-    if (formBusca) {
-        formBusca.addEventListener('submit', (evento) => {
-            evento.preventDefault();
-            renderizarVitrine(inputNome ? inputNome.value : '', inputCidade ? inputCidade.value : '');
-            const secaoDestaque = document.getElementById('barbearias-destaque');
-            if (secaoDestaque) {
-                secaoDestaque.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        });
-    }
-
-    if (inputNome) {
-        inputNome.addEventListener('input', () => {
-            renderizarVitrine(inputNome.value, inputCidade ? inputCidade.value : '');
-        });
-    }
-
-    if (inputCidade) {
-        inputCidade.addEventListener('input', () => {
-            renderizarVitrine(inputNome ? inputNome.value : '', inputCidade.value);
-        });
-    }
-
-    if (botaoLimpar) {
-        botaoLimpar.addEventListener('click', limparBusca);
-    }
-
-    window.addEventListener('barberdeck:estado-atualizado', () => {
-        renderizarVitrine(inputNome ? inputNome.value : '', inputCidade ? inputCidade.value : '');
+    formulario.addEventListener('submit', (evento) => {
+        evento.preventDefault();
+        renderizarVitrine();
+        document.getElementById('barbearias-destaque').scrollIntoView({ behavior: 'smooth' });
     });
-
+    formulario.addEventListener('input', renderizarVitrine);
+    document.getElementById('botao-limpar-busca').addEventListener('click', limparBusca);
+    window.addEventListener('barberdeck:estado-atualizado', renderizarVitrine);
     renderizarVitrine();
 });

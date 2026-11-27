@@ -7,7 +7,8 @@
     <meta name="keywords" content="barbearia, agendamento online, corte de cabelo, barba, gestão de barbearia, BarberDeck">
     <meta name="description" content="Encontre as melhores barbearias perto de você e agende seu corte ou barba online em segundos no BarberDeck.">
     <title>BarberDeck - Agendamento Inteligente para Barbearias</title>
-    <script src="../js/header-footer-component.js" defer></script>
+    <script src="../js/dados.js" defer></script>
+    <script src="../js/componentes.js" defer></script>
     <script src="../js/index.js" defer></script>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/header.css">
@@ -16,10 +17,12 @@
 </head>
 
 <body>
-    <barber-header></barber-header>
+    <a class="pular-conteudo" href="#conteudo-principal">Pular para o conteúdo</a>
+    <cabecalho-barberdeck></cabecalho-barberdeck>
 
     <!-- PÁGINA INICIAL PARA USUÁRIOS NÃO LOGADOS E CLIENTES -->
-    <main class="conteudo-principal">
+    <main class="conteudo-principal" id="conteudo-principal" tabindex="-1">
+        <noscript>Ative o JavaScript para pesquisar barbearias e testar os agendamentos.</noscript>
 
         <!-- Seção de Apresentação -->
         <section class="secao-apresentacao">
@@ -29,7 +32,7 @@
                 <p class="paragrafo-apresentacao-2">Encontre as melhores barbearias perto de você e agende em segundos, sem filas.</p>
             </div>
             <div class="imagem-apresentacao">
-                <img src="../images/imagem-topo-client.jpg" alt="Ambiente interno de barbearia moderna com cadeiras clássicas">
+                <img src="../images/imagem-topo-client.jpg" alt="Interior de barbearia com cadeiras de couro, espelhos e paredes de tijolos.">
             </div>
         </section>
 
@@ -45,10 +48,10 @@
                 </button>
             </form>
 
-            <!-- Barra de feedback quando há busca ativa -->
-            <div class="aviso-filtro-busca" id="aviso-filtro-busca" hidden>
+            <!-- Barra de mensagem quando há busca ativa -->
+            <div class="aviso-filtro-busca" id="aviso-filtro-busca" role="status" aria-live="polite" hidden>
                 <span id="texto-resultado-busca">Exibindo resultados da busca</span>
-                <button type="button" class="botao-limpar-busca" id="botao-limpar-busca">Limpar filtros</button>
+                <button type="button" class="botao botao-secundario botao-limpar-busca" id="botao-limpar-busca">Limpar filtros</button>
             </div>
         </section>
 
@@ -61,53 +64,7 @@
                 <p>As mais bem avaliadas do site</p>
             </div>
 
-            <div class="grade-cartoes" id="grade-barbearias-destaque">
-                <!-- Preenchido dinamicamente por index.js a partir do BarberDeckStore -->
-                <article class="cartao-barbearia">
-                    <div class="container-imagem-cartao">
-                        <span class="selo-status aberto">aberto</span>
-                        <img src="../images/imagem-topo-barber.jpg" alt="Fachada e interior da Barbearia Navalha de Ouro">
-                    </div>
-                    <div class="informacoes-cartao">
-                        <h3>Barbearia Navalha de Ouro</h3>
-                        <p class="localizacao">Centro, Erechim - RS</p>
-                        <div class="rodape-cartao">
-                            <span class="avaliacao">⭐ 4.9 <small class="qtd-avaliacoes-cartao">(128)</small></span>
-                            <a href="agendamento.html?barbearia=1" class="botao-agendar">Agendar</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="cartao-barbearia">
-                    <div class="container-imagem-cartao">
-                        <span class="selo-status fechado">fechado</span>
-                        <img src="../images/imagem-topo-client.jpg" alt="Interior da Barbearia Clássica">
-                    </div>
-                    <div class="informacoes-cartao">
-                        <h3>Barbearia Clássica</h3>
-                        <p class="localizacao">Centro, Erechim - RS</p>
-                        <div class="rodape-cartao">
-                            <span class="avaliacao">⭐ 4.8 <small class="qtd-avaliacoes-cartao">(94)</small></span>
-                            <a href="agendamento.html?barbearia=2" class="botao-agendar">Agendar</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="cartao-barbearia">
-                    <div class="container-imagem-cartao">
-                        <span class="selo-status aberto">aberto</span>
-                        <img src="../images/imagem-topo-barber.jpg" alt="Interior da Barbearia Dom Bigode">
-                    </div>
-                    <div class="informacoes-cartao">
-                        <h3>Barbearia Dom Bigode</h3>
-                        <p class="localizacao">Fátima, Erechim - RS</p>
-                        <div class="rodape-cartao">
-                            <span class="avaliacao">⭐ 5.0 <small class="qtd-avaliacoes-cartao">(67)</small></span>
-                            <a href="agendamento.html?barbearia=3" class="botao-agendar">Agendar</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
+            <div class="grade-cartoes" id="grade-barbearias-destaque"></div>
         </section>
 
         <hr id="divisor-barbearias-novas">
@@ -119,52 +76,7 @@
                 <p>Cadastradas no último mês</p>
             </div>
 
-            <div class="grade-cartoes" id="grade-barbearias-novas">
-                <article class="cartao-barbearia">
-                    <div class="container-imagem-cartao">
-                        <span class="selo-status aberto">aberto</span>
-                        <img src="../images/imagem-topo-client.jpg" alt="Interior da Deck Studio Barber">
-                    </div>
-                    <div class="informacoes-cartao">
-                        <h3>Deck Studio Barber</h3>
-                        <p class="localizacao">Três Vendas, Erechim - RS</p>
-                        <div class="rodape-cartao">
-                            <span class="avaliacao">⭐ 4.7 <small class="qtd-avaliacoes-cartao">(31)</small></span>
-                            <a href="agendamento.html?barbearia=4" class="botao-agendar">Agendar</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="cartao-barbearia">
-                    <div class="container-imagem-cartao">
-                        <span class="selo-status fechado">fechado</span>
-                        <img src="../images/imagem-topo-barber.jpg" alt="Interior da Confraria da Barba">
-                    </div>
-                    <div class="informacoes-cartao">
-                        <h3>Confraria da Barba</h3>
-                        <p class="localizacao">Centro, Passo Fundo - RS</p>
-                        <div class="rodape-cartao">
-                            <span class="avaliacao">⭐ 4.9 <small class="qtd-avaliacoes-cartao">(42)</small></span>
-                            <a href="agendamento.html?barbearia=5" class="botao-agendar">Agendar</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="cartao-barbearia">
-                    <div class="container-imagem-cartao">
-                        <span class="selo-status aberto">aberto</span>
-                        <img src="../images/imagem-topo-client.jpg" alt="Interior da Viking Barber Club">
-                    </div>
-                    <div class="informacoes-cartao">
-                        <h3>Viking Barber Club</h3>
-                        <p class="localizacao">Bela Vista, Erechim - RS</p>
-                        <div class="rodape-cartao">
-                            <span class="avaliacao">⭐ 4.6 <small class="qtd-avaliacoes-cartao">(19)</small></span>
-                            <a href="agendamento.html?barbearia=6" class="botao-agendar">Agendar</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
+            <div class="grade-cartoes" id="grade-barbearias-novas"></div>
         </section>
 
         <hr>
@@ -188,7 +100,7 @@
                     </div>
                     <div class="cartao-passo">
                         <h3>confirme</h3>
-                        <p>Receba a confirmação no WhatsApp e apareça na hora certa. Simples assim.</p>
+                        <p>Confira a confirmação na sua agenda e apareça na hora certa. Simples assim.</p>
                     </div>
                 </div>
             </div>
@@ -230,7 +142,7 @@
                                 <span>Agendamento online básico</span>
                             </li>
                         </ul>
-                        <button type="button" class="botao-plano">Teste Grátis 15 Dias</button>
+                        <a href="cadastro.html?perfil=barbearia&amp;plano=inicial" class="botao botao-secundario botao-plano">Teste Grátis 15 Dias</a>
                     </div>
 
                     <!-- PLANO 2 -->
@@ -264,7 +176,7 @@
                                 <span>Lembretes automáticos via WhatsApp</span>
                             </li>
                         </ul>
-                        <button type="button" class="botao-plano-secundario">Começar Agora</button>
+                        <a href="cadastro.html?perfil=barbearia&amp;plano=pro" class="botao botao-secundario botao-plano-secundario">Começar Agora</a>
                     </div>
 
                     <!-- PLANO 3 -->
@@ -297,16 +209,59 @@
                                 <span>Pagamento online integrado (PIX e Cartão)</span>
                             </li>
                         </ul>
-                        <button type="button" class="botao-plano-secundario">Assinar Plano Elite</button>
+                        <a href="cadastro.html?perfil=barbearia&amp;plano=elite" class="botao botao-secundario botao-plano-secundario">Assinar Plano Elite</a>
                     </div>
                     <p class="observacoes-planos">Cancele quando quiser. Todos os planos incluem configuração guiada e atualizações contínuas.</p>
                 </div>
             </div>
         </section>
 
-    </main>
 
-    <barber-footer></barber-footer>
+        <hr>
+        <section class="secao-perguntas" id="perguntas-frequentes" aria-labelledby="titulo-perguntas">
+            <div class="cabecalho-secao">
+                <h2 id="titulo-perguntas">Dúvidas frequentes</h2>
+                <p>Abra uma pergunta para saber mais.</p>
+            </div>
+            <details>
+                <summary>Como faço um agendamento?</summary>
+                <p>Encontre uma barbearia, clique em Agendar e escolha os serviços, o profissional, a data e o horário. Confira o resumo antes de confirmar.</p>
+            </details>
+            <details>
+                <summary>Posso editar ou cancelar meu horário?</summary>
+                <p>Sim. Acesse sua Agenda e use as ações do agendamento em aberto para alterar os dados ou cancelar. Você também pode avaliar os atendimentos concluídos.</p>
+            </details>
+            <details id="sobre-demonstracao">
+                <summary>Como funciona esta demonstração?</summary>
+                <p>Este é um projeto de estudo. Use o botão Entrar ou cadastre uma conta para testar os agendamentos e a gestão da barbearia. Assinaturas, pagamentos e envios de mensagens não realizam operações reais nesta versão.</p>
+            </details>
+            <details id="dados-demonstracao">
+                <summary>Onde meus dados ficam salvos?</summary>
+                <p>O JSON inicial fornece exemplos e as alterações ficam neste navegador. Elas continuam disponíveis ao recarregar a página, mas não são compartilhadas com outros dispositivos. Ao limpar os dados do site, os exemplos iniciais são restaurados.</p>
+            </details>
+        </section>
+
+    </main>
+    <!-- Um único modelo de cartão é preenchido com os dados de cada barbearia. -->
+    <template id="modelo-cartao-barbearia">
+        <article class="cartao-barbearia">
+            <div class="container-imagem-cartao">
+                <span class="selo-status"></span>
+                <img alt="" loading="lazy">
+            </div>
+            <div class="informacoes-cartao">
+                <h3></h3>
+                <p class="localizacao"></p>
+                <div class="rodape-cartao">
+                    <span class="avaliacao"><span class="nota-cartao"></span> <small class="qtd-avaliacoes-cartao"></small></span>
+                    <a class="botao botao-primario botao-agendar">Agendar</a>
+                </div>
+            </div>
+        </article>
+    </template>
+
+
+    <rodape-barberdeck></rodape-barberdeck>
 </body>
 
 </html>

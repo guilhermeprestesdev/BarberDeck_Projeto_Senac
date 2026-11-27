@@ -7,7 +7,8 @@
     <meta name="keywords" content="agendamento barbearia, escolher serviços, barbeiro, horário corte, BarberDeck">
     <meta name="description" content="Agende seus serviços, escolha o profissional, a data e o horário na barbearia.">
     <title>Agendamento - BarberDeck</title>
-    <script src="../js/header-footer-component.js" defer></script>
+    <script src="../js/dados.js" defer></script>
+    <script src="../js/componentes.js" defer></script>
     <script src="../js/agendamento.js" defer></script>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/header.css">
@@ -16,7 +17,8 @@
 </head>
 
 <body>
-    <barber-header></barber-header>
+    <a class="pular-conteudo" href="#container-agendamento">Pular para o conteúdo</a>
+    <cabecalho-barberdeck></cabecalho-barberdeck>
 
     <!-- Navegação estrutural (Breadcrumb: Agendar > NomeBarbearia) -->
     <nav class="navegacao-estrutural" aria-label="Navegação estrutural">
@@ -29,7 +31,7 @@
     <section class="cabecalho-vitrine-agendamento" aria-label="Detalhes da barbearia">
         <div class="cartao-vitrine-agendamento">
             <figure class="foto-vitrine-agendamento">
-                <img src="../images/imagem-topo-barber.jpg" alt="Ambiente da barbearia" id="vitrine-foto-barbearia">
+                <img src="../images/imagem-topo-barber.jpg" alt="Computadores e celular exibindo um painel de agendamentos em uma barbearia." id="vitrine-foto-barbearia">
             </figure>
 
             <div class="info-vitrine-agendamento">
@@ -74,9 +76,10 @@
     </nav>
 
     <!-- Container Geral do Fluxo de Agendamento -->
-    <main id="container-agendamento" class="conteudo-principal" data-passo-atual="1">
+    <main id="container-agendamento" class="conteudo-principal fluxo-agendamento" data-passo-atual="1" tabindex="-1" hidden>
 
         <div id="coluna-etapas">
+            <p class="aviso-validacao-etapa" id="aviso-disponibilidade" role="status" aria-live="polite" hidden></p>
 
             <!-- PASSO 1: ESCOLHA OS SERVIÇOS -->
             <section id="passo-1" class="etapa-fluxo">
@@ -162,7 +165,7 @@
                 <!-- 2. Barbeiro Selecionado (Revelado a partir do Passo 2) -->
                 <section id="resumo-secao-barbeiro" class="resumo-barbeiro-selecionado" hidden>
                     <figure class="foto-barbeiro-resumo">
-                        <img id="resumo-foto-barbeiro" src="../images/imagem-topo-barber.jpg" alt="Foto do barbeiro selecionado" width="46" height="46">
+                        <img id="resumo-foto-barbeiro" src="../images/imagem-topo-barber.jpg" alt="Computadores e celular exibindo um painel de agendamentos em uma barbearia." width="46" height="46">
                     </figure>
                     <div class="dados-barbeiro-resumo">
                         <span id="resumo-nome-barbeiro">Lucas Ferreira</span>
@@ -195,14 +198,14 @@
 
             <!-- 5. Botões de Ação Únicos e Dinâmicos -->
             <div id="resumo-acoes" class="acoes-navegacao">
-                <button type="button" id="botao-acao-principal">PRÓXIMO PASSO</button>
-                <button type="button" id="botao-acao-secundaria">CANCELAR</button>
+                <button type="button" id="botao-acao-principal" class="botao botao-primario">PRÓXIMO PASSO</button>
+                <button type="button" id="botao-acao-secundaria" class="botao botao-secundario">CANCELAR</button>
             </div>
         </aside>
 
     </main>
 
-    <barber-footer></barber-footer>
+    <rodape-barberdeck></rodape-barberdeck>
 </body>
 
 </html>

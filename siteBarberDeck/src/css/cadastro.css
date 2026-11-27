@@ -9,8 +9,8 @@
 }
 
 .cartao-cadastro-etapas {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-card);
+    background-color: var(--fundo-superficie);
+    border: 1px solid var(--borda-cartao);
     border-radius: 22px;
     padding: 2rem 2.25rem;
     width: 100%;
@@ -37,22 +37,22 @@
     text-align: center;
     padding: 0.9rem 0.75rem;
     min-height: 104px;
-    background-color: var(--bg-surface-elevated);
-    border: 1.5px solid var(--border-card);
+    background-color: var(--fundo-elevado);
+    border: 1.5px solid var(--borda-cartao);
     border-radius: 16px;
     cursor: pointer;
     transition: all 0.2s ease;
-    color: var(--text-primary);
+    color: var(--texto-principal);
     font-family: inherit;
 }
 
 .cartao-perfil:hover {
-    border-color: var(--border-amber);
+    border-color: var(--borda-destaque);
 }
 
 .cartao-perfil.ativo {
-    border-color: var(--amber-primary);
-    background-color: var(--amber-tint);
+    border-color: var(--destaque-principal);
+    background-color: var(--fundo-destaque);
     box-shadow: 0 0 14px rgba(245, 158, 11, 0.22);
 }
 
@@ -77,12 +77,12 @@
 }
 
 .cartao-perfil.ativo .titulo-perfil {
-    color: var(--amber-primary);
+    color: var(--destaque-principal);
 }
 
 .descricao-perfil {
     font-size: 0.75rem;
-    color: var(--text-secondary);
+    color: var(--texto-secundario);
     line-height: 1.3;
 }
 
@@ -115,7 +115,7 @@
     content: '';
     width: 72px;
     height: 2px;
-    background-color: var(--border-card);
+    background-color: var(--borda-cartao);
     transition: background-color 0.25s ease;
 }
 
@@ -128,10 +128,10 @@
     content: counter(etapa-cadastro);
     width: 34px;
     height: 34px;
-    border-radius: var(--radius-full);
-    background-color: var(--bg-surface-elevated);
-    border: 2px solid var(--border-card);
-    color: var(--text-secondary);
+    border-radius: var(--raio-circular);
+    background-color: var(--fundo-elevado);
+    border: 2px solid var(--borda-cartao);
+    color: var(--texto-secundario);
     font-size: 0.85rem;
     font-weight: 700;
     display: inline-flex;
@@ -147,25 +147,25 @@
     transform: translateX(-50%);
     font-size: 0.72rem;
     font-weight: 600;
-    color: var(--text-muted);
+    color: var(--texto-suave);
     white-space: nowrap;
 }
 
 .item-passo-cadastro.ativo::before,
 .item-passo-cadastro.concluido::before {
-    background-color: var(--amber-primary);
-    border-color: var(--amber-primary);
-    color: var(--text-dark);
-    box-shadow: var(--amber-glow);
+    background-color: var(--destaque-principal);
+    border-color: var(--destaque-principal);
+    color: var(--texto-escuro);
+    box-shadow: var(--brilho-destaque);
 }
 
 .item-passo-cadastro.ativo .rotulo-passo-cadastro,
 .item-passo-cadastro.concluido .rotulo-passo-cadastro {
-    color: var(--amber-primary);
+    color: var(--destaque-principal);
 }
 
 .item-passo-cadastro.concluido:not(:last-child)::after {
-    background-color: var(--amber-primary);
+    background-color: var(--destaque-principal);
 }
 
 /* ==========================================================================
@@ -189,20 +189,10 @@
 .titulo-etapa-cadastro {
     font-size: 0.9rem;
     font-weight: 700;
-    color: var(--amber-primary);
+    color: var(--destaque-principal);
     text-transform: uppercase;
     letter-spacing: 0.04em;
     margin-bottom: 0.75rem;
-}
-
-.linha-formulario {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-}
-
-.grupo-formulario.largura-total {
-    width: 100%;
 }
 
 /* Botões de Ação das Etapas */
@@ -214,26 +204,6 @@
     margin-top: 0.5rem;
 }
 
-.botao-passo-anterior {
-    background-color: var(--bg-surface-elevated);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-card);
-    border-radius: 12px;
-    padding: 0.8rem 1.4rem;
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    flex: 1;
-}
-
-.botao-passo-anterior:hover {
-    color: var(--text-primary);
-    border-color: var(--border-amber);
-    background-color: var(--amber-tint);
-}
-
 .acoes-cadastro .botao-criar-conta {
     margin-top: 0;
     flex: 1;
@@ -243,7 +213,7 @@
 /* ==========================================================================
    4. RESPONSIVIDADE
    ========================================================================== */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
     .pagina-cadastro {
         padding: 0.75rem 0.85rem 1.5rem;
         align-items: flex-start;
@@ -314,7 +284,6 @@
     }
 
     .linha-formulario {
-        grid-template-columns: 1fr 1fr;
         gap: 0.6rem;
     }
 

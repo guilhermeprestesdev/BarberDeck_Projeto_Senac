@@ -7,7 +7,8 @@
     <meta name="keywords" content="minha conta, editar perfil, configurações barbearia, BarberDeck">
     <meta name="description" content="Gerencie e edite os dados da sua conta de cliente ou da sua barbearia no BarberDeck.">
     <title>Editar Conta - BarberDeck</title>
-    <script src="../js/header-footer-component.js" defer></script>
+    <script src="../js/dados.js" defer></script>
+    <script src="../js/componentes.js" defer></script>
     <script src="../js/perfil.js" defer></script>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/header.css">
@@ -16,25 +17,12 @@
 </head>
 
 <body>
-    <barber-header></barber-header>
+    <a class="pular-conteudo" href="#container-pagina-perfil">Pular para o conteúdo</a>
+    <cabecalho-barberdeck></cabecalho-barberdeck>
 
-    <main class="conteudo-principal pagina-perfil" id="container-pagina-perfil" data-modo-perfil="cliente">
+    <main class="conteudo-principal pagina-perfil" id="container-pagina-perfil" data-modo-perfil="cliente" tabindex="-1" hidden>
 
         <!-- Barra de alternância rápida para testar os estados de sessão e do Header -->
-        <div class="barra-teste-modo" role="region" aria-label="Alternador de modo para testes">
-            <span class="rotulo-teste-modo">Visualização de teste (altera também o cabeçalho):</span>
-            <div class="botoes-teste-modo">
-                <button type="button" class="botao-modo-teste ativo" id="botao-perfil-modo-cliente" data-modo="cliente">
-                    Modo Cliente
-                </button>
-                <button type="button" class="botao-modo-teste" id="botao-perfil-modo-barbearia" data-modo="barbearia">
-                    Modo Barbearia
-                </button>
-                <button type="button" class="botao-modo-teste botao-modo-visitante" id="botao-perfil-modo-visitante" data-modo="visitante">
-                    Deslogar (Visitante)
-                </button>
-            </div>
-        </div>
 
         <!-- =====================================================================
              1. VISÃO DE EDIÇÃO DE CONTA — CLIENTE
@@ -52,15 +40,15 @@
                 <!-- COLUNA ESQUERDA: CARTÃO DE IDENTIDADE E FOTO DO CLIENTE -->
                 <aside class="cartao-resumo-perfil" aria-label="Identidade do cliente">
                     <div class="bloco-foto-cliente">
-                        <figure class="moldura-avatar-grande">
-                            <img src="../images/imagem-topo-client.jpg" alt="Foto de perfil do cliente" id="preview-foto-cliente">
+                        <figure class="moldura-retrato-grande">
+                            <img src="../images/imagem-topo-client.jpg" alt="Interior de barbearia com cadeiras de couro, espelhos e paredes de tijolos." id="previa-foto-cliente">
                         </figure>
 
-                        <label for="upload-foto-cliente" class="botao-trocar-foto">
+                        <label for="selecao-foto-cliente" class="botao-trocar-foto">
                             <img src="../icons/icon-editar.svg" alt="" aria-hidden="true">
                             <span>Alterar foto de perfil</span>
                         </label>
-                        <input type="file" id="upload-foto-cliente" accept="image/*" hidden>
+                        <input type="file" id="selecao-foto-cliente" accept="image/*" hidden>
                     </div>
 
                     <div class="dados-destaque-perfil">
@@ -81,7 +69,7 @@
                     </div>
 
                     <div class="acoes-rodape-perfil">
-                        <a href="agenda.html" class="botao-atalho-perfil">Ver Minha Agenda</a>
+                        <a href="agenda.html" class="botao botao-secundario botao-atalho-perfil">Ver Minha Agenda</a>
                         <button type="button" class="botao-sair-conta" id="botao-sair-cliente">
                             Sair da Conta
                         </button>
@@ -99,7 +87,7 @@
                         </header>
 
                         <form class="formulario-edicao-perfil" id="form-dados-cliente" novalidate>
-                            <p class="aviso-feedback-perfil" id="feedback-dados-cliente" hidden></p>
+                            <p class="aviso-mensagem-perfil" id="mensagem-dados-cliente" role="status" aria-live="polite" hidden></p>
 
                             <div class="grupo-formulario largura-total">
                                 <label for="perfil-cliente-nome">Nome Completo</label>
@@ -109,7 +97,7 @@
                             <div class="linha-formulario">
                                 <div class="grupo-formulario">
                                     <label for="perfil-cliente-whatsapp">WhatsApp</label>
-                                    <input type="tel" id="perfil-cliente-whatsapp" name="whatsapp" placeholder="Ex: (54) 99985-3855" required>
+                                    <input type="tel" id="perfil-cliente-whatsapp" name="whatsapp" placeholder="Ex: (54) 99985-3855" required data-mascara="telefone" maxlength="15" autocomplete="tel">
                                 </div>
                                 <div class="grupo-formulario">
                                     <label for="perfil-cliente-cidade">Cidade</label>
@@ -119,11 +107,11 @@
 
                             <div class="grupo-formulario largura-total">
                                 <label for="perfil-cliente-email">E-mail de Acesso</label>
-                                <input type="email" id="perfil-cliente-email" name="email" placeholder="Ex: joao.silva@email.com" required>
+                                <input type="email" id="perfil-cliente-email" name="email" placeholder="Ex: joao.silva@email.com" required autocomplete="email">
                             </div>
 
                             <div class="rodape-formulario-perfil">
-                                <button type="submit" class="botao-salvar-perfil">Salvar Alterações</button>
+                                <button type="submit" class="botao botao-primario botao-salvar-perfil">Salvar Alterações</button>
                             </div>
                         </form>
                     </article>
@@ -136,26 +124,26 @@
                         </header>
 
                         <form class="formulario-edicao-perfil" id="form-senha-cliente" novalidate>
-                            <p class="aviso-feedback-perfil" id="feedback-senha-cliente" hidden></p>
+                            <p class="aviso-mensagem-perfil" id="mensagem-senha-cliente" role="status" aria-live="polite" hidden></p>
 
                             <div class="grupo-formulario largura-total">
                                 <label for="cliente-senha-atual">Senha Atual</label>
-                                <input type="password" id="cliente-senha-atual" name="senha_atual" placeholder="Digite sua senha atual" required>
+                                <input type="password" id="cliente-senha-atual" name="senha_atual" placeholder="Digite sua senha atual" required autocomplete="current-password">
                             </div>
 
                             <div class="linha-formulario">
                                 <div class="grupo-formulario">
                                     <label for="cliente-nova-senha">Nova Senha</label>
-                                    <input type="password" id="cliente-nova-senha" name="nova_senha" placeholder="Mínimo 8 caracteres" required>
+                                    <input type="password" id="cliente-nova-senha" name="nova_senha" placeholder="Mínimo 8 caracteres" required autocomplete="new-password">
                                 </div>
                                 <div class="grupo-formulario">
                                     <label for="cliente-confirmar-nova-senha">Confirmar Nova Senha</label>
-                                    <input type="password" id="cliente-confirmar-nova-senha" name="confirmar_nova_senha" placeholder="Repita a nova senha" required>
+                                    <input type="password" id="cliente-confirmar-nova-senha" name="confirmar_nova_senha" placeholder="Repita a nova senha" required autocomplete="new-password">
                                 </div>
                             </div>
 
                             <div class="rodape-formulario-perfil">
-                                <button type="submit" class="botao-salvar-secundario">Atualizar Senha</button>
+                                <button type="submit" class="botao botao-secundario botao-salvar-secundario">Atualizar Senha</button>
                             </div>
                         </form>
                     </article>
@@ -179,23 +167,23 @@
                 <!-- COLUNA ESQUERDA: VITRINE, FOTOS E PLANO DA BARBEARIA -->
                 <aside class="cartao-resumo-perfil" aria-label="Vitrine e plano da barbearia">
                     <div class="capa-vitrine-barbearia">
-                        <img src="../images/imagem-topo-barber.jpg" alt="Foto de capa da barbearia" id="preview-capa-barbearia">
-                        <label for="upload-capa-barbearia" class="botao-trocar-capa" title="Alterar foto de capa da vitrine">
+                        <img src="../images/imagem-topo-barber.jpg" alt="Computadores e celular exibindo um painel de agendamentos em uma barbearia." id="previa-capa-barbearia">
+                        <label for="selecao-capa-barbearia" class="botao-trocar-capa" title="Alterar foto de capa da vitrine">
                             <img src="../icons/icon-editar.svg" alt="" aria-hidden="true">
                             <span>Trocar Capa</span>
                         </label>
-                        <input type="file" id="upload-capa-barbearia" accept="image/*" hidden>
+                        <input type="file" id="selecao-capa-barbearia" accept="image/*" hidden>
                     </div>
 
                     <div class="bloco-foto-barbearia">
-                        <figure class="moldura-avatar-grande avatar-sobreposto">
-                            <img src="../images/imagem-topo-barber.jpg" alt="Logo da barbearia" id="preview-foto-barbearia">
+                        <figure class="moldura-retrato-grande retrato-sobreposto">
+                            <img src="../images/imagem-topo-barber.jpg" alt="Computadores e celular exibindo um painel de agendamentos em uma barbearia." id="previa-foto-barbearia">
                         </figure>
-                        <label for="upload-foto-barbearia" class="botao-trocar-foto">
+                        <label for="selecao-foto-barbearia" class="botao-trocar-foto">
                             <img src="../icons/icon-editar.svg" alt="" aria-hidden="true">
                             <span>Alterar Logo / Foto</span>
                         </label>
-                        <input type="file" id="upload-foto-barbearia" accept="image/*" hidden>
+                        <input type="file" id="selecao-foto-barbearia" accept="image/*" hidden>
                     </div>
 
                     <div class="dados-destaque-perfil">
@@ -222,7 +210,7 @@
                     </div>
 
                     <div class="acoes-rodape-perfil">
-                        <a href="dashboard.html" class="botao-atalho-perfil">Ir para o Dashboard</a>
+                        <a href="dashboard.html" class="botao botao-secundario botao-atalho-perfil">Ir para o Painel</a>
                         <button type="button" class="botao-sair-conta" id="botao-sair-barbearia">
                             Sair da Conta
                         </button>
@@ -240,7 +228,7 @@
                         </header>
 
                         <form class="formulario-edicao-perfil" id="form-dados-barbearia" novalidate>
-                            <p class="aviso-feedback-perfil" id="feedback-dados-barbearia" hidden></p>
+                            <p class="aviso-mensagem-perfil" id="mensagem-dados-barbearia" role="status" aria-live="polite" hidden></p>
 
                             <div class="grupo-formulario largura-total">
                                 <label for="perfil-barbearia-nome">Nome da Barbearia (Nome Fantasia)</label>
@@ -250,17 +238,17 @@
                             <div class="linha-formulario">
                                 <div class="grupo-formulario">
                                     <label for="perfil-barbearia-cnpj">CNPJ</label>
-                                    <input type="text" id="perfil-barbearia-cnpj" name="cnpj" placeholder="Ex: 12.345.678/0001-90" required>
+                                    <input type="text" id="perfil-barbearia-cnpj" name="cnpj" placeholder="Ex: 12.345.678/0001-90" required data-mascara="cnpj" maxlength="18" inputmode="numeric">
                                 </div>
                                 <div class="grupo-formulario">
                                     <label for="perfil-barbearia-whatsapp">WhatsApp Comercial</label>
-                                    <input type="tel" id="perfil-barbearia-whatsapp" name="whatsapp" placeholder="Ex: (54) 99985-3855" required>
+                                    <input type="tel" id="perfil-barbearia-whatsapp" name="whatsapp" placeholder="Ex: (54) 99985-3855" required data-mascara="telefone" maxlength="15" autocomplete="tel">
                                 </div>
                             </div>
 
                             <div class="grupo-formulario largura-total">
                                 <label for="perfil-barbearia-email">E-mail Comercial (Login)</label>
-                                <input type="email" id="perfil-barbearia-email" name="email" placeholder="Ex: contato@navalhadeouro.com.br" required>
+                                <input type="email" id="perfil-barbearia-email" name="email" placeholder="Ex: contato@navalhadeouro.com.br" required autocomplete="email">
                             </div>
 
                             <div class="grupo-formulario largura-total">
@@ -271,7 +259,7 @@
                             <div class="linha-formulario">
                                 <div class="grupo-formulario">
                                     <label for="perfil-barbearia-cep">CEP</label>
-                                    <input type="text" id="perfil-barbearia-cep" name="cep" placeholder="Ex: 99700-000" required>
+                                    <input type="text" id="perfil-barbearia-cep" name="cep" placeholder="Ex: 99700-000" required data-mascara="cep" maxlength="9" inputmode="numeric" autocomplete="postal-code">
                                 </div>
                                 <div class="grupo-formulario">
                                     <label for="perfil-barbearia-cidade">Cidade</label>
@@ -291,7 +279,7 @@
                             </div>
 
                             <div class="rodape-formulario-perfil">
-                                <button type="submit" class="botao-salvar-perfil">Salvar Dados da Barbearia</button>
+                                <button type="submit" class="botao botao-primario botao-salvar-perfil">Salvar Dados da Barbearia</button>
                             </div>
                         </form>
                     </article>
@@ -304,26 +292,26 @@
                         </header>
 
                         <form class="formulario-edicao-perfil" id="form-senha-barbearia" novalidate>
-                            <p class="aviso-feedback-perfil" id="feedback-senha-barbearia" hidden></p>
+                            <p class="aviso-mensagem-perfil" id="mensagem-senha-barbearia" role="status" aria-live="polite" hidden></p>
 
                             <div class="grupo-formulario largura-total">
                                 <label for="barbearia-senha-atual">Senha Atual</label>
-                                <input type="password" id="barbearia-senha-atual" name="senha_atual" placeholder="Digite sua senha atual" required>
+                                <input type="password" id="barbearia-senha-atual" name="senha_atual" placeholder="Digite sua senha atual" required autocomplete="current-password">
                             </div>
 
                             <div class="linha-formulario">
                                 <div class="grupo-formulario">
                                     <label for="barbearia-nova-senha">Nova Senha</label>
-                                    <input type="password" id="barbearia-nova-senha" name="nova_senha" placeholder="Mínimo 8 caracteres" required>
+                                    <input type="password" id="barbearia-nova-senha" name="nova_senha" placeholder="Mínimo 8 caracteres" required autocomplete="new-password">
                                 </div>
                                 <div class="grupo-formulario">
                                     <label for="barbearia-confirmar-nova-senha">Confirmar Nova Senha</label>
-                                    <input type="password" id="barbearia-confirmar-nova-senha" name="confirmar_nova_senha" placeholder="Repita a nova senha" required>
+                                    <input type="password" id="barbearia-confirmar-nova-senha" name="confirmar_nova_senha" placeholder="Repita a nova senha" required autocomplete="new-password">
                                 </div>
                             </div>
 
                             <div class="rodape-formulario-perfil">
-                                <button type="submit" class="botao-salvar-secundario">Atualizar Senha</button>
+                                <button type="submit" class="botao botao-secundario botao-salvar-secundario">Atualizar Senha</button>
                             </div>
                         </form>
                     </article>
@@ -335,7 +323,7 @@
 
     </main>
 
-    <barber-footer></barber-footer>
+    <rodape-barberdeck></rodape-barberdeck>
 </body>
 
 </html>

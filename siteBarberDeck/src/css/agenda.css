@@ -6,58 +6,27 @@
     gap: 1.75rem;
 }
 
-/* ==========================================================================
-   1. BARRA DE ALTERNÂNCIA DE MODO
-   ========================================================================== */
-.barra-teste-modo {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.campo-data-agenda {
+    max-width: 155px;
+    padding: 0.45rem;
+    border: 1px solid var(--borda-cartao);
+    border-radius: var(--raio-medio);
+    background: var(--fundo-elevado);
+    color: var(--texto-principal);
+    color-scheme: dark;
+}
+
+.controle-navegacao-data {
     flex-wrap: wrap;
-    gap: 1rem;
-    padding: 0.75rem 1.25rem;
-    background-color: rgba(245, 158, 11, 0.08);
-    border: 1px dashed var(--amber-border);
-    border-radius: var(--radius-lg);
+    justify-content: center;
 }
 
-.rotulo-teste-modo {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--amber-primary);
-    letter-spacing: 0.02em;
-}
-
-.botoes-teste-modo {
-    display: flex;
-    gap: 0.5rem;
-    background-color: var(--bg-surface);
-    padding: 4px;
-    border-radius: var(--radius-full);
-    border: 1px solid var(--border-card);
-}
-
-.botao-modo-teste {
-    background: transparent;
-    border: none;
-    color: var(--text-secondary);
-    font-family: inherit;
-    font-size: 0.825rem;
-    font-weight: 600;
-    padding: 0.45rem 1rem;
-    border-radius: var(--radius-full);
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.botao-modo-teste:hover {
-    color: var(--text-primary);
-}
-
-.botao-modo-teste.ativo {
-    background-color: var(--amber-primary);
-    color: var(--text-dark);
-    box-shadow: var(--amber-glow);
+.selo-agendamento-cancelado {
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--raio-circular);
+    background: var(--status-fechado-fundo);
+    color: var(--status-fechado-texto);
+    font-size: 0.75rem;
 }
 
 /* ==========================================================================
@@ -80,15 +49,15 @@
 .titulo-agenda {
     font-size: 1.35rem;
     font-weight: 700;
-    color: var(--text-primary);
+    color: var(--texto-principal);
     letter-spacing: -0.01em;
 }
 
 /* Quadro Principal Arredondado com Barra de Rolagem Vertical */
 .painel-lista-agenda {
-    background-color: var(--bg-surface);
-    border: 1.5px solid var(--border-card);
-    border-radius: var(--radius-xl);
+    background-color: var(--fundo-superficie);
+    border: 1.5px solid var(--borda-cartao);
+    border-radius: var(--raio-extra);
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
@@ -103,28 +72,28 @@
 }
 
 .painel-lista-agenda::-webkit-scrollbar-track {
-    background: var(--bg-surface-elevated);
-    border-radius: var(--radius-full);
+    background: var(--fundo-elevado);
+    border-radius: var(--raio-circular);
     margin: 1rem 0;
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--borda-suave);
 }
 
 .painel-lista-agenda::-webkit-scrollbar-thumb {
-    background-color: var(--amber-primary);
-    border-radius: var(--radius-full);
-    border: 2px solid var(--bg-surface-elevated);
+    background-color: var(--destaque-principal);
+    border-radius: var(--raio-circular);
+    border: 2px solid var(--fundo-elevado);
 }
 
 .painel-lista-agenda::-webkit-scrollbar-thumb:hover {
-    background-color: var(--amber-hover);
+    background-color: var(--destaque-claro);
 }
 
 /* ==========================================================================
    3. CARTÕES DE AGENDAMENTO E BLOQUEIOS (CLIENTE E BARBEARIA)
    ========================================================================== */
 .cartao-agendamento {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-card);
+    background-color: var(--fundo-cartao);
+    border: 1px solid var(--borda-cartao);
     border-radius: 16px;
     padding: 1.15rem 1.4rem;
     display: grid;
@@ -135,12 +104,12 @@
 }
 
 .cartao-agendamento.em-aberto {
-    border-color: var(--amber-border);
+    border-color: var(--borda-destaque);
     background-color: #16161b;
 }
 
 .cartao-agendamento.em-aberto:hover {
-    border-color: var(--amber-primary);
+    border-color: var(--destaque-principal);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(245, 158, 11, 0.14);
 }
 
@@ -155,7 +124,7 @@
 
 /* Cartão de Bloqueio de Horário (Almoço / Folga) */
 .cartao-agendamento.cartao-bloqueio {
-    border: 1px dashed var(--border-amber);
+    border: 1px dashed var(--borda-destaque);
     background-color: rgba(245, 158, 11, 0.05);
     grid-template-columns: 115px 1fr 145px;
 }
@@ -193,17 +162,17 @@
 .nome-cliente-agenda {
     font-size: 1.05rem;
     font-weight: 700;
-    color: var(--text-primary);
+    color: var(--texto-principal);
 }
 
 .separador-barra {
-    color: var(--text-muted);
+    color: var(--texto-suave);
     font-weight: 400;
 }
 
 .nome-barbeiro-atendimento {
     font-size: 0.9rem;
-    color: var(--text-secondary);
+    color: var(--texto-secundario);
     font-weight: 500;
 }
 
@@ -216,25 +185,25 @@
     text-transform: uppercase;
     letter-spacing: 0.04em;
     padding: 0.18rem 0.6rem;
-    border-radius: var(--radius-full);
+    border-radius: var(--raio-circular);
 }
 
 .selo-agendamento-aberto {
-    background-color: var(--amber-tint);
-    color: var(--amber-primary);
-    border: 1px solid var(--amber-border);
+    background-color: var(--fundo-destaque);
+    color: var(--destaque-principal);
+    border: 1px solid var(--borda-destaque);
 }
 
 .selo-agendamento-concluido {
-    background-color: var(--status-open-bg);
-    color: var(--status-open-text);
-    border: 1px solid var(--status-open-border);
+    background-color: var(--status-aberto-fundo);
+    color: var(--status-aberto-texto);
+    border: 1px solid var(--status-aberto-borda);
 }
 
 .selo-bloqueio-agenda {
     background-color: rgba(255, 255, 255, 0.08);
-    color: var(--amber-primary);
-    border: 1px dashed var(--amber-border);
+    color: var(--destaque-principal);
+    border: 1px dashed var(--borda-destaque);
 }
 
 /* Cápsulas de Serviços */
@@ -250,10 +219,10 @@
 .etiqueta-servico {
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--text-primary);
-    background-color: var(--bg-surface-elevated);
-    border: 1px solid var(--border-card);
-    border-radius: var(--radius-full);
+    color: var(--texto-principal);
+    background-color: var(--fundo-elevado);
+    border: 1px solid var(--borda-cartao);
+    border-radius: var(--raio-circular);
     padding: 0.2rem 0.75rem;
     white-space: nowrap;
 }
@@ -264,18 +233,18 @@
 
 .endereco-barbearia {
     font-size: 0.8rem;
-    color: var(--text-secondary);
+    color: var(--texto-secundario);
 }
 
 .comentario-avaliacao-cliente {
     font-size: 0.8rem;
-    color: var(--amber-primary);
+    color: var(--destaque-principal);
     font-style: italic;
 }
 
 /* Coluna Central do Cliente: Data e Valor */
 .coluna-data-valor {
-    border-left: 1.5px solid var(--border-card);
+    border-left: 1.5px solid var(--borda-cartao);
     padding-left: 1.35rem;
     display: flex;
     flex-direction: column;
@@ -287,18 +256,18 @@
 .data-agendamento {
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--text-primary);
+    color: var(--texto-principal);
 }
 
 .valor-agendamento {
     font-size: 1rem;
     font-weight: 800;
-    color: var(--amber-primary);
+    color: var(--destaque-principal);
 }
 
 /* Coluna de Ações */
 .coluna-acoes-agendamento {
-    border-left: 1.5px solid var(--border-card);
+    border-left: 1.5px solid var(--borda-cartao);
     padding-left: 1.25rem;
     display: flex;
     flex-direction: column;
@@ -310,7 +279,7 @@
 .botao-acao-item {
     background: transparent;
     border: none;
-    color: var(--text-secondary);
+    color: var(--texto-secundario);
     font-family: inherit;
     font-size: 0.825rem;
     font-weight: 600;
@@ -318,7 +287,7 @@
     align-items: center;
     gap: 0.45rem;
     padding: 0.25rem 0.5rem;
-    border-radius: var(--radius-sm);
+    border-radius: var(--raio-pequeno);
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -331,8 +300,8 @@
 }
 
 .botao-acao-item:hover {
-    color: var(--amber-primary);
-    background-color: var(--amber-tint);
+    color: var(--destaque-principal);
+    background-color: var(--fundo-destaque);
 }
 
 .botao-acao-item:hover img {
@@ -340,13 +309,13 @@
 }
 
 .botao-acao-item.acao-cancelar:hover {
-    color: var(--status-closed-text);
-    background-color: var(--status-closed-bg);
+    color: var(--status-fechado-texto);
+    background-color: var(--status-fechado-fundo);
 }
 
 .botao-acao-item.acao-concluir:hover {
-    color: var(--status-open-text);
-    background-color: var(--status-open-bg);
+    color: var(--status-aberto-texto);
+    background-color: var(--status-aberto-fundo);
 }
 
 .botao-acao-item.acao-concluir:hover img {
@@ -354,22 +323,22 @@
 }
 
 .botao-acao-item.acao-avaliar {
-    color: var(--amber-primary);
-    border: 1px solid var(--border-amber);
-    background-color: var(--amber-tint);
-    border-radius: var(--radius-full);
+    color: var(--destaque-principal);
+    border: 1px solid var(--borda-destaque);
+    background-color: var(--fundo-destaque);
+    border-radius: var(--raio-circular);
     padding: 0.35rem 0.75rem;
 }
 
 .botao-acao-item.acao-avaliar:hover {
-    background-color: var(--amber-primary);
-    color: var(--text-dark);
+    background-color: var(--destaque-principal);
+    color: var(--texto-escuro);
 }
 
 .selo-ja-avaliado {
     font-size: 0.8rem;
     font-weight: 700;
-    color: var(--amber-primary);
+    color: var(--destaque-principal);
 }
 
 /* ==========================================================================
@@ -391,9 +360,9 @@
 
 .botao-seta-data,
 .botao-data-atual {
-    background-color: var(--bg-surface-elevated);
-    border: 1.5px solid var(--border-card);
-    color: var(--text-primary);
+    background-color: var(--fundo-elevado);
+    border: 1.5px solid var(--borda-cartao);
+    color: var(--texto-principal);
     font-family: inherit;
     font-weight: 700;
     border-radius: 10px;
@@ -419,9 +388,9 @@
 
 .botao-seta-data:hover,
 .botao-data-atual:hover {
-    border-color: var(--amber-primary);
-    color: var(--amber-primary);
-    background-color: var(--amber-tint);
+    border-color: var(--destaque-principal);
+    color: var(--destaque-principal);
+    background-color: var(--fundo-destaque);
 }
 
 .container-novo-agendamento {
@@ -429,51 +398,6 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
-}
-
-.botao-bloquear-horario {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.7rem 1.25rem;
-    background-color: var(--bg-surface-elevated);
-    border: 1px solid var(--border-amber);
-    color: var(--amber-primary);
-    font-family: inherit;
-    font-size: 0.85rem;
-    font-weight: 700;
-    border-radius: var(--radius-lg);
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.botao-bloquear-horario:hover {
-    background-color: var(--amber-tint);
-    border-color: var(--amber-primary);
-}
-
-.botao-novo-agendamento {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.72rem 1.45rem;
-    background-color: var(--amber-primary);
-    color: var(--text-dark);
-    border: none;
-    font-family: inherit;
-    font-size: 0.875rem;
-    font-weight: 700;
-    border-radius: var(--radius-lg);
-    text-decoration: none;
-    cursor: pointer;
-    box-shadow: var(--amber-glow);
-    transition: all 0.2s ease;
-}
-
-.botao-novo-agendamento:hover {
-    background-color: var(--amber-hover);
-    transform: translateY(-1px);
-    box-shadow: var(--amber-glow-strong);
 }
 
 /* Abas de Barbeiros */
@@ -493,10 +417,10 @@
 .botao-aba-barbeiro {
     width: 100%;
     padding: 0.65rem 1rem;
-    background-color: var(--bg-surface-elevated);
-    border: 1.5px solid var(--border-card);
-    border-radius: var(--radius-full);
-    color: var(--text-secondary);
+    background-color: var(--fundo-elevado);
+    border: 1.5px solid var(--borda-cartao);
+    border-radius: var(--raio-circular);
+    color: var(--texto-secundario);
     font-family: inherit;
     font-size: 0.875rem;
     font-weight: 600;
@@ -506,20 +430,20 @@
 }
 
 .botao-aba-barbeiro:hover {
-    color: var(--text-primary);
-    border-color: var(--amber-border);
+    color: var(--texto-principal);
+    border-color: var(--borda-destaque);
 }
 
 .botao-aba-barbeiro.ativo {
-    background-color: var(--amber-primary);
-    border-color: var(--amber-primary);
-    color: var(--text-dark);
+    background-color: var(--destaque-principal);
+    border-color: var(--destaque-principal);
+    color: var(--texto-escuro);
     font-weight: 700;
-    box-shadow: var(--amber-glow);
+    box-shadow: var(--brilho-destaque);
 }
 
 .coluna-horario-barbearia {
-    border-right: 1.5px solid var(--border-card);
+    border-right: 1.5px solid var(--borda-cartao);
     padding-right: 1.25rem;
     display: flex;
     flex-direction: column;
@@ -532,20 +456,20 @@
 .horario-atendimento {
     font-size: 1.05rem;
     font-weight: 800;
-    color: var(--amber-primary);
+    color: var(--destaque-principal);
     letter-spacing: 0.02em;
 }
 
 .duracao-slot-barbearia {
     font-size: 0.72rem;
-    color: var(--text-muted);
+    color: var(--texto-suave);
     font-weight: 600;
 }
 
 .estado-vazio-agenda {
     padding: 2.5rem 1rem;
     text-align: center;
-    color: var(--text-secondary);
+    color: var(--texto-secundario);
     font-size: 0.95rem;
 }
 
@@ -559,7 +483,7 @@
     margin: auto;
     max-width: 480px;
     width: calc(100% - 2rem);
-    color: var(--text-primary);
+    color: var(--texto-principal);
 }
 
 .modal-edicao-agenda::backdrop {
@@ -568,9 +492,9 @@
 }
 
 .cartao-modal-agenda {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-card);
-    border-radius: var(--radius-xl);
+    background-color: var(--fundo-superficie);
+    border: 1px solid var(--borda-cartao);
+    border-radius: var(--raio-extra);
     padding: 2rem;
     position: relative;
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(245, 158, 11, 0.16);
@@ -584,7 +508,7 @@
 
 .subtitulo-modal-agenda {
     font-size: 0.85rem;
-    color: var(--text-secondary);
+    color: var(--texto-secundario);
     margin-bottom: 1.35rem;
 }
 
@@ -594,38 +518,32 @@
     gap: 1rem;
 }
 
-.linha-formulario {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.85rem;
-}
-
-/* Grade de checkboxes de serviços dentro dos modais */
-.grade-checkboxes-modal {
+/* Grade de opcoes de serviços dentro dos modais */
+.grade-opcoes-modal {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.55rem;
     max-height: 185px;
     overflow-y: auto;
     padding: 0.65rem;
-    background-color: var(--bg-input);
-    border: 1px solid var(--border-card);
-    border-radius: var(--radius-md);
+    background-color: var(--fundo-campo);
+    border: 1px solid var(--borda-cartao);
+    border-radius: var(--raio-medio);
 }
 
-.opcao-checkbox-modal {
+.opcao-seletor-modal {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     font-size: 0.82rem;
-    color: var(--text-primary);
+    color: var(--texto-principal);
     cursor: pointer;
 }
 
-.opcao-checkbox-modal input[type="checkbox"] {
+.opcao-seletor-modal input[type="checkbox"] {
     width: 16px;
     height: 16px;
-    accent-color: var(--amber-primary);
+    accent-color: var(--destaque-principal);
     cursor: pointer;
 }
 
@@ -637,21 +555,21 @@
 }
 
 .botao-estrela {
-    background: var(--bg-input);
-    border: 1px solid var(--border-card);
-    border-radius: var(--radius-md);
+    background: var(--fundo-campo);
+    border: 1px solid var(--borda-cartao);
+    border-radius: var(--raio-medio);
     width: 44px;
     height: 44px;
     font-size: 1.45rem;
-    color: var(--text-muted);
+    color: var(--texto-suave);
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .botao-estrela.ativo {
-    color: var(--amber-primary);
-    border-color: var(--amber-primary);
-    background-color: var(--amber-tint);
+    color: var(--destaque-principal);
+    border-color: var(--destaque-principal);
+    background-color: var(--fundo-destaque);
 }
 
 .acoes-modal-agenda {
@@ -660,44 +578,10 @@
     margin-top: 0.5rem;
 }
 
-.botao-cancelar-modal,
-.botao-salvar-modal {
-    flex: 1;
-    padding: 0.75rem 1rem;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.botao-cancelar-modal {
-    background-color: var(--bg-surface-elevated);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-card);
-}
-
-.botao-cancelar-modal:hover {
-    color: var(--text-primary);
-    border-color: var(--amber-border);
-}
-
-.botao-salvar-modal {
-    background-color: var(--amber-primary);
-    color: var(--text-dark);
-    border: none;
-    box-shadow: var(--amber-glow);
-}
-
-.botao-salvar-modal:hover {
-    background-color: var(--amber-hover);
-}
-
 /* ==========================================================================
    6. RESPONSIVIDADE
    ========================================================================== */
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
     .barra-controles-barbearia {
         grid-template-columns: 1fr auto;
     }
@@ -763,7 +647,7 @@
 
     .coluna-horario-barbearia {
         border-right: none;
-        border-bottom: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--borda-suave);
         padding-right: 0;
         padding-bottom: 0.6rem;
         flex-direction: row;
@@ -772,7 +656,7 @@
 
     .coluna-data-valor {
         border-left: none;
-        border-top: 1px solid var(--border-subtle);
+        border-top: 1px solid var(--borda-suave);
         padding-left: 0;
         padding-top: 0.75rem;
         flex-direction: row;
@@ -782,7 +666,7 @@
 
     .coluna-acoes-agendamento {
         border-left: none;
-        border-top: 1px solid var(--border-subtle);
+        border-top: 1px solid var(--borda-suave);
         padding-left: 0;
         padding-top: 0.75rem;
         flex-direction: row;
@@ -792,7 +676,7 @@
     }
 
     .linha-formulario,
-    .grade-checkboxes-modal {
+    .grade-opcoes-modal {
         grid-template-columns: 1fr;
     }
 }

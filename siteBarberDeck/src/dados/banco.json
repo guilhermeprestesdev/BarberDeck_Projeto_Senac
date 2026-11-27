@@ -1,0 +1,1423 @@
+{
+  "sessao": {
+    "tipo": "visitante",
+    "usuarioId": null,
+    "barbeariaId": null
+  },
+  "barbearias": [
+    {
+      "id": 1,
+      "nome": "Barbearia Navalha de Ouro",
+      "cnpj": "12.345.678/0001-90",
+      "whatsapp": "(54) 99985-3855",
+      "email": "contato@navalhadeouro.com.br",
+      "senha": "12345678",
+      "cep": "99700-000",
+      "cidade": "Erechim - RS",
+      "bairro": "Centro",
+      "logradouro": "Av. Maurício Cardoso, 500",
+      "descricao": "Tradição em cortes clássicos, degradê na navalha e barboterapia com toalha quente no coração de Erechim.",
+      "fotoCapa": "../images/imagem-topo-barber.jpg",
+      "fotoPerfil": "../images/imagem-topo-barber.jpg",
+      "aberta": true,
+      "nota": 4.9,
+      "totalAvaliacoes": 128,
+      "plano": "pro",
+      "destaque": true,
+      "nova": false,
+      "horarios": {
+        "segunda": {
+          "diaSemana": 1,
+          "rotulo": "Segunda Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "terca": {
+          "diaSemana": 2,
+          "rotulo": "Terça Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "quarta": {
+          "diaSemana": 3,
+          "rotulo": "Quarta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "quinta": {
+          "diaSemana": 4,
+          "rotulo": "Quinta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "20:00"
+        },
+        "sexta": {
+          "diaSemana": 5,
+          "rotulo": "Sexta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "20:00"
+        },
+        "sabado": {
+          "diaSemana": 6,
+          "rotulo": "Sábado",
+          "ativo": true,
+          "inicio": "08:30",
+          "fim": "18:00"
+        },
+        "domingo": {
+          "diaSemana": 0,
+          "rotulo": "Domingo",
+          "ativo": false,
+          "inicio": "09:00",
+          "fim": "13:00"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "nome": "Barbearia Clássica",
+      "cnpj": "23.456.789/0001-11",
+      "whatsapp": "(54) 99912-4400",
+      "email": "contato@barbeariaclassica.com.br",
+      "senha": "12345678",
+      "cep": "99700-120",
+      "cidade": "Erechim - RS",
+      "bairro": "Centro",
+      "logradouro": "Rua Itália, 210",
+      "descricao": "Ambiente clássico, atendimento pontual e especialistas em corte tradicional na tesoura e barba modelada.",
+      "fotoCapa": "../images/imagem-topo-client.jpg",
+      "fotoPerfil": "../images/imagem-topo-client.jpg",
+      "aberta": false,
+      "nota": 4.8,
+      "totalAvaliacoes": 94,
+      "plano": "pro",
+      "destaque": true,
+      "nova": false,
+      "horarios": {
+        "segunda": {
+          "diaSemana": 1,
+          "rotulo": "Segunda Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "terca": {
+          "diaSemana": 2,
+          "rotulo": "Terça Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "quarta": {
+          "diaSemana": 3,
+          "rotulo": "Quarta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "quinta": {
+          "diaSemana": 4,
+          "rotulo": "Quinta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "20:00"
+        },
+        "sexta": {
+          "diaSemana": 5,
+          "rotulo": "Sexta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "20:00"
+        },
+        "sabado": {
+          "diaSemana": 6,
+          "rotulo": "Sábado",
+          "ativo": true,
+          "inicio": "08:30",
+          "fim": "18:00"
+        },
+        "domingo": {
+          "diaSemana": 0,
+          "rotulo": "Domingo",
+          "ativo": false,
+          "inicio": "09:00",
+          "fim": "13:00"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "nome": "Barbearia Dom Bigode",
+      "cnpj": "34.567.890/0001-22",
+      "whatsapp": "(54) 99876-5432",
+      "email": "contato@dombigode.com.br",
+      "senha": "12345678",
+      "cep": "99701-300",
+      "cidade": "Erechim - RS",
+      "bairro": "Fátima",
+      "logradouro": "Av. Sete de Setembro, 1120",
+      "descricao": "Referência em visagismo masculino, cuidados com a barba e produtos de linha premium.",
+      "fotoCapa": "../images/imagem-topo-barber.jpg",
+      "fotoPerfil": "../images/imagem-topo-barber.jpg",
+      "aberta": true,
+      "nota": 5,
+      "totalAvaliacoes": 67,
+      "plano": "elite",
+      "destaque": true,
+      "nova": false,
+      "horarios": {
+        "segunda": {
+          "diaSemana": 1,
+          "rotulo": "Segunda Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "terca": {
+          "diaSemana": 2,
+          "rotulo": "Terça Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "quarta": {
+          "diaSemana": 3,
+          "rotulo": "Quarta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "quinta": {
+          "diaSemana": 4,
+          "rotulo": "Quinta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "20:00"
+        },
+        "sexta": {
+          "diaSemana": 5,
+          "rotulo": "Sexta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "20:00"
+        },
+        "sabado": {
+          "diaSemana": 6,
+          "rotulo": "Sábado",
+          "ativo": true,
+          "inicio": "08:30",
+          "fim": "18:00"
+        },
+        "domingo": {
+          "diaSemana": 0,
+          "rotulo": "Domingo",
+          "ativo": false,
+          "inicio": "09:00",
+          "fim": "13:00"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "nome": "Deck Studio Barber",
+      "cnpj": "45.678.901/0001-33",
+      "whatsapp": "(54) 99654-3210",
+      "email": "contato@deckstudio.com.br",
+      "senha": "12345678",
+      "cep": "99704-050",
+      "cidade": "Erechim - RS",
+      "bairro": "Três Vendas",
+      "logradouro": "Rua Alemanha, 840",
+      "descricao": "Estúdio moderno especializado em cortes urbanos, degradê americano, freestyle e pigmentação.",
+      "fotoCapa": "../images/imagem-topo-client.jpg",
+      "fotoPerfil": "../images/imagem-topo-client.jpg",
+      "aberta": true,
+      "nota": 4.7,
+      "totalAvaliacoes": 31,
+      "plano": "inicial",
+      "destaque": false,
+      "nova": true,
+      "horarios": {
+        "segunda": {
+          "diaSemana": 1,
+          "rotulo": "Segunda Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "terca": {
+          "diaSemana": 2,
+          "rotulo": "Terça Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "quarta": {
+          "diaSemana": 3,
+          "rotulo": "Quarta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "quinta": {
+          "diaSemana": 4,
+          "rotulo": "Quinta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "20:00"
+        },
+        "sexta": {
+          "diaSemana": 5,
+          "rotulo": "Sexta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "20:00"
+        },
+        "sabado": {
+          "diaSemana": 6,
+          "rotulo": "Sábado",
+          "ativo": true,
+          "inicio": "08:30",
+          "fim": "18:00"
+        },
+        "domingo": {
+          "diaSemana": 0,
+          "rotulo": "Domingo",
+          "ativo": false,
+          "inicio": "09:00",
+          "fim": "13:00"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "nome": "Confraria da Barba",
+      "cnpj": "56.789.012/0001-44",
+      "whatsapp": "(54) 99111-2233",
+      "email": "contato@confrariadabarba.com.br",
+      "senha": "12345678",
+      "cep": "99010-000",
+      "cidade": "Passo Fundo - RS",
+      "bairro": "Centro",
+      "logradouro": "Av. Brasil, 1450",
+      "descricao": "Experiência completa em barboterapia com ozônio, corte executivo e hidratação capilar.",
+      "fotoCapa": "../images/imagem-topo-barber.jpg",
+      "fotoPerfil": "../images/imagem-topo-barber.jpg",
+      "aberta": false,
+      "nota": 4.9,
+      "totalAvaliacoes": 42,
+      "plano": "pro",
+      "destaque": false,
+      "nova": true,
+      "horarios": {
+        "segunda": {
+          "diaSemana": 1,
+          "rotulo": "Segunda Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "terca": {
+          "diaSemana": 2,
+          "rotulo": "Terça Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "quarta": {
+          "diaSemana": 3,
+          "rotulo": "Quarta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "quinta": {
+          "diaSemana": 4,
+          "rotulo": "Quinta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "20:00"
+        },
+        "sexta": {
+          "diaSemana": 5,
+          "rotulo": "Sexta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "20:00"
+        },
+        "sabado": {
+          "diaSemana": 6,
+          "rotulo": "Sábado",
+          "ativo": true,
+          "inicio": "08:30",
+          "fim": "18:00"
+        },
+        "domingo": {
+          "diaSemana": 0,
+          "rotulo": "Domingo",
+          "ativo": false,
+          "inicio": "09:00",
+          "fim": "13:00"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "nome": "Viking Barber Club",
+      "cnpj": "67.890.123/0001-55",
+      "whatsapp": "(54) 99222-3344",
+      "email": "contato@vikingbarber.com.br",
+      "senha": "12345678",
+      "cep": "99700-400",
+      "cidade": "Erechim - RS",
+      "bairro": "Bela Vista",
+      "logradouro": "Rua Espírito Santo, 310",
+      "descricao": "Estilo rústico, atendimento sem fila e especialistas em barbas longas e degradê navalhado.",
+      "fotoCapa": "../images/imagem-topo-client.jpg",
+      "fotoPerfil": "../images/imagem-topo-client.jpg",
+      "aberta": true,
+      "nota": 4.6,
+      "totalAvaliacoes": 19,
+      "plano": "inicial",
+      "destaque": false,
+      "nova": true,
+      "horarios": {
+        "segunda": {
+          "diaSemana": 1,
+          "rotulo": "Segunda Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "terca": {
+          "diaSemana": 2,
+          "rotulo": "Terça Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "quarta": {
+          "diaSemana": 3,
+          "rotulo": "Quarta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "19:00"
+        },
+        "quinta": {
+          "diaSemana": 4,
+          "rotulo": "Quinta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "20:00"
+        },
+        "sexta": {
+          "diaSemana": 5,
+          "rotulo": "Sexta Feira",
+          "ativo": true,
+          "inicio": "09:00",
+          "fim": "20:00"
+        },
+        "sabado": {
+          "diaSemana": 6,
+          "rotulo": "Sábado",
+          "ativo": true,
+          "inicio": "08:30",
+          "fim": "18:00"
+        },
+        "domingo": {
+          "diaSemana": 0,
+          "rotulo": "Domingo",
+          "ativo": false,
+          "inicio": "09:00",
+          "fim": "13:00"
+        }
+      }
+    }
+  ],
+  "servicos": [
+    {
+      "id": "serv-1",
+      "barbeariaId": 1,
+      "nome": "Corte Degradê",
+      "descricao": "Acabamento na navalha com transição suave",
+      "categoria": "corte",
+      "duracao": 45,
+      "preco": 45,
+      "ativo": true
+    },
+    {
+      "id": "serv-2",
+      "barbeariaId": 1,
+      "nome": "Corte Tradicional",
+      "descricao": "Corte social clássico na tesoura e máquina",
+      "categoria": "corte",
+      "duracao": 30,
+      "preco": 40,
+      "ativo": true
+    },
+    {
+      "id": "serv-3",
+      "barbeariaId": 1,
+      "nome": "Barba Completa",
+      "descricao": "Barboterapia com toalha quente e navalha",
+      "categoria": "barba",
+      "duracao": 30,
+      "preco": 35,
+      "ativo": true
+    },
+    {
+      "id": "serv-4",
+      "barbeariaId": 1,
+      "nome": "Hidratação Capilar",
+      "descricao": "Tratamento nutritivo profundo para os fios",
+      "categoria": "tratamento",
+      "duracao": 30,
+      "preco": 50,
+      "ativo": true
+    },
+    {
+      "id": "serv-5",
+      "barbeariaId": 1,
+      "nome": "Cabelo + Barba",
+      "descricao": "Combo completo de corte e barboterapia",
+      "categoria": "combo",
+      "duracao": 75,
+      "preco": 75,
+      "ativo": true
+    },
+    {
+      "id": "serv-6",
+      "barbeariaId": 1,
+      "nome": "Sobrancelha",
+      "descricao": "Alinhamento e limpeza na navalha ou pinça",
+      "categoria": "outros",
+      "duracao": 15,
+      "preco": 15,
+      "ativo": true
+    },
+    {
+      "id": "serv-7",
+      "barbeariaId": 1,
+      "nome": "Pezinho e Contorno",
+      "descricao": "Acabamento rápido do contorno e nuca",
+      "categoria": "corte",
+      "duracao": 15,
+      "preco": 20,
+      "ativo": false
+    },
+    {
+      "id": "serv-2-1",
+      "barbeariaId": 2,
+      "nome": "Corte Degradê",
+      "descricao": "Acabamento na navalha com transição suave",
+      "categoria": "corte",
+      "duracao": 45,
+      "preco": 45,
+      "ativo": true
+    },
+    {
+      "id": "serv-2-2",
+      "barbeariaId": 2,
+      "nome": "Corte Tradicional",
+      "descricao": "Corte social clássico na tesoura e máquina",
+      "categoria": "corte",
+      "duracao": 30,
+      "preco": 40,
+      "ativo": true
+    },
+    {
+      "id": "serv-2-3",
+      "barbeariaId": 2,
+      "nome": "Barba Completa",
+      "descricao": "Barboterapia com toalha quente e navalha",
+      "categoria": "barba",
+      "duracao": 30,
+      "preco": 35,
+      "ativo": true
+    },
+    {
+      "id": "serv-2-4",
+      "barbeariaId": 2,
+      "nome": "Hidratação Capilar",
+      "descricao": "Tratamento nutritivo profundo para os fios",
+      "categoria": "tratamento",
+      "duracao": 30,
+      "preco": 50,
+      "ativo": true
+    },
+    {
+      "id": "serv-2-5",
+      "barbeariaId": 2,
+      "nome": "Cabelo + Barba",
+      "descricao": "Combo completo de corte e barboterapia",
+      "categoria": "combo",
+      "duracao": 75,
+      "preco": 75,
+      "ativo": true
+    },
+    {
+      "id": "serv-2-6",
+      "barbeariaId": 2,
+      "nome": "Sobrancelha",
+      "descricao": "Alinhamento e limpeza na navalha ou pinça",
+      "categoria": "outros",
+      "duracao": 15,
+      "preco": 15,
+      "ativo": true
+    },
+    {
+      "id": "serv-2-7",
+      "barbeariaId": 2,
+      "nome": "Pezinho e Contorno",
+      "descricao": "Acabamento rápido do contorno e nuca",
+      "categoria": "corte",
+      "duracao": 15,
+      "preco": 20,
+      "ativo": false
+    },
+    {
+      "id": "serv-3-1",
+      "barbeariaId": 3,
+      "nome": "Corte Degradê",
+      "descricao": "Acabamento na navalha com transição suave",
+      "categoria": "corte",
+      "duracao": 45,
+      "preco": 45,
+      "ativo": true
+    },
+    {
+      "id": "serv-3-2",
+      "barbeariaId": 3,
+      "nome": "Corte Tradicional",
+      "descricao": "Corte social clássico na tesoura e máquina",
+      "categoria": "corte",
+      "duracao": 30,
+      "preco": 40,
+      "ativo": true
+    },
+    {
+      "id": "serv-3-3",
+      "barbeariaId": 3,
+      "nome": "Barba Completa",
+      "descricao": "Barboterapia com toalha quente e navalha",
+      "categoria": "barba",
+      "duracao": 30,
+      "preco": 35,
+      "ativo": true
+    },
+    {
+      "id": "serv-3-4",
+      "barbeariaId": 3,
+      "nome": "Hidratação Capilar",
+      "descricao": "Tratamento nutritivo profundo para os fios",
+      "categoria": "tratamento",
+      "duracao": 30,
+      "preco": 50,
+      "ativo": true
+    },
+    {
+      "id": "serv-3-5",
+      "barbeariaId": 3,
+      "nome": "Cabelo + Barba",
+      "descricao": "Combo completo de corte e barboterapia",
+      "categoria": "combo",
+      "duracao": 75,
+      "preco": 75,
+      "ativo": true
+    },
+    {
+      "id": "serv-3-6",
+      "barbeariaId": 3,
+      "nome": "Sobrancelha",
+      "descricao": "Alinhamento e limpeza na navalha ou pinça",
+      "categoria": "outros",
+      "duracao": 15,
+      "preco": 15,
+      "ativo": true
+    },
+    {
+      "id": "serv-3-7",
+      "barbeariaId": 3,
+      "nome": "Pezinho e Contorno",
+      "descricao": "Acabamento rápido do contorno e nuca",
+      "categoria": "corte",
+      "duracao": 15,
+      "preco": 20,
+      "ativo": false
+    },
+    {
+      "id": "serv-4-1",
+      "barbeariaId": 4,
+      "nome": "Corte Degradê",
+      "descricao": "Acabamento na navalha com transição suave",
+      "categoria": "corte",
+      "duracao": 45,
+      "preco": 45,
+      "ativo": true
+    },
+    {
+      "id": "serv-4-2",
+      "barbeariaId": 4,
+      "nome": "Corte Tradicional",
+      "descricao": "Corte social clássico na tesoura e máquina",
+      "categoria": "corte",
+      "duracao": 30,
+      "preco": 40,
+      "ativo": true
+    },
+    {
+      "id": "serv-4-3",
+      "barbeariaId": 4,
+      "nome": "Barba Completa",
+      "descricao": "Barboterapia com toalha quente e navalha",
+      "categoria": "barba",
+      "duracao": 30,
+      "preco": 35,
+      "ativo": true
+    },
+    {
+      "id": "serv-4-4",
+      "barbeariaId": 4,
+      "nome": "Hidratação Capilar",
+      "descricao": "Tratamento nutritivo profundo para os fios",
+      "categoria": "tratamento",
+      "duracao": 30,
+      "preco": 50,
+      "ativo": true
+    },
+    {
+      "id": "serv-4-5",
+      "barbeariaId": 4,
+      "nome": "Cabelo + Barba",
+      "descricao": "Combo completo de corte e barboterapia",
+      "categoria": "combo",
+      "duracao": 75,
+      "preco": 75,
+      "ativo": true
+    },
+    {
+      "id": "serv-4-6",
+      "barbeariaId": 4,
+      "nome": "Sobrancelha",
+      "descricao": "Alinhamento e limpeza na navalha ou pinça",
+      "categoria": "outros",
+      "duracao": 15,
+      "preco": 15,
+      "ativo": true
+    },
+    {
+      "id": "serv-4-7",
+      "barbeariaId": 4,
+      "nome": "Pezinho e Contorno",
+      "descricao": "Acabamento rápido do contorno e nuca",
+      "categoria": "corte",
+      "duracao": 15,
+      "preco": 20,
+      "ativo": false
+    },
+    {
+      "id": "serv-5-1",
+      "barbeariaId": 5,
+      "nome": "Corte Degradê",
+      "descricao": "Acabamento na navalha com transição suave",
+      "categoria": "corte",
+      "duracao": 45,
+      "preco": 45,
+      "ativo": true
+    },
+    {
+      "id": "serv-5-2",
+      "barbeariaId": 5,
+      "nome": "Corte Tradicional",
+      "descricao": "Corte social clássico na tesoura e máquina",
+      "categoria": "corte",
+      "duracao": 30,
+      "preco": 40,
+      "ativo": true
+    },
+    {
+      "id": "serv-5-3",
+      "barbeariaId": 5,
+      "nome": "Barba Completa",
+      "descricao": "Barboterapia com toalha quente e navalha",
+      "categoria": "barba",
+      "duracao": 30,
+      "preco": 35,
+      "ativo": true
+    },
+    {
+      "id": "serv-5-4",
+      "barbeariaId": 5,
+      "nome": "Hidratação Capilar",
+      "descricao": "Tratamento nutritivo profundo para os fios",
+      "categoria": "tratamento",
+      "duracao": 30,
+      "preco": 50,
+      "ativo": true
+    },
+    {
+      "id": "serv-5-5",
+      "barbeariaId": 5,
+      "nome": "Cabelo + Barba",
+      "descricao": "Combo completo de corte e barboterapia",
+      "categoria": "combo",
+      "duracao": 75,
+      "preco": 75,
+      "ativo": true
+    },
+    {
+      "id": "serv-5-6",
+      "barbeariaId": 5,
+      "nome": "Sobrancelha",
+      "descricao": "Alinhamento e limpeza na navalha ou pinça",
+      "categoria": "outros",
+      "duracao": 15,
+      "preco": 15,
+      "ativo": true
+    },
+    {
+      "id": "serv-5-7",
+      "barbeariaId": 5,
+      "nome": "Pezinho e Contorno",
+      "descricao": "Acabamento rápido do contorno e nuca",
+      "categoria": "corte",
+      "duracao": 15,
+      "preco": 20,
+      "ativo": false
+    },
+    {
+      "id": "serv-6-1",
+      "barbeariaId": 6,
+      "nome": "Corte Degradê",
+      "descricao": "Acabamento na navalha com transição suave",
+      "categoria": "corte",
+      "duracao": 45,
+      "preco": 45,
+      "ativo": true
+    },
+    {
+      "id": "serv-6-2",
+      "barbeariaId": 6,
+      "nome": "Corte Tradicional",
+      "descricao": "Corte social clássico na tesoura e máquina",
+      "categoria": "corte",
+      "duracao": 30,
+      "preco": 40,
+      "ativo": true
+    },
+    {
+      "id": "serv-6-3",
+      "barbeariaId": 6,
+      "nome": "Barba Completa",
+      "descricao": "Barboterapia com toalha quente e navalha",
+      "categoria": "barba",
+      "duracao": 30,
+      "preco": 35,
+      "ativo": true
+    },
+    {
+      "id": "serv-6-4",
+      "barbeariaId": 6,
+      "nome": "Hidratação Capilar",
+      "descricao": "Tratamento nutritivo profundo para os fios",
+      "categoria": "tratamento",
+      "duracao": 30,
+      "preco": 50,
+      "ativo": true
+    },
+    {
+      "id": "serv-6-5",
+      "barbeariaId": 6,
+      "nome": "Cabelo + Barba",
+      "descricao": "Combo completo de corte e barboterapia",
+      "categoria": "combo",
+      "duracao": 75,
+      "preco": 75,
+      "ativo": true
+    },
+    {
+      "id": "serv-6-6",
+      "barbeariaId": 6,
+      "nome": "Sobrancelha",
+      "descricao": "Alinhamento e limpeza na navalha ou pinça",
+      "categoria": "outros",
+      "duracao": 15,
+      "preco": 15,
+      "ativo": true
+    },
+    {
+      "id": "serv-6-7",
+      "barbeariaId": 6,
+      "nome": "Pezinho e Contorno",
+      "descricao": "Acabamento rápido do contorno e nuca",
+      "categoria": "corte",
+      "duracao": 15,
+      "preco": 20,
+      "ativo": false
+    }
+  ],
+  "barbeiros": [
+    {
+      "id": "barb-1",
+      "barbeariaId": 1,
+      "nome": "Lucas Ferreira",
+      "especialidade": "Degradê e Barboterapia",
+      "foto": "../images/imagem-topo-barber.jpg",
+      "nota": 4.9,
+      "totalAvaliacoes": 54,
+      "atendimentosBase": 95,
+      "ativo": true,
+      "servicosIds": [
+        "serv-1",
+        "serv-2",
+        "serv-3",
+        "serv-4",
+        "serv-5",
+        "serv-6",
+        "serv-7"
+      ]
+    },
+    {
+      "id": "barb-2",
+      "barbeariaId": 1,
+      "nome": "Rafael Souza",
+      "especialidade": "Corte Clássico e Tesoura",
+      "foto": "../images/imagem-topo-client.jpg",
+      "nota": 4.8,
+      "totalAvaliacoes": 41,
+      "atendimentosBase": 75,
+      "ativo": true,
+      "servicosIds": [
+        "serv-1",
+        "serv-2",
+        "serv-3",
+        "serv-5",
+        "serv-6"
+      ]
+    },
+    {
+      "id": "barb-3",
+      "barbeariaId": 1,
+      "nome": "Mateus Lima",
+      "especialidade": "Freestyle e Pigmentação",
+      "foto": "../images/imagem-topo-barber.jpg",
+      "nota": 5,
+      "totalAvaliacoes": 38,
+      "atendimentosBase": 63,
+      "ativo": true,
+      "servicosIds": [
+        "serv-1",
+        "serv-3",
+        "serv-4",
+        "serv-5",
+        "serv-6"
+      ]
+    },
+    {
+      "id": "barb-4",
+      "barbeariaId": 1,
+      "nome": "Diego Almeida",
+      "especialidade": "Barba Modelada e Toalha Quente",
+      "foto": "../images/imagem-topo-client.jpg",
+      "nota": 4.7,
+      "totalAvaliacoes": 29,
+      "atendimentosBase": 52,
+      "ativo": true,
+      "servicosIds": [
+        "serv-2",
+        "serv-3",
+        "serv-5",
+        "serv-6"
+      ]
+    },
+    {
+      "id": "barb-5",
+      "barbeariaId": 1,
+      "nome": "Henrique Rocha",
+      "especialidade": "Cortes Infantis e Hidratação",
+      "foto": "../images/imagem-topo-barber.jpg",
+      "nota": 4.8,
+      "totalAvaliacoes": 16,
+      "atendimentosBase": 22,
+      "ativo": false,
+      "servicosIds": [
+        "serv-1",
+        "serv-2",
+        "serv-4",
+        "serv-6"
+      ]
+    },
+    {
+      "id": "barb-2-1",
+      "barbeariaId": 2,
+      "nome": "Lucas Ferreira",
+      "especialidade": "Degradê e Barboterapia",
+      "foto": "../images/imagem-topo-barber.jpg",
+      "nota": 4.9,
+      "totalAvaliacoes": 54,
+      "atendimentosBase": 0,
+      "ativo": true,
+      "servicosIds": [
+        "serv-2-1",
+        "serv-2-2",
+        "serv-2-3",
+        "serv-2-4",
+        "serv-2-5",
+        "serv-2-6",
+        "serv-2-7"
+      ]
+    },
+    {
+      "id": "barb-2-2",
+      "barbeariaId": 2,
+      "nome": "Rafael Souza",
+      "especialidade": "Corte Clássico e Tesoura",
+      "foto": "../images/imagem-topo-client.jpg",
+      "nota": 4.8,
+      "totalAvaliacoes": 41,
+      "atendimentosBase": 0,
+      "ativo": true,
+      "servicosIds": [
+        "serv-2-1",
+        "serv-2-2",
+        "serv-2-3",
+        "serv-2-4",
+        "serv-2-5",
+        "serv-2-6",
+        "serv-2-7"
+      ]
+    },
+    {
+      "id": "barb-3-1",
+      "barbeariaId": 3,
+      "nome": "Lucas Ferreira",
+      "especialidade": "Degradê e Barboterapia",
+      "foto": "../images/imagem-topo-barber.jpg",
+      "nota": 4.9,
+      "totalAvaliacoes": 54,
+      "atendimentosBase": 0,
+      "ativo": true,
+      "servicosIds": [
+        "serv-3-1",
+        "serv-3-2",
+        "serv-3-3",
+        "serv-3-4",
+        "serv-3-5",
+        "serv-3-6",
+        "serv-3-7"
+      ]
+    },
+    {
+      "id": "barb-3-2",
+      "barbeariaId": 3,
+      "nome": "Rafael Souza",
+      "especialidade": "Corte Clássico e Tesoura",
+      "foto": "../images/imagem-topo-client.jpg",
+      "nota": 4.8,
+      "totalAvaliacoes": 41,
+      "atendimentosBase": 0,
+      "ativo": true,
+      "servicosIds": [
+        "serv-3-1",
+        "serv-3-2",
+        "serv-3-3",
+        "serv-3-4",
+        "serv-3-5",
+        "serv-3-6",
+        "serv-3-7"
+      ]
+    },
+    {
+      "id": "barb-4-1",
+      "barbeariaId": 4,
+      "nome": "Lucas Ferreira",
+      "especialidade": "Degradê e Barboterapia",
+      "foto": "../images/imagem-topo-barber.jpg",
+      "nota": 4.9,
+      "totalAvaliacoes": 54,
+      "atendimentosBase": 0,
+      "ativo": true,
+      "servicosIds": [
+        "serv-4-1",
+        "serv-4-2",
+        "serv-4-3",
+        "serv-4-4",
+        "serv-4-5",
+        "serv-4-6",
+        "serv-4-7"
+      ]
+    },
+    {
+      "id": "barb-4-2",
+      "barbeariaId": 4,
+      "nome": "Rafael Souza",
+      "especialidade": "Corte Clássico e Tesoura",
+      "foto": "../images/imagem-topo-client.jpg",
+      "nota": 4.8,
+      "totalAvaliacoes": 41,
+      "atendimentosBase": 0,
+      "ativo": true,
+      "servicosIds": [
+        "serv-4-1",
+        "serv-4-2",
+        "serv-4-3",
+        "serv-4-4",
+        "serv-4-5",
+        "serv-4-6",
+        "serv-4-7"
+      ]
+    },
+    {
+      "id": "barb-5-1",
+      "barbeariaId": 5,
+      "nome": "Lucas Ferreira",
+      "especialidade": "Degradê e Barboterapia",
+      "foto": "../images/imagem-topo-barber.jpg",
+      "nota": 4.9,
+      "totalAvaliacoes": 54,
+      "atendimentosBase": 0,
+      "ativo": true,
+      "servicosIds": [
+        "serv-5-1",
+        "serv-5-2",
+        "serv-5-3",
+        "serv-5-4",
+        "serv-5-5",
+        "serv-5-6",
+        "serv-5-7"
+      ]
+    },
+    {
+      "id": "barb-5-2",
+      "barbeariaId": 5,
+      "nome": "Rafael Souza",
+      "especialidade": "Corte Clássico e Tesoura",
+      "foto": "../images/imagem-topo-client.jpg",
+      "nota": 4.8,
+      "totalAvaliacoes": 41,
+      "atendimentosBase": 0,
+      "ativo": true,
+      "servicosIds": [
+        "serv-5-1",
+        "serv-5-2",
+        "serv-5-3",
+        "serv-5-4",
+        "serv-5-5",
+        "serv-5-6",
+        "serv-5-7"
+      ]
+    },
+    {
+      "id": "barb-6-1",
+      "barbeariaId": 6,
+      "nome": "Lucas Ferreira",
+      "especialidade": "Degradê e Barboterapia",
+      "foto": "../images/imagem-topo-barber.jpg",
+      "nota": 4.9,
+      "totalAvaliacoes": 54,
+      "atendimentosBase": 0,
+      "ativo": true,
+      "servicosIds": [
+        "serv-6-1",
+        "serv-6-2",
+        "serv-6-3",
+        "serv-6-4",
+        "serv-6-5",
+        "serv-6-6",
+        "serv-6-7"
+      ]
+    },
+    {
+      "id": "barb-6-2",
+      "barbeariaId": 6,
+      "nome": "Rafael Souza",
+      "especialidade": "Corte Clássico e Tesoura",
+      "foto": "../images/imagem-topo-client.jpg",
+      "nota": 4.8,
+      "totalAvaliacoes": 41,
+      "atendimentosBase": 0,
+      "ativo": true,
+      "servicosIds": [
+        "serv-6-1",
+        "serv-6-2",
+        "serv-6-3",
+        "serv-6-4",
+        "serv-6-5",
+        "serv-6-6",
+        "serv-6-7"
+      ]
+    }
+  ],
+  "agendamentos": [
+    {
+      "id": "ag-1",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": 1,
+      "clienteNome": "João Pedro da Silva",
+      "clienteTelefone": "(54) 99985-3855",
+      "barbeiroId": "barb-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Corte Degradê",
+        "Barba Completa",
+        "Sobrancelha"
+      ],
+      "duracaoTotal": 90,
+      "valorTotal": 95,
+      "hora": "14:30",
+      "status": "em-aberto",
+      "avaliacao": null,
+      "diaRelativo": 2,
+      "servicosIds": [
+        "serv-1",
+        "serv-3",
+        "serv-6"
+      ]
+    },
+    {
+      "id": "ag-2",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Carlos Eduardo Almeida",
+      "clienteTelefone": "(54) 99911-2030",
+      "barbeiroId": "barb-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Corte Tradicional",
+        "Sobrancelha"
+      ],
+      "duracaoTotal": 45,
+      "valorTotal": 55,
+      "hora": "10:30",
+      "status": "em-aberto",
+      "avaliacao": null,
+      "diaRelativo": 1,
+      "servicosIds": [
+        "serv-2",
+        "serv-6"
+      ]
+    },
+    {
+      "id": "ag-3",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Gabriel Henrique Costa",
+      "clienteTelefone": "(54) 99822-3344",
+      "barbeiroId": "barb-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Cabelo + Barba",
+        "Hidratação Capilar",
+        "Sobrancelha"
+      ],
+      "duracaoTotal": 120,
+      "valorTotal": 140,
+      "hora": "14:00",
+      "status": "em-aberto",
+      "avaliacao": null,
+      "diaRelativo": 1,
+      "servicosIds": [
+        "serv-4",
+        "serv-5",
+        "serv-6"
+      ]
+    },
+    {
+      "id": "ag-4",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Matheus Ribeiro",
+      "clienteTelefone": "(54) 99744-5566",
+      "barbeiroId": "barb-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Barba Completa"
+      ],
+      "duracaoTotal": 30,
+      "valorTotal": 35,
+      "hora": "16:30",
+      "status": "em-aberto",
+      "avaliacao": null,
+      "diaRelativo": 1,
+      "servicosIds": [
+        "serv-3"
+      ]
+    },
+    {
+      "id": "ag-5",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "André Santos",
+      "clienteTelefone": "(54) 99633-7788",
+      "barbeiroId": "barb-2",
+      "barbeiroNome": "Rafael Souza",
+      "servicos": [
+        "Corte Tradicional",
+        "Barba Completa"
+      ],
+      "duracaoTotal": 60,
+      "valorTotal": 75,
+      "hora": "09:30",
+      "status": "em-aberto",
+      "avaliacao": null,
+      "diaRelativo": 1,
+      "servicosIds": [
+        "serv-2",
+        "serv-3"
+      ]
+    },
+    {
+      "id": "ag-6",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Leonardo Dias",
+      "clienteTelefone": "(54) 99511-9900",
+      "barbeiroId": "barb-3",
+      "barbeiroNome": "Mateus Lima",
+      "servicos": [
+        "Corte Degradê",
+        "Sobrancelha"
+      ],
+      "duracaoTotal": 60,
+      "valorTotal": 60,
+      "hora": "11:00",
+      "status": "em-aberto",
+      "avaliacao": null,
+      "diaRelativo": 1,
+      "servicosIds": [
+        "serv-1",
+        "serv-6"
+      ]
+    },
+    {
+      "id": "ag-hist-1",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": 1,
+      "clienteNome": "João Pedro da Silva",
+      "clienteTelefone": "(54) 99985-3855",
+      "barbeiroId": "barb-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Corte Tradicional",
+        "Barba Completa"
+      ],
+      "duracaoTotal": 60,
+      "valorTotal": 75,
+      "hora": "15:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "diaRelativo": -5,
+      "servicosIds": [
+        "serv-2",
+        "serv-3"
+      ]
+    },
+    {
+      "id": "ag-hist-2",
+      "barbeariaId": 2,
+      "barbeariaNome": "Barbearia Clássica",
+      "enderecoBarbearia": "Rua Itália, 210 - Centro, Erechim - RS",
+      "clienteId": 1,
+      "clienteNome": "João Pedro da Silva",
+      "clienteTelefone": "(54) 99985-3855",
+      "barbeiroId": "barb-2-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Corte Degradê",
+        "Hidratação Capilar"
+      ],
+      "duracaoTotal": 75,
+      "valorTotal": 95,
+      "hora": "16:00",
+      "status": "concluido",
+      "avaliacao": {
+        "nota": 5,
+        "comentario": "Excelente atendimento e corte impecável!"
+      },
+      "diaRelativo": -10,
+      "servicosIds": [
+        "serv-2-1",
+        "serv-2-4"
+      ]
+    },
+    {
+      "id": "ag-hist-3",
+      "barbeariaId": 3,
+      "barbeariaNome": "Barbearia Dom Bigode",
+      "enderecoBarbearia": "Av. Sete de Setembro, 1120 - Fátima, Erechim - RS",
+      "clienteId": 1,
+      "clienteNome": "João Pedro da Silva",
+      "clienteTelefone": "(54) 99985-3855",
+      "barbeiroId": "barb-3-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Cabelo + Barba",
+        "Sobrancelha"
+      ],
+      "duracaoTotal": 90,
+      "valorTotal": 90,
+      "hora": "10:00",
+      "status": "concluido",
+      "avaliacao": {
+        "nota": 5,
+        "comentario": "Muito atencioso, recomendo."
+      },
+      "diaRelativo": -15,
+      "servicosIds": [
+        "serv-3-5",
+        "serv-3-6"
+      ]
+    }
+  ],
+  "bloqueiosAgenda": [
+    {
+      "id": "bloq-1",
+      "barbeiroId": "barb-1",
+      "inicio": "12:00",
+      "fim": "13:00",
+      "motivo": "Horário de Almoço",
+      "barbeariaId": 1,
+      "diaRelativo": 1
+    }
+  ],
+  "clientes": [
+    {
+      "id": 1,
+      "nome": "João Pedro da Silva",
+      "email": "joao.silva@email.com",
+      "senha": "12345678",
+      "whatsapp": "(54) 99985-3855",
+      "cidade": "Erechim - RS",
+      "foto": "../images/imagem-topo-client.jpg"
+    },
+    {
+      "id": 2,
+      "nome": "Maria Oliveira",
+      "email": "maria@email.com",
+      "senha": "12345678",
+      "whatsapp": "(54) 99911-2233",
+      "cidade": "Erechim - RS",
+      "foto": "../images/imagem-topo-client.jpg"
+    }
+  ],
+  "versao": 2,
+  "recuperacoes": []
+}

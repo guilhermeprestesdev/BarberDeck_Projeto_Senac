@@ -1,4 +1,3 @@
-<link rel="stylesheet" href="../css/header.css">
 
 <header class="cabecalho-principal">
     <div class="container-cabecalho">
@@ -10,35 +9,33 @@
         <!-- Menu de Navegação Central -->
         <nav class="navegacao-cabecalho" aria-label="Navegação Principal">
 
-            <!-- Checkbox invisível para controle de abertura/fechamento no mobile -->
-            <input type="checkbox" id="alternar-menu" class="alternar-menu" aria-label="Abrir Menu">
-
-            <!-- Ícone que substitui os links no mobile -->
-            <label for="alternar-menu" class="botao-icone-menu" aria-label="Menu">
-                <img src="../icons/icon-menu.svg" alt="Abrir menu de navegação">
-            </label>
+            <button type="button" id="alternar-menu" class="botao-icone-menu" aria-label="Alternar menu de navegação"
+                aria-expanded="false" aria-controls="lista-navegacao-cabecalho">
+                <img src="../icons/icon-menu.svg" alt="" aria-hidden="true">
+            </button>
 
             <!-- Lista de links atualizada dinamicamente conforme o estado do usuário (Visitante, Cliente ou Barbearia) -->
             <ul class="lista-navegacao" id="lista-navegacao-cabecalho">
                 <li data-visivel-para="visitante cliente"><a href="index.html#barbearias-destaque">Barbearias</a></li>
                 <li data-visivel-para="cliente"><a href="agenda.html">Agenda</a></li>
                 <li data-visivel-para="barbearia" hidden><a href="agenda.html?modo=barbearia">Agendamentos</a></li>
-                <li data-visivel-para="barbearia" hidden><a href="dashboard.html">Dashboard</a></li>
+                <li data-visivel-para="barbearia" hidden><a href="dashboard.html">Painel</a></li>
                 <li data-visivel-para="visitante cliente"><a href="index.html#como-funciona">Como Funciona</a></li>
                 <li data-visivel-para="visitante cliente"><a href="index.html#planos">Para Barbearias</a></li>
+                <li data-visivel-para="cliente barbearia" hidden><button type="button" id="botao-sair-cabecalho">Sair</button></li>
             </ul>
         </nav>
 
         <!-- Ações à Direita: Botão Entrar (visitante) OU Nome + Foto de Perfil (cliente / barbearia) -->
         <div class="acoes-cabecalho">
-            <button type="button" class="botao-entrar" id="botao-abrir-modal" aria-haspopup="dialog" aria-controls="modal-autenticacao" hidden>
+            <button type="button" class="botao botao-secundario botao-entrar" id="botao-abrir-modal" aria-haspopup="dialog" aria-controls="modal-autenticacao" hidden>
                 Entrar
             </button>
 
             <a href="perfil.html" class="botao-perfil-cabecalho" id="link-perfil-cabecalho" title="Abrir configurações e edição da conta">
                 <span class="nome-perfil-cabecalho" id="nome-usuario-cabecalho">João Pedro da Silva</span>
                 <figure class="foto-perfil-cabecalho">
-                    <img src="../images/imagem-topo-client.jpg" alt="Foto de perfil da conta" id="img-usuario-cabecalho">
+                    <img src="../images/imagem-topo-client.jpg" alt="Interior de barbearia com cadeiras de couro, espelhos e paredes de tijolos." id="img-usuario-cabecalho">
                 </figure>
             </a>
         </div>
@@ -46,7 +43,7 @@
 </header>
 
 <!-- POPUP DE LOGIN E RECUPERAÇÃO DE SENHA -->
-<dialog class="modal-autenticacao" id="modal-autenticacao">
+<dialog class="modal-autenticacao" id="modal-autenticacao" aria-label="Entrar ou recuperar senha">
     <div class="cartao-modal">
 
         <!-- BOTÃO FECHAR: X -->
@@ -66,29 +63,29 @@
 
         <!-- FORMULÁRIO DE ENTRADA -->
         <form class="formulario-autenticacao" id="formulario-entrar" novalidate>
-            <p class="mensagem-feedback-modal" id="feedback-login" hidden></p>
+            <p class="mensagem-modal" id="mensagem-login" role="status" aria-live="polite" hidden></p>
 
             <div class="grupo-formulario">
                 <label for="entrar-email">E-mail</label>
-                <input type="email" id="entrar-email" name="email" placeholder="Ex: seuemail@exemplo.com" required>
+                <input type="email" id="entrar-email" name="email" placeholder="Ex: seuemail@exemplo.com" required autocomplete="email">
             </div>
 
             <div class="grupo-formulario">
                 <label for="entrar-senha">Senha</label>
-                <input type="password" id="entrar-senha" name="senha" placeholder="Ex: Digite sua senha" required>
+                <input type="password" id="entrar-senha" name="senha" placeholder="Ex: Digite sua senha" required autocomplete="current-password">
                 <button type="button" class="link-esqueci-senha" id="botao-esqueci-senha">esqueci a senha</button>
             </div>
 
-            <button type="submit" class="botao-enviar">Entrar</button>
+            <button type="submit" class="botao botao-primario botao-enviar">Entrar</button>
 
             <div class="acesso-rapido-modal">
-                <span class="rotulo-acesso-rapido">Acesso rápido (demonstração):</span>
+                <span class="rotulo-acesso-rapido">Preencher uma conta de teste:</span>
                 <div class="botoes-acesso-rapido">
-                    <button type="button" class="botao-demo-login" data-login-rapido="cliente">
-                        Cliente
+                    <button type="button" class="botao botao-secundario botao-demo-login" data-login-rapido="cliente">
+                        Cliente de teste
                     </button>
-                    <button type="button" class="botao-demo-login" data-login-rapido="barbearia">
-                        Barbearia
+                    <button type="button" class="botao botao-secundario botao-demo-login" data-login-rapido="barbearia">
+                        Barbearia de teste
                     </button>
                 </div>
             </div>
@@ -97,16 +94,31 @@
         <!-- FORMULÁRIO DE RECUPERAÇÃO DE SENHA (OCULTO POR PADRÃO) -->
         <form class="formulario-autenticacao" id="formulario-recuperar-senha" hidden novalidate>
             <h3 class="titulo-recuperar-senha">Recuperar Senha</h3>
-            <p class="descricao-recuperar-senha">Informe o e-mail cadastrado para receber o link de redefinição.</p>
-            <p class="mensagem-feedback-modal" id="feedback-recuperacao" hidden></p>
+            <p class="descricao-recuperar-senha">Informe o e-mail cadastrado. Nesta versão, o código aparece aqui para você testar a redefinição.</p>
+            <p class="mensagem-modal" id="mensagem-recuperacao" role="status" aria-live="polite" hidden></p>
 
             <div class="grupo-formulario">
                 <label for="recuperar-email">E-mail da conta</label>
-                <input type="email" id="recuperar-email" name="email_recuperacao" placeholder="Ex: seuemail@exemplo.com" required>
+                <input type="email" id="recuperar-email" name="email_recuperacao" placeholder="Ex: seuemail@exemplo.com" required autocomplete="email">
             </div>
 
-            <button type="submit" class="botao-enviar">Enviar Link de Recuperação</button>
-            <button type="button" class="botao-voltar-login" id="botao-voltar-login">Voltar para o Login</button>
+            <fieldset class="grupo-formulario" id="campos-redefinicao" hidden disabled>
+                <legend>Redefinir a senha</legend>
+                <div class="grupo-formulario">
+                    <label for="recuperar-codigo">Código de teste</label>
+                    <input id="recuperar-codigo" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+                </div>
+                <div class="grupo-formulario">
+                    <label for="recuperar-nova-senha">Nova senha</label>
+                    <input type="password" id="recuperar-nova-senha" minlength="8" autocomplete="new-password" required>
+                </div>
+                <div class="grupo-formulario">
+                    <label for="recuperar-confirmar-senha">Confirmar nova senha</label>
+                    <input type="password" id="recuperar-confirmar-senha" minlength="8" autocomplete="new-password" required>
+                </div>
+            </fieldset>
+            <button type="submit" class="botao botao-primario botao-enviar">Gerar código de teste</button>
+            <button type="button" class="botao botao-secundario botao-voltar-login" id="botao-voltar-login">Voltar para o Login</button>
         </form>
 
     </div>

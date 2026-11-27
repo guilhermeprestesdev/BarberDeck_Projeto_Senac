@@ -1,5 +1,8 @@
 // CONTROLADOR DO FLUXO DE AGENDAMENTO EM 4 ETAPAS (agendamento.js)
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+    if (!await window.DadosBarberDeck.pronto || !window.InterfaceBarberDeck.exigirSessao('cliente')) return;
+    const dados = window.DadosBarberDeck;
+    const escapar = window.InterfaceBarberDeck.escaparHTML;
     const containerAgendamento = document.getElementById('container-agendamento');
     const secaoPasso1 = document.getElementById('passo-1');
     const secaoPasso2 = document.getElementById('passo-2');
@@ -25,8 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const botaoPrincipal = document.getElementById('botao-acao-principal');
     const botaoSecundario = document.getElementById('botao-acao-secundaria');
 
-    const btnMesAnterior = document.getElementById('botao-mes-anterior');
-    const btnProximoMes = document.getElementById('botao-proximo-mes');
+    const botaoMesAnterior = document.getElementById('botao-mes-anterior');
+    const botaoProximoMes = document.getElementById('botao-proximo-mes');
     const mesAnoAtualEl = document.getElementById('mes-ano-atual');
     const containerDiasMes = document.getElementById('container-dias-mes');
     const listaHorariosEl = document.getElementById('lista-horarios-disponiveis');
@@ -46,17 +49,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const CHAVES_DIAS_SEMANA = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
 
     let passoAtual = 1;
-    let anoCalendario = 2026;
-    let mesCalendario = 9; // 9 = Outubro (0-indexed)
-    let diaSelecionadoNumero = 20;
-    let horarioSelecionadoValor = '14:30';
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    let anoCalendario = hoje.getFullYear();
+    let mesCalendario = hoje.getMonth();
+    let diaSelecionadoNumero = hoje.getDate();
+    let horarioSelecionadoValor = '';
 
     // Identifica a barbearia pela URL (?barbearia=ID) ou usa a principal
     const params = new URLSearchParams(window.location.search);
     const barbeariaIdParam = params.get('barbearia') || 1;
-    const barbeariaAtual = window.BarberDeckStore
-        ? window.BarberDeckStore.obterBarbeariaPorId(barbeariaIdParam)
-        : { id: 1, nome: 'Barbearia Navalha de Ouro', bairro: 'Centro', cidade: 'Erechim - RS', logradouro: 'Av. Maurício Cardoso, 500', whatsapp: '(54) 99985-3855', aberta: true, nota: 4.9, totalAvaliacoes: 128 };
+    const barbeariaAtual = dados.obterBarbeariaPorId(barbeariaIdParam);
+    if (!barbeariaAtual) {
+        containerAgendamento.innerHTML = '<p role="alert">Barbearia não encontrada. <a href="index.html">Voltar ao catálogo</a></p>';
+        return;
+    }
 
     // 1. Preenche o Cabeçalho da Barbearia e Breadcrumb
     function preencherCabecalhoBarbearia() {
@@ -72,45 +79,48 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (breadcrumbNome) breadcrumbNome.textContent = barbeariaAtual.nome;
         if (resumoNomeBarb) resumoNomeBarb.textContent = barbeariaAtual.nome;
-        if (vitrineFoto) vitrineFoto.src = barbeariaAtual.fotoCapa || '../images/imagem-topo-barber.jpg';
+        if (vitrineFoto) {
+            vitrineFoto.src = barbeariaAtual.fotoCapa || '../images/imagem-topo-barber.jpg';
+            vitrineFoto.alt = window.InterfaceBarberDeck.descreverImagem(vitrineFoto.src, barbeariaAtual.nome);
+        }
         if (vitrineTitulo) vitrineTitulo.textContent = barbeariaAtual.nome;
         if (vitrineStatus) {
             vitrineStatus.className = `selo-status-vitrine ${barbeariaAtual.aberta ? 'aberto' : 'fechado'}`;
             vitrineStatus.textContent = barbeariaAtual.aberta ? 'Aberta agora' : 'Fechada no momento';
         }
         if (vitrineAval) {
-            vitrineAval.textContent = `⭐ ${Number(barbeariaAtual.nota || 4.9).toFixed(1)} (${barbeariaAtual.totalAvaliacoes || 0} avaliações)`;
+            vitrineAval.textContent = `⭐ ${Number(barbeariaAtual.nota ?? 0).toFixed(1)} (${barbeariaAtual.totalAvaliacoes || 0} avaliações)`;
         }
         if (vitrineDesc) vitrineDesc.textContent = barbeariaAtual.descricao || '';
         if (vitrineEnd) {
-            vitrineEnd.innerHTML = `<img src="../icons/icon-local.svg" alt="" aria-hidden="true"> ${barbeariaAtual.logradouro} - ${barbeariaAtual.bairro}, ${barbeariaAtual.cidade}`;
+            vitrineEnd.innerHTML = `<img src="../icons/icon-local.svg" alt="" aria-hidden="true"> ${escapar(barbeariaAtual.logradouro)} - ${escapar(barbeariaAtual.bairro)}, ${escapar(barbeariaAtual.cidade)}`;
         }
         if (vitrineWhats) {
-            vitrineWhats.innerHTML = `<img src="../icons/icon-whatsapp.svg" alt="" aria-hidden="true"> ${barbeariaAtual.whatsapp}`;
+            vitrineWhats.innerHTML = `<img src="../icons/icon-whatsapp.svg" alt="" aria-hidden="true"> ${escapar(barbeariaAtual.whatsapp)}`;
         }
     }
 
-    // 2. Renderiza os Cartões de Serviços (Passo 1) a partir do BarberDeckStore
+    // 2. Renderiza os Cartões de Serviços (Passo 1) a partir do DadosBarberDeck
     function renderizarServicos() {
-        const estado = window.BarberDeckStore.obterEstado();
-        const servicosAtivos = (estado.servicos || []).filter(s => s.ativo);
+        const estado = window.DadosBarberDeck.obterEstado();
+        const servicosAtivos = dados.listarServicos(barbeariaAtual.id, true, estado);
 
         listaServicosEl.innerHTML = '<legend>Selecione um ou mais serviços</legend>';
 
-        servicosAtivos.forEach((servico, idx) => {
-            const marcadoInicial = (idx === 0 || idx === 2); // Marca Corte Degradê e Barba Completa inicialmente
-            const precoFormatado = window.BarberDeckStore.formatarMoeda(servico.preco);
+        servicosAtivos.forEach((servico, indice) => {
+            const marcadoInicial = (indice === 0 || indice === 2); // Marca Corte Degradê e Barba Completa inicialmente
+            const precoFormatado = window.DadosBarberDeck.formatarMoeda(servico.preco);
 
             const article = document.createElement('article');
             article.className = 'cartao-servico';
             article.innerHTML = `
                 <label class="rotulo-servico" for="chk-${servico.id}">
                     <span class="cabecalho-servico">
-                        <span class="nome-servico">${servico.nome}</span>
-                        <span class="descricao-servico">${servico.descricao || 'Atendimento especializado'}</span>
+                        <span class="nome-servico">${escapar(servico.nome)}</span>
+                        <span class="descricao-servico">${escapar(servico.descricao || 'Atendimento especializado')}</span>
                     </span>
                     <input type="checkbox" id="chk-${servico.id}" name="servicos" value="${servico.id}"
-                        data-nome="${servico.nome}" data-duracao="${servico.duracao}" data-preco="${servico.preco}"
+                        data-nome="${escapar(servico.nome)}" data-duracao="${servico.duracao}" data-preco="${servico.preco}"
                         ${marcadoInicial ? 'checked' : ''}>
                 </label>
                 <div class="detalhes-servico">
@@ -136,8 +146,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function obterServicosSelecionados() {
-        const checkboxes = Array.from(listaServicosEl.querySelectorAll('input[name="servicos"]:checked'));
-        return checkboxes.map(chk => ({
+        const opcoes = Array.from(listaServicosEl.querySelectorAll('input[name="servicos"]:checked'));
+        return opcoes.map(chk => ({
             id: chk.value,
             nome: chk.getAttribute('data-nome'),
             duracao: Number(chk.getAttribute('data-duracao')) || 30,
@@ -164,42 +174,46 @@ document.addEventListener('DOMContentLoaded', () => {
             somaValor += s.preco;
             const li = document.createElement('li');
             li.innerHTML = `
-                <span class="item-servico">${s.nome}</span>
-                <span class="item-valor">${window.BarberDeckStore.formatarMoeda(s.preco)}</span>
+                <span class="item-servico">${escapar(s.nome)}</span>
+                <span class="item-valor">${window.DadosBarberDeck.formatarMoeda(s.preco)}</span>
             `;
             resumoListaServicos.appendChild(li);
         });
 
         resumoDuracaoTotal.textContent = `${somaDuracao} min`;
-        resumoValorTotal.textContent = window.BarberDeckStore.formatarMoeda(somaValor);
+        resumoValorTotal.textContent = window.DadosBarberDeck.formatarMoeda(somaValor);
     }
 
     // 3. Renderiza os Barbeiros (Passo 2)
     function renderizarBarbeiros() {
-        const estado = window.BarberDeckStore.obterEstado();
-        const barbeirosAtivos = (estado.barbeiros || []).filter(b => b.ativo);
+        const estado = window.DadosBarberDeck.obterEstado();
+        const servicos = obterServicosSelecionados();
+        const barbeirosAtivos = dados.listarBarbeiros(barbeariaAtual.id, true, estado).filter(barbeiro =>
+            barbeiro.ativo && servicos.every(servico => !barbeiro.servicosIds || barbeiro.servicosIds.includes(servico.id))
+        );
         const radioAtual = listaBarbeirosEl.querySelector('input[name="barbeiro"]:checked');
-        const idSelecionadoAntes = radioAtual ? radioAtual.value : null;
+        const idSelecionadoAntes = radioAtual && barbeirosAtivos.some(barbeiro => barbeiro.id === radioAtual.value)
+            ? radioAtual.value : barbeirosAtivos[0]?.id;
 
         listaBarbeirosEl.innerHTML = '<legend>Selecione um profissional</legend>';
 
-        barbeirosAtivos.forEach((barb, idx) => {
-            const deveMarcar = idSelecionadoAntes ? (barb.id === idSelecionadoAntes) : (idx === 0);
-            const notaFormatada = Number(barb.nota || 4.9).toFixed(1);
+        barbeirosAtivos.forEach((barb, indice) => {
+            const deveMarcar = idSelecionadoAntes ? (barb.id === idSelecionadoAntes) : (indice === 0);
+            const notaFormatada = Number(barb.nota ?? 0).toFixed(1);
 
             const article = document.createElement('article');
             article.className = 'cartao-barbeiro';
             article.innerHTML = `
                 <label class="rotulo-barbeiro" for="radio-${barb.id}">
                     <input type="radio" id="radio-${barb.id}" name="barbeiro" value="${barb.id}"
-                        data-nome="${barb.nome}" data-especialidade="${barb.especialidade}" data-foto="${barb.foto}"
+                        data-nome="${escapar(barb.nome)}" data-especialidade="${escapar(barb.especialidade)}" data-foto="${escapar(barb.foto)}"
                         ${deveMarcar ? 'checked' : ''}>
                     <span class="foto-perfil">
-                        <img src="${barb.foto}" alt="Foto de ${barb.nome}" width="84" height="84">
+                        <img src="${escapar(barb.foto)}" alt="${escapar(window.InterfaceBarberDeck.descreverImagem(barb.foto || '../images/imagem-topo-barber.jpg', barb.nome))}" width="84" height="84">
                     </span>
                     <span class="info-barbeiro">
-                        <span class="nome-profissional">${barb.nome}</span>
-                        <span class="especialidade">${barb.especialidade}</span>
+                        <span class="nome-profissional">${escapar(barb.nome)}</span>
+                        <span class="especialidade">${escapar(barb.especialidade)}</span>
                         <span class="avaliacao">
                             <img src="../icons/icon-star.svg" alt="" aria-hidden="true" width="15" height="15">
                             <span class="nota">${notaFormatada} (${barb.totalAvaliacoes || 0} avaliações)</span>
@@ -220,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function obterBarbeiroSelecionado() {
         const radio = listaBarbeirosEl.querySelector('input[name="barbeiro"]:checked');
-        if (!radio) return { id: 'barb-1', nome: 'Lucas Ferreira', especialidade: 'Degradê e Barboterapia', foto: '../images/imagem-topo-barber.jpg' };
+        if (!radio) return null;
         return {
             id: radio.value,
             nome: radio.getAttribute('data-nome'),
@@ -231,9 +245,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function atualizarResumoBarbeiro() {
         const barb = obterBarbeiroSelecionado();
-        if (resumoFotoBarbeiro) resumoFotoBarbeiro.src = barb.foto;
-        if (resumoNomeBarbeiro) resumoNomeBarbeiro.textContent = barb.nome;
-        if (resumoEspecialidadeBarbeiro) resumoEspecialidadeBarbeiro.textContent = barb.especialidade;
+        resumoFotoBarbeiro.hidden = !barb;
+        if (barb) {
+            resumoFotoBarbeiro.src = barb.foto;
+            resumoFotoBarbeiro.alt = window.InterfaceBarberDeck.descreverImagem(barb.foto, barb.nome);
+        }
+        resumoNomeBarbeiro.textContent = barb?.nome || 'Nenhum profissional disponível';
+        resumoEspecialidadeBarbeiro.textContent = barb?.especialidade || '';
     }
 
     // 4. Renderiza o Calendário Mensal e os Horários Disponíveis (Passo 3)
@@ -245,11 +263,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderizarCalendario() {
         if (!containerDiasMes || !mesAnoAtualEl) return;
-        const estado = window.BarberDeckStore.obterEstado();
-        const horariosFunc = estado.horariosFuncionamento || {};
+        const estado = window.DadosBarberDeck.obterEstado();
+        const horariosFunc = dados.obterHorarios(barbeariaAtual.id, estado);
 
         mesAnoAtualEl.textContent = `${NOMES_MESES[mesCalendario]} ${anoCalendario}`;
         containerDiasMes.innerHTML = '';
+        botaoMesAnterior.disabled = anoCalendario === hoje.getFullYear() && mesCalendario === hoje.getMonth();
 
         const primeiroDiaSemana = new Date(anoCalendario, mesCalendario, 1).getDay();
         const totalDiasMes = new Date(anoCalendario, mesCalendario + 1, 0).getDate();
@@ -278,9 +297,10 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.className = 'botao-dia-calendario';
             btn.textContent = String(dia).padStart(2, '0');
 
-            if (!diaAberto) {
+            btn.setAttribute('aria-label', dados.formatarData(dataObj));
+            if (!diaAberto || dataObj < hoje) {
                 btn.disabled = true;
-                btn.title = 'Barbearia fechada neste dia da semana';
+                btn.title = dataObj < hoje ? 'Data passada' : 'Barbearia fechada neste dia da semana';
             } else {
                 if (dia === diaSelecionadoNumero) {
                     btn.classList.add('selecionado');
@@ -309,100 +329,25 @@ document.addEventListener('DOMContentLoaded', () => {
         renderizarHorariosDisponiveis();
     }
 
-    function converterHoraParaMinutos(horaStr) {
-        const [h, m] = (horaStr || '09:00').split(':').map(Number);
-        return (h * 60) + (m || 0);
-    }
-
-    function converterMinutosParaHora(totalMin) {
-        const h = String(Math.floor(totalMin / 60)).padStart(2, '0');
-        const m = String(totalMin % 60).padStart(2, '0');
-        return `${h}:${m}`;
-    }
-
     function renderizarHorariosDisponiveis() {
-        if (!listaHorariosEl) return;
-        const estado = window.BarberDeckStore.obterEstado();
-        const horariosFunc = estado.horariosFuncionamento || {};
-
-        const dataObj = new Date(anoCalendario, mesCalendario, diaSelecionadoNumero);
-        const chaveDia = CHAVES_DIAS_SEMANA[dataObj.getDay()];
-        const configDia = horariosFunc[chaveDia] || { ativo: true, inicio: '09:00', fim: '19:00', rotulo: 'Dia útil' };
-
-        if (!configDia.ativo) {
-            listaHorariosEl.innerHTML = '<div class="aviso-sem-horarios">O estabelecimento não abre neste dia da semana. Selecione outra data no calendário.</div>';
-            return;
-        }
-
-        const servicosSel = obterServicosSelecionados();
-        const duracaoTotal = servicosSel.reduce((acc, s) => acc + s.duracao, 0) || 30;
-        const barbeiroSel = obterBarbeiroSelecionado();
-        const dataFormatada = obterDataFormatadaSelecionada();
-
-        if (subtituloJanela) {
-            subtituloJanela.textContent = `Expediente (${configDia.rotulo}): ${configDia.inicio} às ${configDia.fim} • Duração estimada: ${duracaoTotal} min`;
-        }
-
-        const minAbertura = converterHoraParaMinutos(configDia.inicio);
-        const minFechamento = converterHoraParaMinutos(configDia.fim);
-
-        // Busca agendamentos ativos e bloqueios do barbeiro na data selecionada
-        const agendamentosOcupados = (estado.agendamentos || []).filter(
-            ag => ag.barbeiroId === barbeiroSel.id && ag.data === dataFormatada && ag.status === 'em-aberto'
-        );
-        const bloqueiosDia = (estado.bloqueiosAgenda || []).filter(
-            bl => bl.barbeiroId === barbeiroSel.id && bl.data === dataFormatada
-        );
-
-        listaHorariosEl.innerHTML = '';
-        let primeiroHorarioLivre = null;
-        let manteveHorarioAnterior = false;
-
-        for (let min = minAbertura; min + duracaoTotal <= minFechamento; min += 30) {
-            const horaCandidata = converterMinutosParaHora(min);
-            const fimCandidato = min + duracaoTotal;
-
-            // Verifica colisão com agendamentos existentes
-            const conflitaAgendamento = agendamentosOcupados.some((ag) => {
-                const agInicio = converterHoraParaMinutos(ag.hora);
-                const agFim = agInicio + (Number(ag.duracaoTotal) || 45);
-                return min < agFim && fimCandidato > agInicio;
-            });
-
-            // Verifica colisão com bloqueios de agenda (almoço/folga)
-            const conflitaBloqueio = bloqueiosDia.some((bl) => {
-                const blInicio = converterHoraParaMinutos(bl.inicio);
-                const blFim = converterHoraParaMinutos(bl.fim);
-                return min < blFim && fimCandidato > blInicio;
-            });
-
-            const estaOcupado = conflitaAgendamento || conflitaBloqueio;
-
-            if (!estaOcupado && !primeiroHorarioLivre) {
-                primeiroHorarioLivre = horaCandidata;
-            }
-            if (!estaOcupado && horaCandidata === horarioSelecionadoValor) {
-                manteveHorarioAnterior = true;
-            }
-
-            const label = document.createElement('label');
-            label.className = `cartao-horario ${estaOcupado ? 'ocupado' : ''}`;
-            label.innerHTML = `
-                <input type="radio" name="horario" value="${horaCandidata}" ${estaOcupado ? 'disabled' : ''}>
-                <span>${horaCandidata}</span>
-            `;
-            listaHorariosEl.appendChild(label);
-        }
-
-        if (!manteveHorarioAnterior && primeiroHorarioLivre) {
-            horarioSelecionadoValor = primeiroHorarioLivre;
-        }
-
-        const radioParaMarcar = listaHorariosEl.querySelector(`input[name="horario"][value="${horarioSelecionadoValor}"]:not(:disabled)`);
-        if (radioParaMarcar) {
-            radioParaMarcar.checked = true;
-        }
-
+        const servicos = obterServicosSelecionados();
+        const barbeiro = obterBarbeiroSelecionado();
+        const data = obterDataFormatadaSelecionada();
+        const horarios = barbeiro ? dados.obterDisponibilidade({
+            barbeariaId: barbeariaAtual.id, barbeiroId: barbeiro.id,
+            servicosIds: servicos.map(servico => servico.id), data
+        }) : [];
+        const configuracao = dados.obterHorarios(barbeariaAtual.id)[CHAVES_DIAS_SEMANA[new Date(anoCalendario, mesCalendario, diaSelecionadoNumero).getDay()]];
+        subtituloJanela.textContent = configuracao?.ativo
+            ? `Expediente: ${configuracao.inicio} às ${configuracao.fim} • Duração: ${servicos.reduce((total, servico) => total + servico.duracao, 0)} min`
+            : 'Escolha uma data de funcionamento.';
+        if (!horarios.some(item => item.disponivel && item.hora === horarioSelecionadoValor)) horarioSelecionadoValor = horarios.find(item => item.disponivel)?.hora || '';
+        listaHorariosEl.innerHTML = horarios.map(item => `
+            <label class="cartao-horario ${item.disponivel ? '' : 'ocupado'}">
+                <input type="radio" name="horario" value="${item.hora}" ${item.disponivel ? '' : 'disabled'} ${item.hora === horarioSelecionadoValor ? 'checked' : ''}>
+                <span>${item.hora}</span>
+            </label>
+        `).join('');
         atualizarTextoDataHora();
     }
 
@@ -413,8 +358,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    if (btnMesAnterior) {
-        btnMesAnterior.addEventListener('click', () => {
+    if (botaoMesAnterior) {
+        botaoMesAnterior.addEventListener('click', () => {
             mesCalendario -= 1;
             if (mesCalendario < 0) {
                 mesCalendario = 11;
@@ -424,8 +369,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (btnProximoMes) {
-        btnProximoMes.addEventListener('click', () => {
+    if (botaoProximoMes) {
+        botaoProximoMes.addEventListener('click', () => {
             mesCalendario += 1;
             if (mesCalendario > 11) {
                 mesCalendario = 0;
@@ -438,14 +383,31 @@ document.addEventListener('DOMContentLoaded', () => {
     function atualizarTextoDataHora() {
         const dataStr = obterDataFormatadaSelecionada();
         if (resumoDataHoraTexto) {
-            resumoDataHoraTexto.textContent = `${dataStr} às ${horarioSelecionadoValor}`;
+            resumoDataHoraTexto.textContent = horarioSelecionadoValor
+                ? `${dataStr} às ${horarioSelecionadoValor}`
+                : 'Nenhum horário disponível para esta data.';
         }
+        atualizarDisponibilidade();
+    }
+
+    function atualizarDisponibilidade() {
+        const semBarbeiro = !obterBarbeiroSelecionado();
+        const semHorario = !listaHorariosEl.querySelector('input:checked:not(:disabled)');
+        const indisponivel = (passoAtual >= 2 && semBarbeiro) || (passoAtual >= 3 && semHorario);
+        botaoPrincipal.disabled = indisponivel;
+        const aviso = document.getElementById('aviso-disponibilidade');
+        aviso.hidden = !indisponivel;
+        aviso.textContent = semBarbeiro
+            ? 'Nenhum profissional atende todos os serviços selecionados. Volte e ajuste os serviços.'
+            : 'Não há horários disponíveis nesta data. Escolha outro dia ou profissional.';
     }
 
     // 5. Controle de Navegação entre as 4 Etapas e Confirmação Final
     function atualizarEtapa(novoPasso) {
         passoAtual = Math.max(1, Math.min(4, novoPasso));
-        containerAgendamento.setAttribute('data-passo-atual', String(passoAtual));
+        containerAgendamento.dataset.passoAtual = String(passoAtual);
+        containerAgendamento.classList.toggle('confirmacao', passoAtual === 4);
+        document.getElementById('coluna-etapas').hidden = passoAtual === 4;
 
         secaoPasso1.hidden = (passoAtual !== 1);
         secaoPasso2.hidden = (passoAtual !== 2);
@@ -462,6 +424,8 @@ document.addEventListener('DOMContentLoaded', () => {
         indicadores.forEach((item, indice) => {
             const numeroEtapa = indice + 1;
             item.classList.toggle('ativo', numeroEtapa === passoAtual);
+            if (numeroEtapa === passoAtual) item.setAttribute('aria-current', 'step');
+            else item.removeAttribute('aria-current');
             item.classList.toggle('concluido', numeroEtapa < passoAtual);
         });
 
@@ -475,6 +439,7 @@ document.addEventListener('DOMContentLoaded', () => {
             botaoPrincipal.textContent = 'CONFIRMAR AGENDAMENTO';
             botaoSecundario.textContent = 'EDITAR AGENDAMENTO';
         }
+        atualizarDisponibilidade();
     }
 
     botaoPrincipal.addEventListener('click', () => {
@@ -491,37 +456,21 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Passo 4: Salva o novo agendamento no BarberDeckStore e redireciona para a Agenda
-        const estado = window.BarberDeckStore.obterEstado();
-        const barbeiroEscolhido = obterBarbeiroSelecionado();
-        const duracaoTotal = servicosEscolhidos.reduce((acc, s) => acc + s.duracao, 0);
-        const valorTotal = servicosEscolhidos.reduce((acc, s) => acc + s.preco, 0);
-        const dataFormatada = obterDataFormatadaSelecionada();
+        try {
+            dados.salvarAgendamento({
+                barbeariaId: barbeariaAtual.id,
+                barbeiroId: obterBarbeiroSelecionado()?.id,
+                servicosIds: servicosEscolhidos.map(servico => servico.id),
+                data: obterDataFormatadaSelecionada(),
+                hora: horarioSelecionadoValor
+            });
+            location.href = 'agenda.html';
+        } catch (erro) {
+            renderizarHorariosDisponiveis();
+            atualizarEtapa(3);
+            window.InterfaceBarberDeck.exibirMensagem(document.getElementById('aviso-disponibilidade'), erro.message);
+        }
 
-        const novoAgendamento = {
-            id: `ag-${Date.now()}`,
-            barbeariaId: barbeariaAtual.id,
-            barbeariaNome: barbeariaAtual.nome,
-            enderecoBarbearia: `${barbeariaAtual.logradouro} - ${barbeariaAtual.bairro}, ${barbeariaAtual.cidade}`,
-            clienteId: 1,
-            clienteNome: estado.cliente.nome,
-            clienteTelefone: estado.cliente.whatsapp,
-            barbeiroId: barbeiroEscolhido.id,
-            barbeiroNome: barbeiroEscolhido.nome,
-            servicos: servicosEscolhidos.map(s => s.nome),
-            duracaoTotal,
-            valorTotal,
-            data: dataFormatada,
-            hora: horarioSelecionadoValor,
-            ehHojeBarbearia: true,
-            status: 'em-aberto',
-            avaliacao: null
-        };
-
-        estado.agendamentos.unshift(novoAgendamento);
-        window.BarberDeckStore.salvarEstado(estado);
-
-        window.location.href = 'agenda.html';
     });
 
     botaoSecundario.addEventListener('click', () => {

@@ -6,8 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="keywords" content="dashboard barbearia, gestão de horários, barbeiros, serviços, faturamento, BarberDeck">
     <meta name="description" content="Painel de controle da barbearia no BarberDeck: acompanhe métricas, edite horários de funcionamento, barbeiros e serviços.">
-    <title>Dashboard - BarberDeck</title>
-    <script src="../js/header-footer-component.js" defer></script>
+    <title>Painel - BarberDeck</title>
+    <script src="../js/dados.js" defer></script>
+    <script src="../js/componentes.js" defer></script>
     <script src="../js/dashboard.js" defer></script>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/header.css">
@@ -16,25 +17,27 @@
 </head>
 
 <body>
-    <barber-header></barber-header>
+    <a class="pular-conteudo" href="#container-pagina-painel">Pular para o conteúdo</a>
+    <cabecalho-barberdeck></cabecalho-barberdeck>
 
-    <main class="conteudo-principal pagina-dashboard" id="container-pagina-dashboard">
+    <main class="conteudo-principal pagina-painel" id="container-pagina-painel" tabindex="-1" hidden>
+        <p class="mensagem-modal" id="mensagem-painel" role="status" hidden></p>
 
-        <section class="secao-topo-dashboard" aria-labelledby="titulo-nome-barbearia">
-            <p class="rotulo-pagina-dashboard">Dashboard Operacional (Barbearia)</p>
+        <section class="secao-topo-painel" aria-labelledby="titulo-nome-barbearia">
+            <p class="rotulo-pagina-painel">Painel Operacional (Barbearia)</p>
 
             <div class="barra-identificacao-barbearia">
                 <div class="bloco-titulo-barbearia">
-                    <h1 id="titulo-nome-barbearia" class="nome-barbearia-dashboard">Barbearia Navalha de Ouro</h1>
+                    <h1 id="titulo-nome-barbearia" class="nome-barbearia-painel">Barbearia Navalha de Ouro</h1>
                     <p class="subtitulo-visao-unidade">
                         <span id="mes-ano-referencia">Outubro 2026</span>
                         <span class="separador-barra" aria-hidden="true">|</span>
-                        <span id="endereco-resumo-dashboard">Av. Maurício Cardoso, 500 - Centro, Erechim - RS</span>
+                        <span id="endereco-resumo-painel">Av. Maurício Cardoso, 500 - Centro, Erechim - RS</span>
                     </p>
                 </div>
 
-                <div class="acoes-topo-dashboard">
-                    <a href="perfil.html?modo=barbearia" class="botao-editar-barbearia-topo">
+                <div class="acoes-topo-painel">
+                    <a href="perfil.html?modo=barbearia" class="botao botao-secundario botao-editar-barbearia-topo">
                         <img src="../icons/icon-editar.svg" alt="" aria-hidden="true">
                         <span>Editar Dados da Conta</span>
                     </a>
@@ -48,7 +51,7 @@
             </div>
         </section>
 
-        <section class="grade-metricas-dashboard" aria-label="Indicadores de desempenho mensal">
+        <section class="grade-metricas-painel" aria-label="Indicadores de desempenho mensal">
 
             <!-- CARTÃO 1: FATURAMENTO MENSAL -->
             <article class="cartao-metrica">
@@ -103,8 +106,8 @@
         <section class="grade-paineis-gestao" aria-label="Configurações de horários, barbeiros e serviços">
 
             <!-- COLUNA ESQUERDA: HORÁRIO DE FUNCIONAMENTO -->
-            <div class="painel-dashboard painel-horario-funcionamento">
-                <h2 class="titulo-painel-dashboard">Horário de funcionamento</h2>
+            <div class="painel-gestao painel-horario-funcionamento">
+                <h2 class="titulo-painel-gestao">Horário de funcionamento</h2>
 
                 <form class="formulario-horarios" id="formulario-horarios" novalidate>
                     <ul class="lista-dias-funcionamento" id="lista-dias-funcionamento">
@@ -113,7 +116,7 @@
                         <li class="linha-dia-funcionamento" data-dia="segunda">
                             <div class="bloco-dia-chave">
                                 <label class="chave-seletora" aria-label="Ativar funcionamento na Segunda-feira">
-                                    <input type="checkbox" class="checkbox-dia-funcionamento" name="ativo_segunda" checked>
+                                    <input type="checkbox" class="seletor-dia-funcionamento" name="ativo_segunda" checked>
                                     <span class="trilho-chave"></span>
                                 </label>
                                 <span class="nome-dia-semana">Segunda Feira</span>
@@ -130,7 +133,7 @@
                         <li class="linha-dia-funcionamento" data-dia="terca">
                             <div class="bloco-dia-chave">
                                 <label class="chave-seletora" aria-label="Ativar funcionamento na Terça-feira">
-                                    <input type="checkbox" class="checkbox-dia-funcionamento" name="ativo_terca" checked>
+                                    <input type="checkbox" class="seletor-dia-funcionamento" name="ativo_terca" checked>
                                     <span class="trilho-chave"></span>
                                 </label>
                                 <span class="nome-dia-semana">Terça Feira</span>
@@ -147,7 +150,7 @@
                         <li class="linha-dia-funcionamento" data-dia="quarta">
                             <div class="bloco-dia-chave">
                                 <label class="chave-seletora" aria-label="Ativar funcionamento na Quarta-feira">
-                                    <input type="checkbox" class="checkbox-dia-funcionamento" name="ativo_quarta" checked>
+                                    <input type="checkbox" class="seletor-dia-funcionamento" name="ativo_quarta" checked>
                                     <span class="trilho-chave"></span>
                                 </label>
                                 <span class="nome-dia-semana">Quarta Feira</span>
@@ -164,7 +167,7 @@
                         <li class="linha-dia-funcionamento" data-dia="quinta">
                             <div class="bloco-dia-chave">
                                 <label class="chave-seletora" aria-label="Ativar funcionamento na Quinta-feira">
-                                    <input type="checkbox" class="checkbox-dia-funcionamento" name="ativo_quinta" checked>
+                                    <input type="checkbox" class="seletor-dia-funcionamento" name="ativo_quinta" checked>
                                     <span class="trilho-chave"></span>
                                 </label>
                                 <span class="nome-dia-semana">Quinta Feira</span>
@@ -181,7 +184,7 @@
                         <li class="linha-dia-funcionamento" data-dia="sexta">
                             <div class="bloco-dia-chave">
                                 <label class="chave-seletora" aria-label="Ativar funcionamento na Sexta-feira">
-                                    <input type="checkbox" class="checkbox-dia-funcionamento" name="ativo_sexta" checked>
+                                    <input type="checkbox" class="seletor-dia-funcionamento" name="ativo_sexta" checked>
                                     <span class="trilho-chave"></span>
                                 </label>
                                 <span class="nome-dia-semana">Sexta Feira</span>
@@ -198,7 +201,7 @@
                         <li class="linha-dia-funcionamento" data-dia="sabado">
                             <div class="bloco-dia-chave">
                                 <label class="chave-seletora" aria-label="Ativar funcionamento no Sábado">
-                                    <input type="checkbox" class="checkbox-dia-funcionamento" name="ativo_sabado" checked>
+                                    <input type="checkbox" class="seletor-dia-funcionamento" name="ativo_sabado" checked>
                                     <span class="trilho-chave"></span>
                                 </label>
                                 <span class="nome-dia-semana">Sábado</span>
@@ -215,7 +218,7 @@
                         <li class="linha-dia-funcionamento dia-fechado" data-dia="domingo">
                             <div class="bloco-dia-chave">
                                 <label class="chave-seletora" aria-label="Ativar funcionamento no Domingo">
-                                    <input type="checkbox" class="checkbox-dia-funcionamento" name="ativo_domingo">
+                                    <input type="checkbox" class="seletor-dia-funcionamento" name="ativo_domingo">
                                     <span class="trilho-chave"></span>
                                 </label>
                                 <span class="nome-dia-semana">Domingo</span>
@@ -231,7 +234,7 @@
                     </ul>
 
                     <div class="rodape-painel-horarios">
-                        <button type="submit" class="botao-salvar-horarios" id="botao-salvar-horarios">
+                        <button type="submit" class="botao botao-primario botao-salvar-horarios" id="botao-salvar-horarios">
                             Salvar Horários
                         </button>
                     </div>
@@ -239,32 +242,32 @@
             </div>
 
             <!-- COLUNA DIREITA: GESTÃO DE BARBEIROS E SERVIÇOS -->
-            <div class="painel-dashboard painel-barbeiros-servicos">
+            <div class="painel-gestao painel-barbeiros-servicos">
 
                 <!-- Cabeçalho com botão de adicionar item e seletor em pílula (Barbeiros | Serviços) -->
                 <header class="topo-painel-listagem">
-                    <button type="button" class="botao-adicionar-item" id="botao-adicionar-item">
+                    <button type="button" class="botao botao-secundario botao-adicionar-item" id="botao-adicionar-item">
                         + Adicionar Barbeiro
                     </button>
 
-                    <div class="alternador-abas-dashboard" role="tablist" aria-label="Alternar entre Barbeiros e Serviços">
-                        <button type="button" class="botao-aba-dashboard ativo" id="aba-barbeiros" role="tab" aria-selected="true" aria-controls="secao-lista-barbeiros" data-aba="barbeiros">
+                    <div class="alternador-abas-painel" role="tablist" aria-label="Alternar entre Barbeiros e Serviços">
+                        <button type="button" class="botao-aba-painel ativo" id="aba-barbeiros" role="tab" aria-selected="true" aria-controls="secao-lista-barbeiros" data-aba="barbeiros">
                             Barbeiros
                         </button>
-                        <button type="button" class="botao-aba-dashboard" id="aba-servicos" role="tab" aria-selected="false" aria-controls="secao-lista-servicos" data-aba="servicos">
+                        <button type="button" class="botao-aba-painel" id="aba-servicos" role="tab" aria-selected="false" aria-controls="secao-lista-servicos" data-aba="servicos">
                             Serviços
                         </button>
                     </div>
                 </header>
 
-                <div class="conteudo-aba-dashboard" id="secao-lista-barbeiros" role="tabpanel" aria-labelledby="aba-barbeiros">
-                    <ul class="lista-itens-dashboard" id="lista-barbeiros-dashboard">
+                <div class="conteudo-aba-painel" id="secao-lista-barbeiros" role="tabpanel" aria-labelledby="aba-barbeiros">
+                    <ul class="lista-itens-painel" id="lista-barbeiros-painel">
                         <!-- Renderizado dinamicamente por dashboard.js -->
                     </ul>
                 </div>
 
-                <div class="conteudo-aba-dashboard" id="secao-lista-servicos" role="tabpanel" aria-labelledby="aba-servicos" hidden>
-                    <ul class="lista-itens-dashboard" id="lista-servicos-dashboard">
+                <div class="conteudo-aba-painel" id="secao-lista-servicos" role="tabpanel" aria-labelledby="aba-servicos" hidden>
+                    <ul class="lista-itens-painel" id="lista-servicos-painel">
                         <!-- Renderizado dinamicamente por dashboard.js -->
                     </ul>
                 </div>
@@ -276,23 +279,23 @@
     </main>
 
     <!-- MODAL PARA ADICIONAR / EDITAR BARBEIRO -->
-    <dialog class="modal-dashboard" id="modal-dashboard-barbeiro">
-        <div class="cartao-modal-dashboard">
+    <dialog class="modal-painel" id="modal-painel-barbeiro" aria-label="Painel barbeiro">
+        <div class="cartao-modal-painel">
             <button type="button" class="botao-fechar" id="fechar-modal-barbeiro" aria-label="Fechar">
                 <img src="../icons/icon-x.svg" alt="" aria-hidden="true">
             </button>
 
-            <h3 class="titulo-modal-dashboard" id="titulo-modal-barbeiro">Editar Barbeiro</h3>
-            <p class="subtitulo-modal-dashboard">Configure os dados, a foto e os serviços realizados pelo profissional</p>
+            <h3 class="titulo-modal-painel" id="titulo-modal-barbeiro">Editar Barbeiro</h3>
+            <p class="subtitulo-modal-painel">Configure os dados, a foto e os serviços realizados pelo profissional</p>
 
-            <form class="formulario-modal-dashboard" id="formulario-modal-barbeiro">
+            <form class="formulario-modal-painel" id="formulario-modal-barbeiro">
                 <div class="bloco-foto-modal-barbeiro">
-                    <figure class="preview-avatar-modal">
-                        <img src="../images/imagem-topo-barber.jpg" alt="Preview da foto do barbeiro" id="preview-foto-modal-barbeiro">
+                    <figure class="previa-retrato-modal">
+                        <img src="../images/imagem-topo-barber.jpg" alt="Computadores e celular exibindo um painel de agendamentos em uma barbearia." id="previa-foto-modal-barbeiro">
                     </figure>
                     <div class="controles-foto-modal">
-                        <label for="upload-foto-modal-barbeiro" class="botao-upload-modal">Escolher Foto do Barbeiro</label>
-                        <input type="file" id="upload-foto-modal-barbeiro" accept="image/*" hidden>
+                        <label for="selecao-foto-modal-barbeiro" class="botao botao-secundario botao-selecao-modal">Escolher Foto do Barbeiro</label>
+                        <input type="file" id="selecao-foto-modal-barbeiro" accept="image/*" hidden>
                         <span class="dica-foto-modal">Formatos JPG ou PNG</span>
                     </div>
                 </div>
@@ -307,32 +310,32 @@
                     <input type="text" id="campo-especialidade-barbeiro" name="especialidade" placeholder="Ex: Degradê e Barboterapia" required>
                 </div>
 
-                <div class="grupo-formulario">
-                    <label>Serviços Realizados pelo Profissional</label>
-                    <div class="grade-checkboxes-servicos-barbeiro" id="checkboxes-servicos-barbeiro">
+                <fieldset class="grupo-formulario grupo-opcoes">
+                    <legend>Serviços Realizados pelo Profissional</legend>
+                    <div class="grade-opcoes-servicos-barbeiro" id="opcoes-servicos-barbeiro">
                         <!-- Checkboxes preenchidas dinamicamente -->
                     </div>
-                </div>
+                </fieldset>
 
-                <div class="acoes-modal-dashboard">
-                    <button type="button" class="botao-cancelar-modal" id="cancelar-modal-barbeiro">Cancelar</button>
-                    <button type="submit" class="botao-salvar-modal">Salvar Barbeiro</button>
+                <div class="acoes-modal-painel">
+                    <button type="button" class="botao botao-secundario botao-cancelar-modal" id="cancelar-modal-barbeiro">Cancelar</button>
+                    <button type="submit" class="botao botao-primario botao-salvar-modal">Salvar Barbeiro</button>
                 </div>
             </form>
         </div>
     </dialog>
 
     <!-- MODAL PARA ADICIONAR / EDITAR SERVIÇO -->
-    <dialog class="modal-dashboard" id="modal-dashboard-servico">
-        <div class="cartao-modal-dashboard">
+    <dialog class="modal-painel" id="modal-painel-servico" aria-label="Painel servico">
+        <div class="cartao-modal-painel">
             <button type="button" class="botao-fechar" id="fechar-modal-servico" aria-label="Fechar">
                 <img src="../icons/icon-x.svg" alt="" aria-hidden="true">
             </button>
 
-            <h3 class="titulo-modal-dashboard" id="titulo-modal-servico">Editar Serviço</h3>
-            <p class="subtitulo-modal-dashboard">Configure nome, descrição, categoria, duração em minutos e valor</p>
+            <h3 class="titulo-modal-painel" id="titulo-modal-servico">Editar Serviço</h3>
+            <p class="subtitulo-modal-painel">Configure nome, descrição, categoria, duração em minutos e valor</p>
 
-            <form class="formulario-modal-dashboard" id="formulario-modal-servico">
+            <form class="formulario-modal-painel" id="formulario-modal-servico">
                 <div class="grupo-formulario">
                     <label for="campo-nome-servico">Nome do Serviço</label>
                     <input type="text" id="campo-nome-servico" name="nome_servico" placeholder="Ex: Corte Degradê" required>
@@ -343,7 +346,7 @@
                     <input type="text" id="campo-descricao-servico" name="descricao_servico" placeholder="Ex: Acabamento na navalha com transição suave" required>
                 </div>
 
-                <div class="linha-formulario-modalTres">
+                <div class="linha-formulario-tres-colunas">
                     <div class="grupo-formulario">
                         <label for="campo-categoria-servico">Categoria</label>
                         <select id="campo-categoria-servico" name="categoria_servico" required>
@@ -366,15 +369,15 @@
                     </div>
                 </div>
 
-                <div class="acoes-modal-dashboard">
-                    <button type="button" class="botao-cancelar-modal" id="cancelar-modal-servico">Cancelar</button>
-                    <button type="submit" class="botao-salvar-modal">Salvar Serviço</button>
+                <div class="acoes-modal-painel">
+                    <button type="button" class="botao botao-secundario botao-cancelar-modal" id="cancelar-modal-servico">Cancelar</button>
+                    <button type="submit" class="botao botao-primario botao-salvar-modal">Salvar Serviço</button>
                 </div>
             </form>
         </div>
     </dialog>
 
-    <barber-footer></barber-footer>
+    <rodape-barberdeck></rodape-barberdeck>
 </body>
 
 </html>

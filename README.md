@@ -1,44 +1,48 @@
-# 💈 BarberDeck — Smart Booking for Modern Barbershops
+# BarberDeck
 
-O **BarberDeck** é um sistema web completo desenvolvido para simplificar o agendamento de serviços em barbearias, oferecendo um controle eficiente tanto para o cliente quanto para a equipe do estabelecimento.
+Site de estudo com HTML, CSS e JavaScript. Um JSON fornece os dados iniciais, e as alterações ficam salvas no navegador. Não precisa instalar pacotes nem configurar banco de dados.
 
----
+## Executar
 
-## 🚀 Funcionalidades Principal
+No terminal, na raiz desta pasta:
 
-### 👤 Cliente
-- **Busca de Barbearias:** Encontre barbearia por nome ou localização.
-- **Fluxo Guiado de Agendamento:** Escolha de data, barbeiro, serviço e horário disponível em tempo real.
-- **Painel de Agendamentos:** Visualização do histórico e cancelamento de reservas.
+```powershell
+node iniciar.cjs
+```
 
-### ✂️ Funcionário (Barbeiro)
-- **Agenda em Tempo Real:** Visualização cronológica dos atendimentos do dia/semana.
-- **Gestão de Agendamentos:** Permite incluir atendimentos presenciais/telefônicos, alterar horários ou cancelar.
+Abra [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Use `Ctrl+C` para encerrar o servidor.
 
-### 🏢 Barbearia / Dono
-- **Configuração da Empresa:** Horários de funcionamento, fotos e localização.
-- **Gestão da Equipe & Serviços:** Cadastro de barbeiros e vínculo com o catálogo de serviços.
+Também funciona com Live Server, acessando `siteBarberDeck/src/html/index.html`. Use um servidor local porque o site carrega o JSON e os componentes por `fetch`.
 
----
+## Testar pelas telas do site
 
-## 🛠️ Tecnologias Utilizadas
+Clique em **Entrar**. Você pode preencher uma conta de exemplo pelos botões do próprio formulário ou usar:
 
-- **Backend:** PHP (PDO)
-- **Banco de Dados:** MySQL
-- **Frontend:** HTML5, CSS3, Tailwind CSS
-- **Arquitetura:** MVC / Modulada
+| Perfil | E-mail | Senha inicial |
+| --- | --- | --- |
+| Cliente | `joao.silva@email.com` | `12345678` |
+| Barbearia | `contato@navalhadeouro.com.br` | `12345678` |
 
----
+Como cliente, teste a busca, os agendamentos, a edição, o cancelamento, as avaliações e o perfil. Como barbearia, teste a agenda, os atendimentos de balcão, os bloqueios, os serviços, os profissionais e os horários de funcionamento.
 
-## 🗄️ Estrutura do Banco de Dados
+Também é possível cadastrar novas contas. Uma barbearia nova começa com catálogo vazio: cadastre os serviços e depois os profissionais que os realizam.
 
-O banco de dados é composto por 7 tabelas com relacionamentos dinâmicos e cálculo de horários por tempo de serviço:
-- `usuarios`, `barbearias`, `horarios_barbearia`, `funcionarios`, `servicos`, `funcionario_servicos`, `agendamentos`.
+## Código e dados
 
----
+- `siteBarberDeck/src/dados/banco.json`: exemplos iniciais de contas, serviços e agendamentos.
+- `siteBarberDeck/src/js/dados.js`: funções usadas pelas telas para consultar e salvar os dados.
+- `siteBarberDeck/src/js/componentes.js`: cabeçalho, rodapé, login e funções comuns da interface.
+- Os demais arquivos JavaScript cuidam de cada página.
 
-## 🔧 Como Executar o Projeto Localmente
+O JSON é lido no primeiro uso, e as alterações ficam em `localStorage`, na chave `barberdeck_estado_v2`. O arquivo original não é reescrito. Os dados já salvos continuam disponíveis usando o mesmo endereço e a mesma porta.
 
-1. Clone o repositório:
-   ```bash
-   git clone [https://github.com/seu-usuario/barberdeck.git](https://github.com/seu-usuario/barberdeck.git)
+Esta versão serve para testar a interface. A recuperação de senha usa um código exibido na tela; não há envio real de mensagens nem cobrança.
+
+As observações da professora permanecem em [NOTAS-PROF.md](NOTAS-PROF.md).
+
+## Verificações do código
+
+```powershell
+node --test tests/dados.test.cjs
+python tests/verificar_projeto.py
+```
