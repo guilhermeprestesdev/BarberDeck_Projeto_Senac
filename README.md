@@ -40,6 +40,16 @@ Esta versão serve para testar a interface. A recuperação de senha usa um cód
 
 As observações da professora permanecem em [NOTAS-PROF.md](NOTAS-PROF.md).
 
+## Recursos das aulas
+
+Há tabela no resumo, CSS nesting, formatação com Intl, validação por campo, sugestões de cidades e um gráfico no painel. O visual é somente escuro. O filtro da agenda usa `sessionStorage`, separado por conta.
+
+Os comentários explicam os blocos e as funções dos arquivos próprios do projeto. O JSON não recebe comentários porque esse formato não os aceita; suas listas representam clientes, barbearias, profissionais, serviços, agendamentos e bloqueios.
+
+O [guia em HTML](APRESENTACAO.html) abre com dois cliques no navegador. Há também versões em [Markdown](APRESENTACAO.md) e [texto](APRESENTACAO.txt), todas na raiz da pasta, com testes manuais, os 35 itens dos checklists e referências de arquivo/linha. Os [créditos das imagens](siteBarberDeck/src/images/README.md) registram sua origem. Os PDFs de documentação antiga descrevem o planejamento de uma versão com servidor; o código atual é a demonstração local descrita aqui.
+
+Fonte Inter, jQuery e Chart.js entram por CDN e precisam de internet. Sem as bibliotecas, a validação nativa e os números do painel continuam disponíveis. Referências: [Inter](https://rsms.me/inter/), [jQuery](https://api.jquery.com/on/) e [Chart.js](https://www.chartjs.org/docs/latest/getting-started/integration.html).
+
 ## Verificações do código
 
 ```powershell

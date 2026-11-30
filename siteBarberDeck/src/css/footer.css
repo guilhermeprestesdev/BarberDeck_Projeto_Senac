@@ -1,3 +1,4 @@
+/* Organiza os contatos e os links do rodapé. */
 .rodape-principal {
     width: 100%;
     background-color: var(--fundo-cabecalho);
@@ -16,7 +17,7 @@
     gap: 3rem;
 }
 
-/* 1. Bloco Logo e Descrição */
+/* Bloco Logo e Descrição */
 .marca-rodape {
     display: flex;
     flex-direction: column;
@@ -143,9 +144,7 @@
     color: var(--destaque-principal);
 }
 
-/* ==========================================================================
-   RESPONSIVIDADE DO FOOTER
-   ========================================================================== */
+/* Responsividade do footer */
 @media (max-width: 1024px) {
     .container-rodape {
         grid-template-columns: 1fr 1fr;

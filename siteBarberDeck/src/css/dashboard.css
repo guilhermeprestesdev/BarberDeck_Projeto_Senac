@@ -1,3 +1,4 @@
+/* Organiza os indicadores, o expediente, o catálogo e o gráfico. */
 .pagina-painel {
     max-width: 1200px;
     margin: 0 auto;
@@ -5,9 +6,7 @@
     gap: 2.25rem;
 }
 
-/* ==========================================================================
-   1. CABEÇALHO DO PAINEL E BOTÃO DE STATUS DA BARBEARIA
-   ========================================================================== */
+/* Cabeçalho do painel e botão de status da barbearia */
 .secao-topo-painel {
     display: flex;
     flex-direction: column;
@@ -112,9 +111,7 @@
     filter: brightness(1.1);
 }
 
-/* ==========================================================================
-   2. GRADE DE MÉTRICAS
-   ========================================================================== */
+/* Grade de métricas */
 .grade-metricas-painel {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -194,9 +191,7 @@
     font-weight: 700;
 }
 
-/* ==========================================================================
-   3. GRADE INFERIOR: HORÁRIO DE FUNCIONAMENTO + BARBEIROS / SERVIÇOS
-   ========================================================================== */
+/* Grade inferior: horário de funcionamento + barbeiros / serviços */
 .grade-paineis-gestao {
     display: grid;
     grid-template-columns: 1fr 1.15fr;
@@ -222,9 +217,7 @@
     letter-spacing: -0.01em;
 }
 
-/* ==========================================================================
-   4. COMPONENTE CHAVE SELETORA (TOGGLE SWITCH)
-   ========================================================================== */
+/* Componente chave seletora (toggle switch) */
 .chave-seletora {
     position: relative;
     display: inline-flex;
@@ -281,9 +274,7 @@
     outline-offset: 2px;
 }
 
-/* ==========================================================================
-   5. PAINEL ESQUERDO: HORÁRIO DE FUNCIONAMENTO
-   ========================================================================== */
+/* Painel esquerdo: horário de funcionamento */
 .formulario-horarios {
     display: flex;
     flex-direction: column;
@@ -369,9 +360,7 @@
     padding-top: 0.5rem;
 }
 
-/* ==========================================================================
-   6. PAINEL DIREITO: ABAS E LISTAGEM DE BARBEIROS E SERVIÇOS
-   ========================================================================== */
+/* Painel direito: abas e listagem de barbeiros e serviços */
 .topo-painel-listagem {
     display: flex;
     align-items: center;
@@ -598,9 +587,7 @@
     transform: scale(1.08);
 }
 
-/* ==========================================================================
-   7. MODAIS DE EDIÇÃO / CRIAÇÃO (BARBEIRO E SERVIÇO)
-   ========================================================================== */
+/* Modais de edição / criação (barbeiro e serviço) */
 .modal-painel {
     margin: auto;
     border: none;
@@ -613,7 +600,7 @@
 }
 
 .modal-painel::backdrop {
-    background: rgba(0, 0, 0, 0.78);
+    background: var(--fundo-modal);
     backdrop-filter: blur(5px);
 }
 
@@ -727,9 +714,7 @@
     margin-top: 0.5rem;
 }
 
-/* ==========================================================================
-   8. RESPONSIVIDADE (TABLET E MOBILE)
-   ========================================================================== */
+/* Responsividade (tablet e mobile) */
 @media (max-width: 1024px) {
     .grade-metricas-painel {
         grid-template-columns: repeat(2, 1fr);
@@ -800,4 +785,35 @@
     .grade-opcoes-servicos-barbeiro {
         grid-template-columns: 1fr;
     }
+}
+
+/* O gráfico usa o mesmo cartão e a mesma paleta dos indicadores. */
+.painel-grafico {
+    padding: 1.5rem;
+    border: 1px solid var(--borda-cartao);
+    border-radius: var(--raio-grande);
+    background: var(--fundo-cartao);
+
+    h2 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    p {
+        color: var(--texto-secundario);
+    }
+}
+
+/* A altura vem do contêiner, e o Chart.js adapta a largura. */
+.moldura-grafico {
+    position: relative;
+    height: 260px;
+    margin-top: 1rem;
+}
+
+/* Sem a biblioteca, os mesmos números continuam disponíveis nesta lista. */
+.lista-resumo-grafico {
+    margin-top: 1rem;
+    padding-left: 1.25rem;
+    color: var(--texto-secundario);
 }

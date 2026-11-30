@@ -1,3 +1,4 @@
+// Cadastro de cliente e barbearia em passos, usando as mesmas regras de dados.
 document.addEventListener('DOMContentLoaded', async () => {
     if (!await window.DadosBarberDeck.pronto) return;
     const pagina = document.getElementById('container-pagina-cadastro');
@@ -5,6 +6,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const parametros = new URLSearchParams(location.search);
     let perfilAtual = parametros.get('perfil') === 'barbearia' ? 'barbearia' : 'cliente';
 
+    // Cada perfil tem seus próprios campos e guarda o passo em que o usuário está.
     const perfis = {};
     for (const tipo of ['cliente', 'barbearia']) {
         const formulario = document.getElementById(`formulario-cadastro-${tipo}`);
@@ -19,6 +21,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         };
     }
 
+    // Mostra o perfil e o passo escolhidos e atualiza os indicadores.
     function atualizarInterface() {
         const atual = perfis[perfilAtual];
         pagina.dataset.perfil = perfilAtual;
@@ -43,6 +46,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    // Confere apenas os campos do passo atual antes de avançar.
     function validarEtapa(perfil) {
         for (const campo of perfil.etapas[perfil.passo].querySelectorAll('input[required]')) {
             campo.setCustomValidity('');
@@ -62,11 +66,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         return true;
     }
 
+    // Lê os campos do perfil escolhido e pede à camada de dados para salvar.
     function criarConta() {
         const campos = perfilAtual === 'cliente'
             ? ['nome', 'whatsapp', 'cidade', 'email', 'senha']
             : ['nome', 'cnpj', 'whatsapp', 'cep', 'cidade', 'bairro', 'logradouro', 'email', 'senha'];
-        const entrada = Object.fromEntries(campos.map(campo => [campo, document.getElementById(`${perfilAtual}-${campo}`).value]));
+        // Monta um objeto com o nome e o valor de cada campo deste perfil.
+        const entrada = {};
+        for (const campo of campos) {
+            entrada[campo] = document.getElementById(`${perfilAtual}-${campo}`).value;
+        }
         entrada.plano = parametros.get('plano') || 'inicial';
         try {
             window.DadosBarberDeck.cadastrarConta(perfilAtual, entrada);
@@ -78,6 +87,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
+    // Liga os botões de perfil, voltar e avançar aos mesmos formulários.
     for (const [tipo, perfil] of Object.entries(perfis)) {
         perfil.botao.addEventListener('click', () => {
             perfilAtual = tipo;

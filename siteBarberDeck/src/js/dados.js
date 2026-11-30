@@ -1,16 +1,27 @@
-// Banco de testes: lê o JSON inicial e grava as alterações no navegador.
-// As páginas usam estas funções; nenhuma delas precisa conhecer PHP ou MySQL.
+
 window.DadosBarberDeck = (() => {
     const CHAVE = 'barberdeck_estado_v2';
     const DIAS = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
+    // Intl cuida da apresentação; os cálculos continuam usando números e datas.
+    const moedaBrasil = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+    const dataBrasil = new Intl.DateTimeFormat('pt-BR', {
+        day: '2-digit', month: '2-digit', year: 'numeric'
+    });
+    // Este é o estado de quem ainda não entrou em uma conta.
     const visitante = () => ({ tipo: 'visitante', usuarioId: null, barbeariaId: null });
+    // A cópia evita mudar o objeto original antes de validar uma alteração.
     const copiar = valor => JSON.parse(JSON.stringify(valor));
+    // Padroniza campos de texto e remove espaços nas pontas.
     const texto = valor => String(valor ?? '').trim();
+    // Telefone, CEP e CNPJ usam apenas os números na validação.
     const digitos = valor => texto(valor).replace(/\D/g, '');
+    // Uma regra que falhar interrompe a ação e chega ao catch do formulário.
     const exigir = (condicao, mensagem) => { if (!condicao) throw new Error(mensagem); };
+    // O identificador combina o tipo do registro com o instante e uma parte aleatória.
     const gerarId = prefixo => `${prefixo}-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
     let exemplos;
 
+    // Lê datas brasileiras ou ISO sem deslocar o dia pelo fuso horário.
     function dataLocal(valor) {
         if (valor instanceof Date) return new Date(valor.getFullYear(), valor.getMonth(), valor.getDate());
         const partes = texto(valor).split(/[/-]/).map(Number);
@@ -20,12 +31,14 @@ window.DadosBarberDeck = (() => {
         return data;
     }
 
+    // Converte uma hora válida em minutos para comparar intervalos.
     function minutos(hora) {
         exigir(/^([01]\d|2[0-3]):[0-5]\d$/.test(hora), 'Informe um horário válido.');
         const [h, m] = hora.split(':').map(Number);
         return h * 60 + m;
     }
 
+    // Confere se há uma conta conectada e se o perfil permite a ação.
     function contaAtual(estado, tipo) {
         const sessao = estado.sessao;
         exigir(sessao.tipo !== 'visitante' && (!tipo || tipo === sessao.tipo), tipo ? `Entre com uma conta de ${tipo}.` : 'Entre na sua conta para continuar.');
@@ -35,6 +48,7 @@ window.DadosBarberDeck = (() => {
         return conta;
     }
 
+    // Trabalha numa cópia e só grava se todas as regras da alteração passarem.
     function alterar(acao) {
         const estado = api.obterEstado();
         const resultado = acao(estado);
@@ -42,6 +56,7 @@ window.DadosBarberDeck = (() => {
         return resultado;
     }
 
+    // Confere os dados obrigatórios e evita contas com e-mail ou CNPJ repetidos.
     function validarConta(estado, conta, tipo) {
         for (const campo of tipo === 'cliente' ? ['nome', 'cidade', 'email'] : ['nome', 'cidade', 'bairro', 'logradouro', 'email']) {
             conta[campo] = texto(conta[campo]);
@@ -61,6 +76,7 @@ window.DadosBarberDeck = (() => {
         }
     }
 
+    // Reúne a barbearia, o profissional e os serviços compatíveis com a escolha.
     function prepararAtendimento(estado, entrada) {
         const barbearia = estado.barbearias.find(item => item.id === Number(entrada.barbeariaId));
         const barbeiro = estado.barbeiros.find(item => item.id === entrada.barbeiroId && !item.excluido && item.ativo);
@@ -75,6 +91,7 @@ window.DadosBarberDeck = (() => {
         return { barbearia, barbeiro, servicos, data, horario, duracao: servicos.reduce((soma, item) => soma + item.duracao, 0) };
     }
 
+    // Confere data passada, expediente, reservas e bloqueios antes de liberar um horário.
     function motivoIndisponibilidade(estado, atendimento, hora, ignorarId, clienteId) {
         const inicio = minutos(hora);
         const fim = inicio + atendimento.duracao;
@@ -93,6 +110,7 @@ window.DadosBarberDeck = (() => {
         return '';
     }
 
+    // Impede que uma conta altere o agendamento de outra conta na simulação.
     function agendamentoPermitido(estado, id) {
         const conta = contaAtual(estado);
         const item = estado.agendamentos.find(agendamento => agendamento.id === id);
@@ -100,9 +118,19 @@ window.DadosBarberDeck = (() => {
         return item;
     }
 
+    // Ajusta as datas dos exemplos para perto de hoje e evita horários já ocupados.
     function prepararExemplos(banco) {
         const copia = copiar(banco);
         for (const item of [...copia.agendamentos, ...copia.bloqueiosAgenda]) {
+            // O histórico do painel usa o mês atual ou anterior, sem criar datas futuras.
+            if (Number.isInteger(item.mesRelativo)) {
+                const hoje = new Date();
+                const dia = item.mesRelativo === 0 ? Math.min(item.diaDoMes, hoje.getDate()) : item.diaDoMes;
+                item.data = api.formatarData(new Date(hoje.getFullYear(), hoje.getMonth() + item.mesRelativo, dia));
+                delete item.mesRelativo;
+                delete item.diaDoMes;
+                continue;
+            }
             if (!Number.isInteger(item.diaRelativo)) continue;
             const data = new Date();
             data.setDate(data.getDate() + item.diaRelativo);
@@ -122,6 +150,7 @@ window.DadosBarberDeck = (() => {
         return copia;
     }
 
+    // Aproveita dados da versão anterior sem apagar a cópia antiga.
     function migrarAnterior(banco) {
         const salvo = localStorage.getItem('barberdeck_estado_v1');
         if (!salvo) return banco;
@@ -143,30 +172,41 @@ window.DadosBarberDeck = (() => {
         return banco;
     }
 
+    // API aqui é um objeto usado pelas telas, não um servidor HTTP.
     const api = {
+        // Lê uma cópia dos dados que estão salvos neste navegador.
         obterEstado() {
             return JSON.parse(localStorage.getItem(CHAVE));
         },
+        // Grava a alteração e avisa as partes da tela que usam esses dados.
         salvarEstado(estado) {
             try { localStorage.setItem(CHAVE, JSON.stringify(estado)); }
             catch { throw new Error('Não foi possível salvar os dados. Libere espaço no navegador ou use uma foto menor.'); }
             window.dispatchEvent(new CustomEvent('barberdeck:estado-atualizado'));
         },
+        // Informa qual conta está usando esta demonstração.
         obterSessao() { return this.obterEstado().sessao; },
+        // Procura os dados do cliente conectado.
         obterClienteAtual(estado = this.obterEstado()) {
             return estado.clientes.find(item => item.id === estado.sessao.usuarioId && estado.sessao.tipo === 'cliente') || null;
         },
+        // Procura a barbearia da sessão; a URL não escolhe outra conta.
         obterBarbeariaPrincipal(estado = this.obterEstado()) {
             return estado.barbearias.find(item => item.id === estado.sessao.barbeariaId && estado.sessao.tipo === 'barbearia') || null;
         },
+        // Encontra a barbearia que foi escolhida na vitrine.
         obterBarbeariaPorId(id, estado = this.obterEstado()) { return estado.barbearias.find(item => item.id === Number(id)) || null; },
+        // Busca o expediente semanal da barbearia informada.
         obterHorarios(id, estado = this.obterEstado()) { return this.obterBarbeariaPorId(id, estado)?.horarios || {}; },
+        // Lista só os serviços desta barbearia, respeitando as opções de status.
         listarServicos(id, apenasAtivos = true, estado = this.obterEstado()) {
             return estado.servicos.filter(item => item.barbeariaId === Number(id) && !item.excluido && (!apenasAtivos || item.ativo));
         },
+        // Lista só os profissionais da barbearia informada.
         listarBarbeiros(id, apenasAtivos = true, estado = this.obterEstado()) {
             return estado.barbeiros.filter(item => item.barbeariaId === Number(id) && !item.excluido && (!apenasAtivos || item.ativo));
         },
+        // Confere o e-mail e a senha de teste e registra a sessão local.
         entrar(email, senha) {
             return alterar(estado => {
                 const endereco = texto(email).toLowerCase();
@@ -178,7 +218,9 @@ window.DadosBarberDeck = (() => {
                 return estado.sessao;
             });
         },
+        // Volta ao modo visitante sem apagar os agendamentos.
         sair() { alterar(estado => { estado.sessao = visitante(); }); },
+        // Valida e cria um cliente ou uma barbearia com catálogo próprio.
         cadastrarConta(tipo, entrada) {
             exigir(['cliente', 'barbearia'].includes(tipo), 'Tipo de conta inválido.');
             return alterar(estado => {
@@ -197,6 +239,7 @@ window.DadosBarberDeck = (() => {
                 return conta;
             });
         },
+        // Atualiza os campos permitidos e mantém os nomes do histórico consistentes.
         atualizarConta(entrada) {
             alterar(estado => {
                 const conta = contaAtual(estado);
@@ -209,6 +252,7 @@ window.DadosBarberDeck = (() => {
                 }
             });
         },
+        // Exige a senha atual e confere a confirmação antes da troca.
         alterarSenha(atual, nova, confirmar) {
             alterar(estado => {
                 const conta = contaAtual(estado);
@@ -218,6 +262,7 @@ window.DadosBarberDeck = (() => {
                 conta.senha = nova;
             });
         },
+        // Gera um código local com validade de 15 minutos; não envia e-mail.
         solicitarRecuperacao(email) {
             return alterar(estado => {
                 const conta = [...estado.clientes, ...estado.barbearias].find(item => item.email.toLowerCase() === texto(email).toLowerCase());
@@ -228,6 +273,7 @@ window.DadosBarberDeck = (() => {
                 return codigo;
             });
         },
+        // Confere o código, troca a senha e impede a reutilização desse código.
         redefinirSenha(email, codigo, senha, confirmar) {
             alterar(estado => {
                 const endereco = texto(email).toLowerCase();
@@ -239,6 +285,7 @@ window.DadosBarberDeck = (() => {
                 estado.recuperacoes = estado.recuperacoes.filter(item => item.email !== endereco);
             });
         },
+        // Monta opções a cada meia hora e identifica quais podem receber o atendimento.
         obterDisponibilidade(entrada) {
             const estado = this.obterEstado();
             try {
@@ -253,6 +300,7 @@ window.DadosBarberDeck = (() => {
                 return horarios;
             } catch { return []; }
         },
+        // Recalcula preço e duração, confere conflitos e cria ou atualiza a reserva.
         salvarAgendamento(entrada, id = null) {
             return alterar(estado => {
                 const conta = contaAtual(estado);
@@ -291,8 +339,24 @@ window.DadosBarberDeck = (() => {
                 return registro;
             });
         },
-        cancelarAgendamento(id) { alterar(estado => { const item = agendamentoPermitido(estado, id); exigir(item.status === 'em-aberto', 'Este agendamento não está em aberto.'); item.status = 'cancelado'; }); },
-        concluirAgendamento(id) { alterar(estado => { contaAtual(estado, 'barbearia'); const item = agendamentoPermitido(estado, id); exigir(item.status === 'em-aberto', 'Este agendamento já foi finalizado.'); item.status = 'concluido'; }); },
+        // Muda o status e libera o horário, mantendo o registro no histórico.
+        cancelarAgendamento(id) {
+            alterar(estado => {
+                const item = agendamentoPermitido(estado, id);
+                exigir(item.status === 'em-aberto', 'Este agendamento não está em aberto.');
+                item.status = 'cancelado';
+            });
+        },
+        // Só a barbearia pode concluir um atendimento que ainda está aberto.
+        concluirAgendamento(id) {
+            alterar(estado => {
+                contaAtual(estado, 'barbearia');
+                const item = agendamentoPermitido(estado, id);
+                exigir(item.status === 'em-aberto', 'Este agendamento já foi finalizado.');
+                item.status = 'concluido';
+            });
+        },
+        // Aceita uma avaliação do cliente e atualiza as notas médias.
         avaliarAgendamento(id, nota, comentario) {
             alterar(estado => {
                 contaAtual(estado, 'cliente');
@@ -308,6 +372,7 @@ window.DadosBarberDeck = (() => {
                 }
             });
         },
+        // Reserva um intervalo da equipe sem permitir conflito com atendimentos.
         salvarBloqueio(entrada) {
             alterar(estado => {
                 const loja = contaAtual(estado, 'barbearia');
@@ -321,7 +386,16 @@ window.DadosBarberDeck = (() => {
                 estado.bloqueiosAgenda.push({ id: gerarId('bloq'), barbeariaId: loja.id, barbeiroId: profissional.id, data, inicio: entrada.inicio, fim: entrada.fim, motivo: texto(entrada.motivo) });
             });
         },
-        removerBloqueio(id) { alterar(estado => { const loja = contaAtual(estado, 'barbearia'); exigir(estado.bloqueiosAgenda.some(item => item.id === id && item.barbeariaId === loja.id), 'Bloqueio não encontrado.'); estado.bloqueiosAgenda = estado.bloqueiosAgenda.filter(item => item.id !== id); }); },
+        // Libera um bloqueio que pertence à barbearia conectada.
+        removerBloqueio(id) {
+            alterar(estado => {
+                const loja = contaAtual(estado, 'barbearia');
+                const pertence = estado.bloqueiosAgenda.some(item => item.id === id && item.barbeariaId === loja.id);
+                exigir(pertence, 'Bloqueio não encontrado.');
+                estado.bloqueiosAgenda = estado.bloqueiosAgenda.filter(item => item.id !== id);
+            });
+        },
+        // Inclui ou edita um serviço ou profissional da própria barbearia.
         salvarItem(tipo, entrada, id = null) {
             exigir(['servico', 'barbeiro'].includes(tipo), 'Tipo de cadastro inválido.');
             return alterar(estado => {
@@ -333,7 +407,7 @@ window.DadosBarberDeck = (() => {
                 item.nome = texto(entrada.nome);
                 if ('ativo' in entrada) item.ativo = Boolean(entrada.ativo);
                 if (tipo === 'servico') {
-                    exigir(Number.isFinite(entrada.preco) && entrada.preco > 0 && Number.isInteger(entrada.duracao) && entrada.duracao >= 5 && entrada.duracao % 5 === 0, 'Informe um preço positivo e uma duração múltipla de 5 minutos.');
+                    exigir(Number.isFinite(entrada.preco) && entrada.preco > 0 && Number.isInteger(entrada.duracao) && entrada.duracao >= 5 && entrada.duracao <= 1440 && entrada.duracao % 5 === 0, 'Informe um preço positivo e uma duração de 5 a 1440 minutos, em múltiplos de 5.');
                     Object.assign(item, { descricao: texto(entrada.descricao), categoria: texto(entrada.categoria), preco: entrada.preco, duracao: entrada.duracao });
                 } else {
                     exigir(texto(entrada.especialidade), 'Informe a especialidade.');
@@ -345,6 +419,7 @@ window.DadosBarberDeck = (() => {
                 return item;
             });
         },
+        // Desativa o cadastro sem perder o histórico dos atendimentos.
         excluirItem(tipo, id) {
             alterar(estado => {
                 const loja = contaAtual(estado, 'barbearia');
@@ -356,6 +431,7 @@ window.DadosBarberDeck = (() => {
                 item.excluido = true;
             });
         },
+        // Confere os intervalos de cada dia antes de salvar o expediente.
         salvarHorarios(horarios) {
             alterar(estado => {
                 const loja = contaAtual(estado, 'barbearia');
@@ -366,32 +442,112 @@ window.DadosBarberDeck = (() => {
                 loja.horarios = copiar(horarios);
             });
         },
-        alterarStatus() { alterar(estado => { const loja = contaAtual(estado, 'barbearia'); loja.aberta = !loja.aberta; }); },
-        alterarPlano(plano) { alterar(estado => { const loja = contaAtual(estado, 'barbearia'); exigir(['inicial', 'pro', 'elite'].includes(plano), 'Plano inválido.'); loja.plano = plano; loja.destaque = plano !== 'inicial'; }); },
+        // Alterna o aviso de barbearia aberta ou fechada.
+        alterarStatus() {
+            alterar(estado => {
+                const loja = contaAtual(estado, 'barbearia');
+                loja.aberta = !loja.aberta;
+            });
+        },
+        // Muda o plano da demonstração, sem fazer cobrança.
+        alterarPlano(plano) {
+            alterar(estado => {
+                const loja = contaAtual(estado, 'barbearia');
+                exigir(['inicial', 'pro', 'elite'].includes(plano), 'Plano inválido.');
+                loja.plano = plano;
+                loja.destaque = plano !== 'inicial';
+            });
+        },
+        // Calcula os indicadores usando apenas atendimentos concluídos.
         obterMetricas(id) {
             const agora = new Date();
-            const concluidos = this.obterEstado().agendamentos.filter(item => item.barbeariaId === Number(id) && item.status === 'concluido');
-            const doMes = deslocamento => concluidos.filter(item => { const data = dataLocal(item.data); const mes = new Date(agora.getFullYear(), agora.getMonth() + deslocamento, 1); return data.getMonth() === mes.getMonth() && data.getFullYear() === mes.getFullYear(); });
-            const atuais = doMes(0), anteriores = doMes(-1);
+            const concluidos = this.obterEstado().agendamentos.filter(item =>
+                item.barbeariaId === Number(id) && item.status === 'concluido'
+            );
+            // Compara mês e ano juntos para não misturar períodos de anos diferentes.
+            const doMes = deslocamento => {
+                const mes = new Date(agora.getFullYear(), agora.getMonth() + deslocamento, 1);
+                return concluidos.filter(item => {
+                    const data = dataLocal(item.data);
+                    return data.getMonth() === mes.getMonth() && data.getFullYear() === mes.getFullYear();
+                });
+            };
+            const atuais = doMes(0);
+            const anteriores = doMes(-1);
             const faturamento = atuais.reduce((soma, item) => soma + item.valorTotal, 0);
             const anterior = anteriores.reduce((soma, item) => soma + item.valorTotal, 0);
-            return { atendimentos: atuais.length, faturamento, ticketMedio: atuais.length ? faturamento / atuais.length : 0, diferencaAtendimentos: atuais.length - anteriores.length, crescimento: anterior ? ((faturamento - anterior) / anterior) * 100 : null };
+            return {
+                atendimentos: atuais.length,
+                faturamento,
+                ticketMedio: atuais.length ? faturamento / atuais.length : 0,
+                diferencaAtendimentos: atuais.length - anteriores.length,
+                crescimento: anterior ? ((faturamento - anterior) / anterior) * 100 : null
+            };
         },
-        formatarData(valor = new Date()) { const data = dataLocal(valor); return `${String(data.getDate()).padStart(2, '0')}/${String(data.getMonth() + 1).padStart(2, '0')}/${data.getFullYear()}`; },
-        dataISO(valor = new Date()) { const data = dataLocal(valor); return `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, '0')}-${String(data.getDate()).padStart(2, '0')}`; },
+
+        // Um atendimento pode ter vários serviços. Cada serviço entra uma vez no resumo.
+        obterServicosDoMes(id) {
+            const agora = new Date();
+            const resumo = [];
+            for (const item of this.obterEstado().agendamentos) {
+                const data = dataLocal(item.data);
+                const nesteMes = data.getMonth() === agora.getMonth() &&
+                    data.getFullYear() === agora.getFullYear();
+                if (item.barbeariaId !== Number(id) || item.status !== 'concluido' || !nesteMes) continue;
+                for (const nome of item.servicos) {
+                    const linha = resumo.find(servico => servico.nome === nome);
+                    if (linha) linha.quantidade += 1;
+                    else resumo.push({ nome, quantidade: 1 });
+                }
+            }
+            return resumo.sort((a, b) => b.quantidade - a.quantidade || a.nome.localeCompare(b.nome, 'pt-BR'));
+        },
+        // Apresenta a data no padrão brasileiro usando Intl.
+        formatarData(valor = new Date()) {
+            return dataBrasil.format(dataLocal(valor));
+        },
+        // Gera o formato ano-mês-dia usado pelos campos de data e pelas comparações.
+        dataISO(valor = new Date()) {
+            const data = dataLocal(valor);
+            const ano = data.getFullYear();
+            const mes = String(data.getMonth() + 1).padStart(2, '0');
+            const dia = String(data.getDate()).padStart(2, '0');
+            return `${ano}-${mes}-${dia}`;
+        },
+        // Transforma uma quantidade de minutos em hora e minuto.
         minutosParaHora(valor) { return `${String(Math.floor(valor / 60)).padStart(2, '0')}:${String(valor % 60).padStart(2, '0')}`; },
-        formatarMoeda(valor) { return Number(valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); },
-        aplicarMascaraTelefone(valor) { const d = digitos(valor).slice(0, 11); if (d.length <= 2) return d; if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`; const corte = d.length <= 10 ? 6 : 7; return `(${d.slice(0, 2)}) ${d.slice(2, corte)}-${d.slice(corte)}`; },
+        // Apresenta um número como valor em reais.
+        formatarMoeda(valor) {
+            return moedaBrasil.format(Number(valor || 0));
+        },
+        // Mantém só os dígitos permitidos e formata telefone com DDD.
+        aplicarMascaraTelefone(valor) {
+            const numero = digitos(valor).slice(0, 11);
+            if (numero.length <= 2) return numero;
+            if (numero.length <= 6) return `(${numero.slice(0, 2)}) ${numero.slice(2)}`;
+            const corte = numero.length <= 10 ? 6 : 7;
+            return `(${numero.slice(0, 2)}) ${numero.slice(2, corte)}-${numero.slice(corte)}`;
+        },
+        // Formata o CNPJ enquanto o usuário digita.
         aplicarMascaraCNPJ(valor) { const d = digitos(valor).slice(0, 14); return d.replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2'); },
+        // Limita o CEP a oito dígitos e coloca o hífen.
         aplicarMascaraCEP(valor) { return digitos(valor).slice(0, 8).replace(/^(\d{5})(\d)/, '$1-$2'); }
     };
 
+    // As telas aguardam esta Promise para não ler um banco que ainda não carregou.
     api.pronto = (async () => {
         const resposta = await fetch('../dados/banco.json');
         exigir(resposta.ok, 'Não foi possível ler o banco de testes.');
         exemplos = await resposta.json();
         const salvo = localStorage.getItem(CHAVE);
-        if (!salvo) api.salvarEstado(migrarAnterior(prepararExemplos(exemplos)));
+        const base = prepararExemplos(exemplos);
+        const estado = salvo ? JSON.parse(salvo) : migrarAnterior(copiar(base));
+        // Acrescenta o novo histórico de exemplo sem apagar dados nem repetir registros.
+        const novos = base.agendamentos.filter(item =>
+            item.id.startsWith('ag-demo-painel-') && !estado.agendamentos.some(atual => atual.id === item.id)
+        );
+        estado.agendamentos.push(...novos);
+        if (!salvo || novos.length) api.salvarEstado(estado);
         return true;
     })().catch(erro => {
         console.error('Erro ao iniciar o banco de testes:', erro);
@@ -401,6 +557,7 @@ window.DadosBarberDeck = (() => {
         return false;
     });
 
+    // Uma mudança feita em outra aba também precisa chegar à interface atual.
     window.addEventListener('storage', evento => {
         if (evento.key === CHAVE) window.dispatchEvent(new CustomEvent('barberdeck:estado-atualizado'));
     });

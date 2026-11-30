@@ -2,12 +2,17 @@
 <html lang="pt-BR">
 
 <head>
+    <!-- Metadados da página e arquivos que ela usa. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="keywords" content="barbearia, agendamento online, corte de cabelo, barba, gestão de barbearia, BarberDeck">
     <meta name="description" content="Encontre as melhores barbearias perto de você e agende seu corte ou barba online em segundos no BarberDeck.">
     <title>BarberDeck - Agendamento Inteligente para Barbearias</title>
+    <!-- A fonte não bloqueia a abertura da página. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" media="print" data-fonte-inter>
+    <!-- Os dados ficam prontos antes dos componentes e da página. -->
     <script src="../js/dados.js" defer></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" async data-biblioteca="jquery"></script>
     <script src="../js/componentes.js" defer></script>
     <script src="../js/index.js" defer></script>
     <link rel="stylesheet" href="../css/style.css">
@@ -20,7 +25,7 @@
     <a class="pular-conteudo" href="#conteudo-principal">Pular para o conteúdo</a>
     <cabecalho-barberdeck></cabecalho-barberdeck>
 
-    <!-- PÁGINA INICIAL PARA USUÁRIOS NÃO LOGADOS E CLIENTES -->
+    <!-- Página inicial para usuários não logados e clientes -->
     <main class="conteudo-principal" id="conteudo-principal" tabindex="-1">
         <noscript>Ative o JavaScript para pesquisar barbearias e testar os agendamentos.</noscript>
 
@@ -28,21 +33,27 @@
         <section class="secao-apresentacao">
             <div class="texto-apresentacao">
                 <p class="paragrafo-apresentacao-1">Agendamento Inteligente em Tempo Real</p>
-                <h1 class="titulo-apresentacao">Agende seu próximo <span class="destaque">corte perfeito</span></h1>
+                <h1 class="titulo-apresentacao">Agende seu próximo <em class="destaque">corte perfeito</em></h1>
                 <p class="paragrafo-apresentacao-2">Encontre as melhores barbearias perto de você e agende em segundos, sem filas.</p>
             </div>
-            <div class="imagem-apresentacao">
-                <img src="../images/imagem-topo-client.jpg" alt="Interior de barbearia com cadeiras de couro, espelhos e paredes de tijolos.">
-            </div>
+            <figure class="imagem-apresentacao">
+                <!-- O navegador escolhe um arquivo menor em telas menores. -->
+                <picture>
+                    <source type="image/webp" srcset="../images/imagem-topo-client-480.webp 480w, ../images/imagem-topo-client-960.webp 960w, ../images/imagem-topo-client-1600.webp 1600w" sizes="100vw">
+                    <img src="../images/imagem-topo-client.jpg" alt="Interior de barbearia com cadeiras de couro, espelhos e paredes de tijolos." width="1600" height="800" fetchpriority="high">
+                </picture>
+                <figcaption class="apenas-leitor-tela">Ambiente de barbearia usado na apresentação do BarberDeck.</figcaption>
+            </figure>
         </section>
 
         <!-- Barra de Busca -->
         <section class="secao-busca" aria-label="Pesquisar barbearias">
+            <!-- O HTML valida tipos e limites; o JS confere as regras do sistema. -->
             <form class="barra-busca" id="form-busca-barbearias" action="#barbearias-destaque" method="GET">
                 <label for="nome-barbearia" class="apenas-leitor-tela">Pesquise por nome da barbearia</label>
                 <input type="text" name="nome" id="nome-barbearia" placeholder="Pesquise por nome (Ex: Navalha de Ouro)">
                 <label for="cidade-barbearia" class="apenas-leitor-tela">Pesquise por cidade ou bairro</label>
-                <input type="text" name="cidade" id="cidade-barbearia" placeholder="Pesquise por cidade ou bairro (Ex: Erechim)">
+                <input type="text" name="cidade" id="cidade-barbearia" placeholder="Pesquise por cidade ou bairro (Ex: Erechim)" list="sugestoes-cidades" autocomplete="address-level2">
                 <button type="submit" aria-label="Buscar barbearias">
                     <img src="../icons/icon-search.svg" alt="" class="icone-busca" aria-hidden="true">
                 </button>
@@ -116,7 +127,7 @@
 
             <div class="container-planos">
                 <div class="grade-planos">
-                    <!-- PLANO 1 -->
+                    <!-- Plano 1 -->
                     <div class="cartao-plano">
                         <h3 class="nome-plano">Plano Inicial</h3>
                         <p class="publico-plano">Para barbearias iniciantes testarem a plataforma.</p>
@@ -145,7 +156,7 @@
                         <a href="cadastro.html?perfil=barbearia&amp;plano=inicial" class="botao botao-secundario botao-plano">Teste Grátis 15 Dias</a>
                     </div>
 
-                    <!-- PLANO 2 -->
+                    <!-- Plano 2 -->
                     <div class="cartao-plano destaque">
                         <div class="selo-plano-destaque">Mais Escolhido</div>
                         <h3 class="nome-plano">Plano Gestão Pro</h3>
@@ -179,7 +190,7 @@
                         <a href="cadastro.html?perfil=barbearia&amp;plano=pro" class="botao botao-secundario botao-plano-secundario">Começar Agora</a>
                     </div>
 
-                    <!-- PLANO 3 -->
+                    <!-- Plano 3 -->
                     <div class="cartao-plano">
                         <h3 class="nome-plano">Plano Elite e Destaque</h3>
                         <p class="publico-plano">Máxima visibilidade e escala rápida.</p>
@@ -260,6 +271,9 @@
         </article>
     </template>
 
+
+    <!-- As sugestões ajudam a preencher; outra cidade também é aceita. -->
+    <datalist id="sugestoes-cidades"></datalist>
 
     <rodape-barberdeck></rodape-barberdeck>
 </body>

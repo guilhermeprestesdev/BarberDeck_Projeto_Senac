@@ -2,12 +2,17 @@
 <html lang="pt-BR">
 
 <head>
+    <!-- Metadados da página e arquivos que ela usa. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="keywords" content="agendamento barbearia, escolher serviços, barbeiro, horário corte, BarberDeck">
     <meta name="description" content="Agende seus serviços, escolha o profissional, a data e o horário na barbearia.">
     <title>Agendamento - BarberDeck</title>
+    <!-- A fonte não bloqueia a abertura da página. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" media="print" data-fonte-inter>
+    <!-- Os dados ficam prontos antes dos componentes e da página. -->
     <script src="../js/dados.js" defer></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" async data-biblioteca="jquery"></script>
     <script src="../js/componentes.js" defer></script>
     <script src="../js/agendamento.js" defer></script>
     <link rel="stylesheet" href="../css/style.css">
@@ -81,7 +86,7 @@
         <div id="coluna-etapas">
             <p class="aviso-validacao-etapa" id="aviso-disponibilidade" role="status" aria-live="polite" hidden></p>
 
-            <!-- PASSO 1: ESCOLHA OS SERVIÇOS -->
+            <!-- Passo 1: escolha os serviços -->
             <section id="passo-1" class="etapa-fluxo">
                 <div class="cabecalho-etapa-fluxo">
                     <h2>ESCOLHA OS SERVIÇOS</h2>
@@ -150,15 +155,21 @@
         <aside id="painel-resumo" class="painel-resumo" aria-label="Resumo do Agendamento">
             <div class="cartao-resumo-interno">
                 <header class="resumo-topo">
-                    <h3>Resumo</h3>
+                    <h2>Resumo</h2>
                     <p id="resumo-nome-barbearia">Barbearia Navalha de Ouro</p>
                 </header>
                 <hr>
 
                 <!-- 1. Serviços Selecionados (Visível desde o Passo 1) -->
                 <section class="secao-resumo-servicos">
-                    <h4>Serviços Selecionados</h4>
-                    <ul id="resumo-lista-servicos"></ul>
+                    <!-- A tabela compara nome, duração e preço dos serviços. -->
+                    <table class="tabela-resumo">
+                        <caption>Serviços selecionados</caption>
+                        <thead>
+                            <tr><th scope="col">Serviço</th><th scope="col">Tempo</th><th scope="col">Valor</th></tr>
+                        </thead>
+                        <tbody id="resumo-lista-servicos"></tbody>
+                    </table>
                 </section>
                 <hr id="divisor-barbeiro" hidden>
 

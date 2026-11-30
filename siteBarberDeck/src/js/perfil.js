@@ -1,3 +1,4 @@
+// Edição da conta conectada, fotos, senha e plano de demonstração.
 document.addEventListener('DOMContentLoaded', async () => {
     const dados = window.DadosBarberDeck;
     const ui = window.InterfaceBarberDeck;
@@ -16,6 +17,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         elite: { nome: 'Elite e Destaque', preco: 'R$ 169,90 / mês' }
     };
 
+    // Preenche o perfil e os totais usando os dados da conta conectada.
     function renderizar() {
         const estado = dados.obterEstado();
         const conta = tipo === 'cliente' ? dados.obterClienteAtual(estado) : dados.obterBarbeariaPrincipal(estado);
@@ -42,16 +44,22 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
+    // Salva apenas os campos do perfil que está visível.
     formulario.addEventListener('submit', evento => {
         evento.preventDefault();
         if (!formulario.reportValidity()) return;
         try {
-            dados.atualizarConta(Object.fromEntries(campos.map(campo => [campo, document.getElementById(`perfil-${tipo}-${campo}`).value])));
+            const alteracoes = {};
+            for (const campo of campos) {
+                alteracoes[campo] = document.getElementById(`perfil-${tipo}-${campo}`).value;
+            }
+            dados.atualizarConta(alteracoes);
             renderizar();
             ui.exibirMensagem(mensagem, 'Dados atualizados com sucesso.', 'sucesso');
         } catch (erro) { ui.exibirMensagem(mensagem, erro.message); }
     });
 
+    // Ao escolher a imagem, atualiza a conta e a prévia da tela.
     ui.selecionarImagem(document.getElementById(`selecao-foto-${tipo}`), imagem => {
         dados.atualizarConta({ [tipo === 'cliente' ? 'foto' : 'fotoPerfil']: imagem });
         renderizar();
@@ -74,6 +82,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const formularioSenha = document.getElementById(`form-senha-${tipo}`);
     const mensagemSenha = document.getElementById(`mensagem-senha-${tipo}`);
+    // A senha atual deve conferir antes de aceitar a nova senha.
     formularioSenha.addEventListener('submit', evento => {
         evento.preventDefault();
         if (!formularioSenha.reportValidity()) return;
@@ -83,6 +92,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             ui.exibirMensagem(mensagemSenha, 'Senha atualizada. Use a nova senha no próximo login.', 'sucesso');
         } catch (erro) { ui.exibirMensagem(mensagemSenha, erro.message); }
     });
+    // Sair encerra a sessão, mas preserva os dados salvos.
     document.getElementById(`botao-sair-${tipo}`).addEventListener('click', () => {
         dados.sair();
         location.href = 'index.html';

@@ -1,14 +1,25 @@
-// Comportamentos reutilizados pelas páginas e pelos componentes compartilhados.
+// Cabeçalho, rodapé, login e comportamentos usados em várias páginas.
+// A fonte externa é complementar e não bloqueia a abertura da página.
+const fonteInter = document.querySelector('[data-fonte-inter]');
+if (fonteInter) {
+    fonteInter.addEventListener('load', () => fonteInter.media = 'all');
+    if (fonteInter.sheet) fonteInter.media = 'all';
+}
+
 window.InterfaceBarberDeck = {
+    // Protege caracteres especiais quando um texto precisa entrar em um trecho de HTML.
     escaparHTML(valor) {
-        return String(valor ?? '').replace(/[&<>"']/g, caractere => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[caractere]);
+        const caracteres = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        return String(valor ?? '').replace(/[&<>"']/g, caractere => caracteres[caractere]);
     },
+    // Mostra um retorno de erro ou sucesso no espaço reservado da tela.
     exibirMensagem(elemento, mensagem, tipo = 'erro') {
         elemento.textContent = mensagem;
         elemento.hidden = false;
         elemento.classList.toggle('erro', tipo === 'erro');
         elemento.classList.toggle('sucesso', tipo === 'sucesso');
     },
+    // Direciona o visitante para o login e confere o perfil desta página.
     exigirSessao(tipo) {
         const sessao = window.DadosBarberDeck.obterSessao();
         if (sessao.tipo === 'visitante') {
@@ -27,6 +38,7 @@ window.InterfaceBarberDeck = {
         });
         return true;
     },
+    // Lê uma foto de até 2 MB e entrega a imagem ao formulário que pediu o upload.
     selecionarImagem(campo, aoSalvar, mensagem) {
         campo.addEventListener('change', async () => {
             try {
@@ -44,6 +56,7 @@ window.InterfaceBarberDeck = {
             campo.value = '';
         });
     },
+    // Escolhe uma descrição útil para a imagem apresentada.
     descreverImagem(origem, nome = '') {
         if (origem.includes('imagem-topo-client.jpg')) {
             return 'Interior de barbearia com cadeiras de couro, espelhos e paredes de tijolos.';
@@ -52,8 +65,68 @@ window.InterfaceBarberDeck = {
             return 'Computadores e celular exibindo um painel de agendamentos em uma barbearia.';
         }
         return nome ? `Imagem do perfil de ${nome}` : 'Imagem da barbearia';
+    },
+
+    // Mostra o problema perto do campo, sem interromper a digitação com um popup.
+    validarCampo(campo) {
+        if (!campo.id || !campo.willValidate) return true;
+        campo.setCustomValidity('');
+        const outraSenha = document.getElementById(campo.dataset.confirmarCom);
+        if (outraSenha && campo.value && campo.value !== outraSenha.value) {
+            campo.setCustomValidity('As senhas digitadas não conferem.');
+        }
+        const valido = campo.checkValidity();
+        campo.setAttribute('aria-invalid', String(!valido));
+        let aviso = document.getElementById(`aviso-${campo.id}`);
+        if (!aviso) {
+            aviso = document.createElement('small');
+            aviso.id = `aviso-${campo.id}`;
+            aviso.className = 'aviso-campo';
+            aviso.setAttribute('aria-live', 'polite');
+            campo.insertAdjacentElement('afterend', aviso);
+            const descricoes = (campo.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
+            descricoes.push(aviso.id);
+            campo.setAttribute('aria-describedby', descricoes.join(' '));
+        }
+        aviso.textContent = valido ? '' : campo.validationMessage;
+        aviso.hidden = valido;
+        return valido;
+    },
+
+    // A lista sugere cidades já cadastradas, mas não limita o que pode ser digitado.
+    preencherCidades() {
+        const lista = document.getElementById('sugestoes-cidades');
+        if (!lista) return;
+        const estado = window.DadosBarberDeck.obterEstado();
+        const cidades = [...estado.barbearias, ...estado.clientes].map(conta => conta.cidade).filter(Boolean);
+        const unicas = [...new Set(cidades)].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        lista.replaceChildren(...unicas.map(cidade => new Option(cidade)));
     }
 };
+
+// O jQuery acompanha a saída do campo. A validação continua sendo a do navegador.
+document.addEventListener('DOMContentLoaded', () => {
+    const campos = 'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]), textarea, select';
+    const aoSair = campo => {
+        campo.dataset.validado = 'true';
+        window.InterfaceBarberDeck.validarCampo(campo);
+    };
+    let usaJQuery = false;
+    // Até a biblioteca chegar, o navegador já consegue cuidar do mesmo evento.
+    document.addEventListener('blur', evento => {
+        if (!usaJQuery && evento.target.matches(campos)) aoSair(evento.target);
+    }, true);
+    function ligarJQuery() {
+        if (!window.jQuery || usaJQuery) return;
+        window.jQuery(document).on('blur', campos, function () { aoSair(this); });
+        usaJQuery = true;
+    }
+    document.querySelector('[data-biblioteca="jquery"]').addEventListener('load', ligarJQuery);
+    ligarJQuery();
+    window.DadosBarberDeck.pronto.then(pronto => {
+        if (pronto) window.InterfaceBarberDeck.preencherCidades();
+    });
+});
 
 document.addEventListener('input', (evento) => {
     const campo = evento.target;
@@ -65,6 +138,23 @@ document.addEventListener('input', (evento) => {
     };
     const metodo = mascaras[campo.dataset.mascara];
     if (metodo) campo.value = window.DadosBarberDeck[metodo](campo.value);
+    if (campo.dataset.validado) window.InterfaceBarberDeck.validarCampo(campo);
+    // Se a senha mudou, a confirmação já preenchida precisa ser conferida de novo.
+    document.querySelectorAll('[data-confirmar-com]').forEach(confirmar => {
+        if (confirmar.dataset.confirmarCom === campo.id && confirmar.dataset.validado) {
+            window.InterfaceBarberDeck.validarCampo(confirmar);
+        }
+    });
+});
+
+// Ao limpar ou reabrir um formulário, também limpa as mensagens da tentativa anterior.
+document.addEventListener('reset', evento => {
+    evento.target.querySelectorAll('[data-validado]').forEach(campo => {
+        delete campo.dataset.validado;
+        campo.removeAttribute('aria-invalid');
+        campo.setCustomValidity('');
+    });
+    evento.target.querySelectorAll('.aviso-campo').forEach(aviso => aviso.hidden = true);
 });
 
 document.addEventListener('click', (evento) => {
@@ -88,6 +178,7 @@ document.addEventListener('keydown', (evento) => {
     aba.focus();
 });
 
+// Estes são componentes nativos do navegador. Cada um busca um fragmento HTML.
 class ComponenteBarberDeck extends HTMLElement {
     async connectedCallback() {
         if (this.carregado) return;
@@ -105,12 +196,14 @@ class ComponenteBarberDeck extends HTMLElement {
         }
     }
 
+    // O rodapé só precisa do HTML. O cabeçalho acrescenta suas ações neste método.
     aoCarregar() {}
 }
 
 class CabecalhoBarberDeck extends ComponenteBarberDeck {
     static arquivo = 'header';
 
+    // Prepara as ações depois que o HTML do cabeçalho foi recebido.
     aoCarregar() {
         this.renderizarSessao();
         this.inicializarLogin();
@@ -136,10 +229,12 @@ class CabecalhoBarberDeck extends ComponenteBarberDeck {
         });
     }
 
+    // Retira o listener quando o cabeçalho sai da página.
     disconnectedCallback() {
         window.removeEventListener('barberdeck:estado-atualizado', this.atualizarSessao);
     }
 
+    // Mostra os links, a foto e as ações adequadas à conta conectada.
     renderizarSessao() {
         const estado = window.DadosBarberDeck.obterEstado();
         const tipo = estado.sessao.tipo;
@@ -152,6 +247,7 @@ class CabecalhoBarberDeck extends ComponenteBarberDeck {
         if (tipo !== 'visitante') {
             const pessoa = tipo === 'barbearia' ? window.DadosBarberDeck.obterBarbeariaPrincipal(estado) : window.DadosBarberDeck.obterClienteAtual(estado);
             perfil.href = `perfil.html?modo=${tipo}`;
+            perfil.setAttribute('aria-label', `Abrir perfil de ${pessoa.nome}`);
             this.querySelector('#nome-usuario-cabecalho').textContent = pessoa.nome;
             const imagem = this.querySelector('#img-usuario-cabecalho');
             imagem.src = pessoa.foto || pessoa.fotoPerfil || pessoa.fotoCapa || '../images/imagem-topo-client.jpg';
@@ -167,6 +263,7 @@ class CabecalhoBarberDeck extends ComponenteBarberDeck {
         });
     }
 
+    // Liga os botões e os formulários de entrada e recuperação de senha.
     inicializarLogin() {
         const dados = window.DadosBarberDeck;
         const ui = window.InterfaceBarberDeck;
@@ -244,5 +341,6 @@ class RodapeBarberDeck extends ComponenteBarberDeck {
     static arquivo = 'footer';
 }
 
+// Registra as duas tags usadas nas páginas HTML.
 customElements.define('cabecalho-barberdeck', CabecalhoBarberDeck);
 customElements.define('rodape-barberdeck', RodapeBarberDeck);

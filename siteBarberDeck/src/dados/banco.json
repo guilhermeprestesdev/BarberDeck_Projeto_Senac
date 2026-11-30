@@ -1385,6 +1385,772 @@
         "serv-3-5",
         "serv-3-6"
       ]
+    },
+    {
+      "id": "ag-demo-painel-atual-01",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Bruno Martins",
+      "clienteTelefone": "(54) 99000-0001",
+      "barbeiroId": "barb-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Corte Degradê"
+      ],
+      "servicosIds": [
+        "serv-1"
+      ],
+      "duracaoTotal": 45,
+      "valorTotal": 45,
+      "hora": "09:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 1
+    },
+    {
+      "id": "ag-demo-painel-atual-02",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Felipe Costa",
+      "clienteTelefone": "(54) 99000-0002",
+      "barbeiroId": "barb-2",
+      "barbeiroNome": "Rafael Souza",
+      "servicos": [
+        "Corte Degradê"
+      ],
+      "servicosIds": [
+        "serv-1"
+      ],
+      "duracaoTotal": 45,
+      "valorTotal": 45,
+      "hora": "10:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 2
+    },
+    {
+      "id": "ag-demo-painel-atual-03",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Lucas Pereira",
+      "clienteTelefone": "(54) 99000-0003",
+      "barbeiroId": "barb-3",
+      "barbeiroNome": "Mateus Lima",
+      "servicos": [
+        "Corte Degradê"
+      ],
+      "servicosIds": [
+        "serv-1"
+      ],
+      "duracaoTotal": 45,
+      "valorTotal": 45,
+      "hora": "11:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 3
+    },
+    {
+      "id": "ag-demo-painel-atual-04",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Pedro Alves",
+      "clienteTelefone": "(54) 99000-0004",
+      "barbeiroId": "barb-5",
+      "barbeiroNome": "Henrique Rocha",
+      "servicos": [
+        "Corte Degradê"
+      ],
+      "servicosIds": [
+        "serv-1"
+      ],
+      "duracaoTotal": 45,
+      "valorTotal": 45,
+      "hora": "12:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 4
+    },
+    {
+      "id": "ag-demo-painel-atual-05",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Rafael Mendes",
+      "clienteTelefone": "(54) 99000-0005",
+      "barbeiroId": "barb-2",
+      "barbeiroNome": "Rafael Souza",
+      "servicos": [
+        "Corte Degradê",
+        "Barba Completa"
+      ],
+      "servicosIds": [
+        "serv-1",
+        "serv-3"
+      ],
+      "duracaoTotal": 75,
+      "valorTotal": 80,
+      "hora": "13:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 5
+    },
+    {
+      "id": "ag-demo-painel-atual-06",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Thiago Santos",
+      "clienteTelefone": "(54) 99000-0006",
+      "barbeiroId": "barb-3",
+      "barbeiroNome": "Mateus Lima",
+      "servicos": [
+        "Corte Degradê",
+        "Barba Completa"
+      ],
+      "servicosIds": [
+        "serv-1",
+        "serv-3"
+      ],
+      "duracaoTotal": 75,
+      "valorTotal": 80,
+      "hora": "14:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 6
+    },
+    {
+      "id": "ag-demo-painel-atual-07",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Bruno Martins",
+      "clienteTelefone": "(54) 99000-0007",
+      "barbeiroId": "barb-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Corte Degradê",
+        "Barba Completa"
+      ],
+      "servicosIds": [
+        "serv-1",
+        "serv-3"
+      ],
+      "duracaoTotal": 75,
+      "valorTotal": 80,
+      "hora": "15:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 7
+    },
+    {
+      "id": "ag-demo-painel-atual-08",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Felipe Costa",
+      "clienteTelefone": "(54) 99000-0008",
+      "barbeiroId": "barb-5",
+      "barbeiroNome": "Henrique Rocha",
+      "servicos": [
+        "Corte Degradê",
+        "Sobrancelha"
+      ],
+      "servicosIds": [
+        "serv-1",
+        "serv-6"
+      ],
+      "duracaoTotal": 60,
+      "valorTotal": 60,
+      "hora": "09:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 8
+    },
+    {
+      "id": "ag-demo-painel-atual-09",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Lucas Pereira",
+      "clienteTelefone": "(54) 99000-0009",
+      "barbeiroId": "barb-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Corte Tradicional"
+      ],
+      "servicosIds": [
+        "serv-2"
+      ],
+      "duracaoTotal": 30,
+      "valorTotal": 40,
+      "hora": "10:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 9
+    },
+    {
+      "id": "ag-demo-painel-atual-10",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Pedro Alves",
+      "clienteTelefone": "(54) 99000-0010",
+      "barbeiroId": "barb-2",
+      "barbeiroNome": "Rafael Souza",
+      "servicos": [
+        "Corte Tradicional"
+      ],
+      "servicosIds": [
+        "serv-2"
+      ],
+      "duracaoTotal": 30,
+      "valorTotal": 40,
+      "hora": "11:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 10
+    },
+    {
+      "id": "ag-demo-painel-atual-11",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Rafael Mendes",
+      "clienteTelefone": "(54) 99000-0011",
+      "barbeiroId": "barb-2",
+      "barbeiroNome": "Rafael Souza",
+      "servicos": [
+        "Corte Tradicional",
+        "Barba Completa"
+      ],
+      "servicosIds": [
+        "serv-2",
+        "serv-3"
+      ],
+      "duracaoTotal": 60,
+      "valorTotal": 75,
+      "hora": "12:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 11
+    },
+    {
+      "id": "ag-demo-painel-atual-12",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Thiago Santos",
+      "clienteTelefone": "(54) 99000-0012",
+      "barbeiroId": "barb-4",
+      "barbeiroNome": "Diego Almeida",
+      "servicos": [
+        "Corte Tradicional",
+        "Barba Completa"
+      ],
+      "servicosIds": [
+        "serv-2",
+        "serv-3"
+      ],
+      "duracaoTotal": 60,
+      "valorTotal": 75,
+      "hora": "13:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 12
+    },
+    {
+      "id": "ag-demo-painel-atual-13",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Bruno Martins",
+      "clienteTelefone": "(54) 99000-0013",
+      "barbeiroId": "barb-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Corte Tradicional",
+        "Sobrancelha"
+      ],
+      "servicosIds": [
+        "serv-2",
+        "serv-6"
+      ],
+      "duracaoTotal": 45,
+      "valorTotal": 55,
+      "hora": "14:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 13
+    },
+    {
+      "id": "ag-demo-painel-atual-14",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Felipe Costa",
+      "clienteTelefone": "(54) 99000-0014",
+      "barbeiroId": "barb-2",
+      "barbeiroNome": "Rafael Souza",
+      "servicos": [
+        "Barba Completa",
+        "Sobrancelha"
+      ],
+      "servicosIds": [
+        "serv-3",
+        "serv-6"
+      ],
+      "duracaoTotal": 45,
+      "valorTotal": 50,
+      "hora": "15:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 14
+    },
+    {
+      "id": "ag-demo-painel-atual-15",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Lucas Pereira",
+      "clienteTelefone": "(54) 99000-0015",
+      "barbeiroId": "barb-5",
+      "barbeiroNome": "Henrique Rocha",
+      "servicos": [
+        "Hidratação Capilar"
+      ],
+      "servicosIds": [
+        "serv-4"
+      ],
+      "duracaoTotal": 30,
+      "valorTotal": 50,
+      "hora": "09:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 15
+    },
+    {
+      "id": "ag-demo-painel-atual-16",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Pedro Alves",
+      "clienteTelefone": "(54) 99000-0016",
+      "barbeiroId": "barb-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Hidratação Capilar"
+      ],
+      "servicosIds": [
+        "serv-4"
+      ],
+      "duracaoTotal": 30,
+      "valorTotal": 50,
+      "hora": "10:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 16
+    },
+    {
+      "id": "ag-demo-painel-atual-17",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Rafael Mendes",
+      "clienteTelefone": "(54) 99000-0017",
+      "barbeiroId": "barb-3",
+      "barbeiroNome": "Mateus Lima",
+      "servicos": [
+        "Hidratação Capilar",
+        "Sobrancelha"
+      ],
+      "servicosIds": [
+        "serv-4",
+        "serv-6"
+      ],
+      "duracaoTotal": 45,
+      "valorTotal": 65,
+      "hora": "11:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 17
+    },
+    {
+      "id": "ag-demo-painel-atual-18",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Thiago Santos",
+      "clienteTelefone": "(54) 99000-0018",
+      "barbeiroId": "barb-2",
+      "barbeiroNome": "Rafael Souza",
+      "servicos": [
+        "Cabelo + Barba"
+      ],
+      "servicosIds": [
+        "serv-5"
+      ],
+      "duracaoTotal": 75,
+      "valorTotal": 75,
+      "hora": "12:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 18
+    },
+    {
+      "id": "ag-demo-painel-atual-19",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Bruno Martins",
+      "clienteTelefone": "(54) 99000-0019",
+      "barbeiroId": "barb-3",
+      "barbeiroNome": "Mateus Lima",
+      "servicos": [
+        "Cabelo + Barba"
+      ],
+      "servicosIds": [
+        "serv-5"
+      ],
+      "duracaoTotal": 75,
+      "valorTotal": 75,
+      "hora": "13:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": 0,
+      "diaDoMes": 19
+    },
+    {
+      "id": "ag-demo-painel-anterior-01",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Bruno Martins",
+      "clienteTelefone": "(54) 99000-0001",
+      "barbeiroId": "barb-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Corte Degradê"
+      ],
+      "servicosIds": [
+        "serv-1"
+      ],
+      "duracaoTotal": 45,
+      "valorTotal": 45,
+      "hora": "09:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": -1,
+      "diaDoMes": 1
+    },
+    {
+      "id": "ag-demo-painel-anterior-02",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Felipe Costa",
+      "clienteTelefone": "(54) 99000-0002",
+      "barbeiroId": "barb-2",
+      "barbeiroNome": "Rafael Souza",
+      "servicos": [
+        "Corte Tradicional"
+      ],
+      "servicosIds": [
+        "serv-2"
+      ],
+      "duracaoTotal": 30,
+      "valorTotal": 40,
+      "hora": "10:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": -1,
+      "diaDoMes": 2
+    },
+    {
+      "id": "ag-demo-painel-anterior-03",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Lucas Pereira",
+      "clienteTelefone": "(54) 99000-0003",
+      "barbeiroId": "barb-3",
+      "barbeiroNome": "Mateus Lima",
+      "servicos": [
+        "Barba Completa"
+      ],
+      "servicosIds": [
+        "serv-3"
+      ],
+      "duracaoTotal": 30,
+      "valorTotal": 35,
+      "hora": "11:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": -1,
+      "diaDoMes": 3
+    },
+    {
+      "id": "ag-demo-painel-anterior-04",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Pedro Alves",
+      "clienteTelefone": "(54) 99000-0004",
+      "barbeiroId": "barb-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Hidratação Capilar"
+      ],
+      "servicosIds": [
+        "serv-4"
+      ],
+      "duracaoTotal": 30,
+      "valorTotal": 50,
+      "hora": "12:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": -1,
+      "diaDoMes": 4
+    },
+    {
+      "id": "ag-demo-painel-anterior-05",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Rafael Mendes",
+      "clienteTelefone": "(54) 99000-0005",
+      "barbeiroId": "barb-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Cabelo + Barba"
+      ],
+      "servicosIds": [
+        "serv-5"
+      ],
+      "duracaoTotal": 75,
+      "valorTotal": 75,
+      "hora": "13:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": -1,
+      "diaDoMes": 5
+    },
+    {
+      "id": "ag-demo-painel-anterior-06",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Thiago Santos",
+      "clienteTelefone": "(54) 99000-0006",
+      "barbeiroId": "barb-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Sobrancelha"
+      ],
+      "servicosIds": [
+        "serv-6"
+      ],
+      "duracaoTotal": 15,
+      "valorTotal": 15,
+      "hora": "14:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": -1,
+      "diaDoMes": 6
+    },
+    {
+      "id": "ag-demo-painel-anterior-07",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Bruno Martins",
+      "clienteTelefone": "(54) 99000-0007",
+      "barbeiroId": "barb-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Corte Degradê",
+        "Barba Completa"
+      ],
+      "servicosIds": [
+        "serv-1",
+        "serv-3"
+      ],
+      "duracaoTotal": 75,
+      "valorTotal": 80,
+      "hora": "15:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": -1,
+      "diaDoMes": 7
+    },
+    {
+      "id": "ag-demo-painel-anterior-08",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Felipe Costa",
+      "clienteTelefone": "(54) 99000-0008",
+      "barbeiroId": "barb-5",
+      "barbeiroNome": "Henrique Rocha",
+      "servicos": [
+        "Corte Degradê"
+      ],
+      "servicosIds": [
+        "serv-1"
+      ],
+      "duracaoTotal": 45,
+      "valorTotal": 45,
+      "hora": "09:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": -1,
+      "diaDoMes": 8
+    },
+    {
+      "id": "ag-demo-painel-anterior-09",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Lucas Pereira",
+      "clienteTelefone": "(54) 99000-0009",
+      "barbeiroId": "barb-1",
+      "barbeiroNome": "Lucas Ferreira",
+      "servicos": [
+        "Corte Tradicional"
+      ],
+      "servicosIds": [
+        "serv-2"
+      ],
+      "duracaoTotal": 30,
+      "valorTotal": 40,
+      "hora": "10:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": -1,
+      "diaDoMes": 9
+    },
+    {
+      "id": "ag-demo-painel-anterior-10",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Pedro Alves",
+      "clienteTelefone": "(54) 99000-0010",
+      "barbeiroId": "barb-2",
+      "barbeiroNome": "Rafael Souza",
+      "servicos": [
+        "Barba Completa",
+        "Sobrancelha"
+      ],
+      "servicosIds": [
+        "serv-3",
+        "serv-6"
+      ],
+      "duracaoTotal": 45,
+      "valorTotal": 50,
+      "hora": "11:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": -1,
+      "diaDoMes": 10
+    },
+    {
+      "id": "ag-demo-painel-anterior-11",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Rafael Mendes",
+      "clienteTelefone": "(54) 99000-0011",
+      "barbeiroId": "barb-3",
+      "barbeiroNome": "Mateus Lima",
+      "servicos": [
+        "Corte Degradê"
+      ],
+      "servicosIds": [
+        "serv-1"
+      ],
+      "duracaoTotal": 45,
+      "valorTotal": 45,
+      "hora": "12:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": -1,
+      "diaDoMes": 11
+    },
+    {
+      "id": "ag-demo-painel-anterior-12",
+      "barbeariaId": 1,
+      "barbeariaNome": "Barbearia Navalha de Ouro",
+      "enderecoBarbearia": "Av. Maurício Cardoso, 500 - Centro, Erechim - RS",
+      "clienteId": null,
+      "clienteNome": "Thiago Santos",
+      "clienteTelefone": "(54) 99000-0012",
+      "barbeiroId": "barb-4",
+      "barbeiroNome": "Diego Almeida",
+      "servicos": [
+        "Cabelo + Barba"
+      ],
+      "servicosIds": [
+        "serv-5"
+      ],
+      "duracaoTotal": 75,
+      "valorTotal": 75,
+      "hora": "13:00",
+      "status": "concluido",
+      "avaliacao": null,
+      "mesRelativo": -1,
+      "diaDoMes": 12
     }
   ],
   "bloqueiosAgenda": [

@@ -1,3 +1,4 @@
+// Testa as regras com uma cópia do banco, sem alterar os arquivos nem os dados do navegador.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -6,6 +7,7 @@ const vm = require('node:vm');
 const codigo = fs.readFileSync(path.resolve(__dirname, '../siteBarberDeck/src/js/dados.js'), 'utf8');
 const exemplo = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../siteBarberDeck/src/dados/banco.json'), 'utf8'));
 
+// Simula localStorage e fetch para executar a mesma camada de dados usada no site.
 async function iniciar(legado, armazenamento = new Map(), relogio) {
     if (legado) armazenamento.set('barberdeck_estado_v1', JSON.stringify(legado));
     const contexto = {
@@ -23,12 +25,14 @@ async function iniciar(legado, armazenamento = new Map(), relogio) {
 
 const cliente = dados => dados.entrar('joao.silva@email.com', '12345678');
 const dono = dados => dados.entrar('contato@navalhadeouro.com.br', '12345678');
+// Escolhe um dia futuro que não dependa da data em que o teste for executado.
 function dataFutura(dados) {
     const data = new Date();
     data.setDate(data.getDate() + 4);
     while (data.getDay() === 0) data.setDate(data.getDate() + 1);
     return dados.formatarData(dados.dataISO(data.toLocaleDateString('pt-BR')));
 }
+// Monta uma reserva válida para cada teste variar apenas o ponto que está conferindo.
 function reserva(dados, extra = {}) {
     const entrada = { barbeariaId: 1, barbeiroId: 'barb-1', servicosIds: ['serv-1'], data: dataFutura(dados), ...extra };
     entrada.hora = dados.obterDisponibilidade(entrada).find(item => item.disponivel)?.hora;
@@ -36,6 +40,89 @@ function reserva(dados, extra = {}) {
     return entrada;
 }
 const novaConta = { nome: 'Cliente novo', email: 'novo@exemplo.com', senha: 'nova12345', whatsapp: '54999887766', cidade: 'Erechim' };
+
+// Fixa o dia para conferir os exemplos do painel inclusive na virada do mês e do ano.
+function relogioEm(instante) {
+    return class extends Date {
+        constructor(...args) { super(...(args.length ? args : [instante])); }
+        static now() { return new Date(instante).getTime(); }
+    };
+}
+
+test('histórico de exemplo preenche seis barras diferentes e indicadores coerentes', async () => {
+    const { dados } = await iniciar(null, new Map(), relogioEm('2026-11-29T12:00:00'));
+    assert.deepEqual(JSON.parse(JSON.stringify(dados.obterServicosDoMes(1))), [
+        { nome: 'Corte Degradê', quantidade: 8 },
+        { nome: 'Barba Completa', quantidade: 7 },
+        { nome: 'Corte Tradicional', quantidade: 6 },
+        { nome: 'Sobrancelha', quantidade: 4 },
+        { nome: 'Hidratação Capilar', quantidade: 3 },
+        { nome: 'Cabelo + Barba', quantidade: 2 }
+    ]);
+    const indicadores = dados.obterMetricas(1);
+    assert.equal(indicadores.atendimentos, 20);
+    assert.equal(indicadores.faturamento, 1205);
+    assert.equal(indicadores.ticketMedio, 60.25);
+    assert.equal(indicadores.diferencaAtendimentos, 8);
+    assert.ok(Math.abs(indicadores.crescimento - ((1205 - 595) / 595) * 100) < 0.001);
+});
+
+test('novo histórico preserva dados e sessão existentes e não duplica ao recarregar', async () => {
+    const { dados, armazenamento } = await iniciar();
+    dono(dados);
+    const estado = dados.obterEstado();
+    estado.agendamentos = estado.agendamentos.filter(item => !item.id.startsWith('ag-demo-painel-'));
+    estado.agendamentos.push({ ...estado.agendamentos[0], id: 'ag-do-usuario', clienteNome: 'Reserva criada pelo usuário' });
+    estado.servicos[0].preco = 49;
+    const reservas = JSON.stringify(estado.agendamentos);
+    dados.salvarEstado(estado);
+    const atualizado = (await iniciar(null, armazenamento)).dados.obterEstado();
+    assert.equal(JSON.stringify(atualizado.agendamentos.filter(item => !item.id.startsWith('ag-demo-painel-'))), reservas);
+    assert.equal(atualizado.servicos[0].preco, 49);
+    assert.equal(atualizado.sessao.tipo, 'barbearia');
+    assert.equal(atualizado.agendamentos.filter(item => item.id.startsWith('ag-demo-painel-')).length, 31);
+    const salvo = armazenamento.get('barberdeck_estado_v2');
+    await iniciar(null, armazenamento);
+    assert.equal(armazenamento.get('barberdeck_estado_v2'), salvo);
+});
+
+for (const instante of ['2026-11-01T12:00:00', '2027-01-01T12:00:00']) {
+    test(`histórico continua no mês correto em ${instante.slice(0, 10)}`, async () => {
+        const { dados } = await iniciar(null, new Map(), relogioEm(instante));
+        const hoje = new Date(instante);
+        const anterior = new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1);
+        const historico = dados.obterEstado().agendamentos.filter(item => item.id.startsWith('ag-demo-painel-'));
+        for (const item of historico) {
+            const esperado = item.id.includes('-atual-') ? hoje : anterior;
+            assert.equal(dados.dataISO(item.data).slice(0, 7), dados.dataISO(esperado.toLocaleDateString('pt-BR')).slice(0, 7));
+        }
+        assert.equal(dados.obterServicosDoMes(1).length, 6);
+        assert.equal(dados.obterMetricas(1).atendimentos, 19);
+        assert.equal(dados.obterMetricas(1).faturamento, 1130);
+    });
+}
+
+// O gráfico deve contar serviços, respeitando o mês, a barbearia e o status do atendimento.
+test('resumo do gráfico conta serviços só dos atendimentos concluídos da própria loja no mês', async () => {
+    const { dados } = await iniciar();
+    const hoje = new Date();
+    const mesAnterior = new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1);
+    const atual = hoje.toLocaleDateString('pt-BR');
+    const anterior = mesAnterior.toLocaleDateString('pt-BR');
+    const estado = dados.obterEstado();
+    estado.agendamentos = [
+        { barbeariaId: 1, status: 'concluido', data: atual, servicos: ['Corte', 'Barba'] },
+        { barbeariaId: 1, status: 'concluido', data: atual, servicos: ['Corte'] },
+        { barbeariaId: 1, status: 'em-aberto', data: atual, servicos: ['Corte'] },
+        { barbeariaId: 1, status: 'cancelado', data: atual, servicos: ['Barba'] },
+        { barbeariaId: 2, status: 'concluido', data: atual, servicos: ['Corte'] },
+        { barbeariaId: 1, status: 'concluido', data: anterior, servicos: ['Corte'] }
+    ];
+    dados.salvarEstado(estado);
+    assert.deepEqual(JSON.parse(JSON.stringify(dados.obterServicosDoMes(1))), [
+        { nome: 'Corte', quantidade: 2 }, { nome: 'Barba', quantidade: 1 }
+    ]);
+});
 
 test('inicia como visitante e converte as datas relativas do JSON', async () => {
     const { dados } = await iniciar();

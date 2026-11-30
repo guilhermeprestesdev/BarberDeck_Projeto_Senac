@@ -1,6 +1,5 @@
-/* ==========================================================================
-   HEADER PRINCIPAL
-   ========================================================================== */
+/* Organiza a navegação, o menu de celular e os diálogos de acesso. */
+/* cabeçalho principal */
 cabecalho-barberdeck {
     position: sticky;
     top: 0;
@@ -43,7 +42,7 @@ cabecalho-barberdeck {
     display: block;
 }
 
-/* 2. Menu Centralizado */
+/* Menu Centralizado */
 .navegacao-cabecalho {
     justify-self: center;
 }
@@ -95,7 +94,7 @@ cabecalho-barberdeck {
     width: 100%;
 }
 
-/* 3. Ações à Direita: Botão Entrar OU Perfil (Nome + Foto) */
+/* Ações à Direita: Botão Entrar OU Perfil (Nome + Foto) */
 .acoes-cabecalho {
     justify-self: end;
     display: flex;
@@ -159,9 +158,7 @@ cabecalho-barberdeck {
     display: block;
 }
 
-/* ==========================================================================
-   POPUP DE LOGIN
-   ========================================================================== */
+/* Popup de login */
 .modal-autenticacao {
     border: none;
     background: transparent;
@@ -173,7 +170,7 @@ cabecalho-barberdeck {
 }
 
 .modal-autenticacao::backdrop {
-    background-color: rgba(4, 4, 6, 0.72);
+    background-color: var(--fundo-modal);
     backdrop-filter: blur(6px);
 }
 
@@ -191,7 +188,7 @@ cabecalho-barberdeck {
     position: absolute;
     top: 1.1rem;
     right: 1.1rem;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--fundo-campo);
     border: 1px solid var(--borda-suave);
     border-radius: 9999px;
     width: 32px;
@@ -345,9 +342,7 @@ cabecalho-barberdeck {
     line-height: 1.4;
 }
 
-/* ==========================================================================
-   MENU MOBILE
-   ========================================================================== */
+/* Menu mobile */
 .botao-icone-menu {
     display: none;
     align-items: center;
@@ -371,9 +366,7 @@ cabecalho-barberdeck {
     border-color: var(--borda-destaque);
 }
 
-/* ==========================================================================
-   RESPONSIVIDADE (Telas menores que 768px)
-   ========================================================================== */
+/* Usa um menu compacto em telas de até 1024 px. */
 @media (max-width: 1024px) {
     .container-cabecalho {
         padding: 0 1rem;
@@ -457,5 +450,36 @@ cabecalho-barberdeck {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+/* No celular, os ícones deixam espaço para o menu e o acesso à conta. */
+@media (max-width: 768px) {
+    .container-cabecalho {
+        padding: 0 0.75rem;
+        gap: 0.5rem;
+        grid-template-columns: auto auto minmax(0, 1fr);
+    }
+
+    .logo-cabecalho img {
+        height: 42px;
+    }
+
+    .acoes-cabecalho {
+        gap: 0.4rem;
+        min-width: 0;
+    }
+
+    .nome-perfil-cabecalho {
+        display: none;
+    }
+
+    .botao-perfil-cabecalho {
+        padding: 0.25rem;
+    }
+
+    .botao-entrar {
+        padding: 0.55rem 0.7rem;
+        font-size: 0.85rem;
     }
 }

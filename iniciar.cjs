@@ -3,12 +3,14 @@ const http = require('node:http');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
+// Somente os arquivos do site são publicados pelo servidor local.
 const raiz = path.resolve(__dirname, 'siteBarberDeck');
 const porta = Number(process.env.PORT || 8000);
-const tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png' };
+const tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 
 const servidor = http.createServer(async (pedido, resposta) => {
     try {
+        // Este servidor só entrega arquivos. Ele não cria contas ou reservas.
         if (!['GET', 'HEAD'].includes(pedido.method)) { resposta.writeHead(405).end(); return; }
         const endereco = new URL(pedido.url, 'http://localhost');
         if (endereco.pathname === '/') {
@@ -16,8 +18,10 @@ const servidor = http.createServer(async (pedido, resposta) => {
             return;
         }
         const arquivo = path.resolve(raiz, '.' + decodeURIComponent(endereco.pathname));
+        // Evita que um caminho da URL saia da pasta do site.
         const relativo = path.relative(raiz, arquivo);
         if (relativo.startsWith('..') || path.isAbsolute(relativo)) { resposta.writeHead(403).end(); return; }
+        // O tipo correto permite que o navegador interprete CSS, JS e JSON.
         const conteudo = await fs.readFile(arquivo);
         resposta.writeHead(200, { 'Content-Type': tipos[path.extname(arquivo)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
         resposta.end(pedido.method === 'HEAD' ? undefined : conteudo);
@@ -26,6 +30,7 @@ const servidor = http.createServer(async (pedido, resposta) => {
     }
 });
 
+// Explica erros comuns, como outra cópia já usando a porta.
 servidor.on('error', erro => {
     console.error(erro.code === 'EADDRINUSE' ? `A porta ${porta} já está em uso. Feche a outra instância ou escolha outra porta na variável PORT.` : erro.message);
     process.exitCode = 1;

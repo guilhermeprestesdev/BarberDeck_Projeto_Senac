@@ -1,3 +1,4 @@
+/* Organiza a apresentação, a busca, os cartões, os planos e as perguntas. */
 /* As demais seções permanecem contidas e centralizadas em até 1280px */
 .secao-busca,
 .secao-barbearias,
@@ -12,9 +13,7 @@
     padding-right: 2rem;
 }
 
-/* ==========================================================================
-   1. SEÇÃO DE APRESENTAÇÃO / HERO (Imagem ao fundo com texto centralizado)
-   ========================================================================== */
+/* SEÇÃO DE APRESENTAÇÃO / HERO (Imagem ao fundo com texto centralizado) */
 .secao-apresentacao {
     position: relative;
     width: 100%;
@@ -46,7 +45,7 @@
     display: block;
 }
 
-/* Overlay escuro com degradê: escurece a imagem para destacar o texto */
+/* Camada escuro com degradê: escurece a imagem para destacar o texto */
 .imagem-apresentacao::after {
     content: '';
     position: absolute;
@@ -68,7 +67,7 @@
     gap: 1.35rem;
 }
 
-/* Badge Âmbar superior */
+/* Etiqueta Âmbar superior */
 .paragrafo-apresentacao-1 {
     display: inline-flex;
     align-items: center;
@@ -132,9 +131,7 @@
     }
 }
 
-/* ==========================================================================
-   2. BARRA DE BUSCA
-   ========================================================================== */
+/* Barra de busca */
 .secao-busca {
     display: flex;
     flex-direction: column;
@@ -240,9 +237,7 @@
     color: var(--texto-secundario);
 }
 
-/* ==========================================================================
-   3. CARDS DE BARBEARIAS
-   ========================================================================== */
+/* Cards de barbearias */
 .grade-cartoes {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -266,7 +261,7 @@
     box-shadow: 0 16px 32px rgba(0, 0, 0, 0.65), 0 0 18px rgba(245, 158, 11, 0.16);
 }
 
-/* Wrapper da Imagem com Badges */
+/* Wrapper da Imagem com Etiquetas */
 .container-imagem-cartao {
     position: relative;
     width: 100%;
@@ -281,7 +276,7 @@
     display: block;
 }
 
-/* Badges: Aberto / Fechado */
+/* Etiquetas: Aberto / Fechado */
 .selo-status {
     position: absolute;
     top: 12px;
@@ -371,9 +366,7 @@
     font-size: 0.8rem;
 }
 
-/* ==========================================================================
-   4. COMO FUNCIONA
-   ========================================================================== */
+/* Como funciona */
 .secao-como-funciona {
     display: flex;
     flex-direction: column;
@@ -443,9 +436,7 @@
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
 }
 
-/* ==========================================================================
-   5. PLANOS
-   ========================================================================== */
+/* Planos */
 .secao-planos {
     display: flex;
     flex-direction: column;
@@ -477,7 +468,7 @@
 
 /* Card Destacado (Plano Gestão Pro) */
 .cartao-plano.destaque {
-    background-color: #191920;
+    background-color: var(--fundo-elevado);
     border: 2px solid var(--destaque-principal);
     box-shadow: 0 0 25px rgba(245, 158, 11, 0.22), 0 20px 40px rgba(0, 0, 0, 0.65);
     transform: scale(1.03);
@@ -563,7 +554,7 @@
     align-items: flex-start;
     gap: 0.75rem;
     font-size: 0.9rem;
-    color: #d4d4d8;
+    color: var(--texto-secundario);
     line-height: 1.4;
 }
 
@@ -584,9 +575,7 @@
     margin-top: 1.5rem;
 }
 
-/* ==========================================================================
-   6. RESPONSIVIDADE (Tablets e Smartphones)
-   ========================================================================== */
+/* RESPONSIVIDADE (Tablets e Smartphones) */
 .secao-perguntas {
     width: 100%;
     max-width: 1280px;
@@ -725,4 +714,16 @@
     .cartao-passo:nth-child(3) {
         background-position: center, 89% 12%;
     }
+}
+
+/* picture ocupa o mesmo espaço que a foto principal já ocupava. */
+.imagem-apresentacao picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* A ênfase tem significado no HTML, sem forçar uma fonte inclinada. */
+.titulo-apresentacao em {
+    font-style: normal;
 }

@@ -1,3 +1,4 @@
+/* Organiza a identificação da conta, as fotos e os formulários de edição. */
 .pagina-perfil {
     max-width: 1280px;
     width: 100%;
@@ -6,9 +7,7 @@
     gap: 1.85rem;
 }
 
-/* ==========================================================================
-   2. CABEÇALHO E GRADE PRINCIPAL DA PÁGINA DE PERFIL
-   ========================================================================== */
+/* Cabeçalho e grade principal da página de perfil */
 .secao-perfil {
     display: flex;
     flex-direction: column;
@@ -44,9 +43,7 @@
     align-items: start;
 }
 
-/* ==========================================================================
-   3. COLUNA ESQUERDA: CARTÃO DE IDENTIDADE, FOTOS E PLANO
-   ========================================================================== */
+/* Coluna esquerda: cartão de identidade, fotos e plano */
 .cartao-resumo-perfil {
     background-color: var(--fundo-cartao);
     border: 1px solid var(--borda-cartao);
@@ -310,9 +307,7 @@
     transform: translateY(-1px);
 }
 
-/* ==========================================================================
-   4. COLUNA DIREITA: PAINÉIS E FORMULÁRIOS DE EDIÇÃO
-   ========================================================================== */
+/* Coluna direita: painéis e formulários de edição */
 .coluna-formularios-perfil {
     display: flex;
     flex-direction: column;
@@ -380,9 +375,7 @@
     padding-top: 0.5rem;
 }
 
-/* ==========================================================================
-   5. RESPONSIVIDADE
-   ========================================================================== */
+/* Responsividade */
 @media (max-width: 1024px) {
     .grade-layout-perfil {
         grid-template-columns: 1fr;

@@ -1,3 +1,4 @@
+// Busca de barbearias e preenchimento dos cartões da página inicial.
 document.addEventListener('DOMContentLoaded', async () => {
     if (!await window.DadosBarberDeck.pronto) return;
     const formulario = document.getElementById('form-busca-barbearias');
@@ -9,8 +10,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const novas = document.getElementById('grade-barbearias-novas');
     const modelo = document.getElementById('modelo-cartao-barbearia');
 
+    // A busca ignora espaços extras, maiúsculas e acentos.
     const normalizar = (texto = '') => texto.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
+    // Clona o modelo HTML e preenche uma barbearia por vez.
     function criarCartao(barbearia) {
         const cartao = modelo.content.firstElementChild.cloneNode(true);
         cartao.dataset.barbeariaId = barbearia.id;
@@ -28,6 +31,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         return cartao;
     }
 
+    // Filtra as barbearias pelo texto digitado e atualiza os resultados.
     function renderizarVitrine() {
         const todas = window.DadosBarberDeck.obterEstado().barbearias;
         const nome = normalizar(campoNome.value);
@@ -52,11 +56,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
+    // Apaga os filtros e volta a mostrar a vitrine inicial.
     function limparBusca() {
         formulario.reset();
         renderizarVitrine();
     }
 
+    // Buscar e digitar usam o mesmo filtro, sem recarregar a página.
     formulario.addEventListener('submit', (evento) => {
         evento.preventDefault();
         renderizarVitrine();

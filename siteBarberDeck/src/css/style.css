@@ -1,14 +1,20 @@
+/* Base do site: fontes, cores, botões, foco, avisos e temas. */
+/* A fonte importada tem uma alternativa local se a internet não estiver disponível. */
 
-   /* ESTILOS GLOBAIS */
+
+   /* Estilos globais */
 
 :root {
-    /* Paleta Dark */
+    /* Também adapta os controles nativos, como data e horário. */
+    color-scheme: dark;
+    /* Cores do site. */
     --fundo-principal: #09090b;
     --fundo-cabecalho: #121214;
     --fundo-superficie: #121215;
     --fundo-elevado: #18181b;
     --fundo-cartao: #141417;
     --fundo-campo: #1a1a1e;
+    --fundo-modal: rgba(4, 4, 6, 0.9);
 
     /* Destaques Âmbar / Ouro */
     --destaque-principal: #f59e0b;
@@ -25,7 +31,7 @@
     --texto-suave: #71717a;
     --texto-escuro: #09090b;
 
-    /* Badges de Status */
+    /* Etiquetas de Status */
     --status-aberto-fundo: rgba(16, 185, 129, 0.18);
     --status-aberto-texto: #10b981;
     --status-aberto-borda: rgba(16, 185, 129, 0.40);
@@ -39,7 +45,7 @@
     --borda-cartao: rgba(255, 255, 255, 0.12);
 
     /* Tipografia e Raios */
-    --fonte-principal: system-ui, "Segoe UI", sans-serif;
+    --fonte-principal: "Inter", system-ui, "Segoe UI", sans-serif;
     --raio-pequeno: 6px;
     --raio-medio: 8px;
     --raio-grande: 14px;
@@ -137,12 +143,13 @@ rodape-barberdeck {
     border-color: var(--destaque-principal);
     color: var(--texto-escuro);
     box-shadow: var(--brilho-destaque);
-}
 
-.botao-primario:hover {
-    background-color: var(--destaque-claro);
-    border-color: var(--destaque-claro);
-    transform: translateY(-1px);
+    /* & representa o mesmo botão no estado de passar o mouse. */
+    &:hover {
+        background-color: var(--destaque-claro);
+        border-color: var(--destaque-claro);
+        transform: translateY(-1px);
+    }
 }
 
 .botao-secundario {
@@ -311,4 +318,24 @@ hr {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+}
+
+/* O texto claro mantém a leitura sobre as fotografias. */
+:is(.texto-apresentacao, .cartao-passo) {
+    --texto-principal: #ffffff;
+    --texto-secundario: #e4e4e7;
+    --destaque-principal: #f59e0b;
+}
+
+/* A mensagem aparece depois que o usuário sai de um campo inválido. */
+.aviso-campo {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--status-fechado-texto);
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+[aria-invalid="true"] {
+    border-color: var(--status-fechado-texto);
 }

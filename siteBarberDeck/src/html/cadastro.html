@@ -2,12 +2,17 @@
 <html lang="pt-BR">
 
 <head>
+    <!-- Metadados da página e arquivos que ela usa. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="keywords" content="cadastro barbearia, criar conta cliente, agendamento online, BarberDeck">
     <meta name="description" content="Crie sua conta de cliente ou cadastre sua barbearia no BarberDeck em poucos passos.">
     <title>Criar Conta - BarberDeck</title>
+    <!-- A fonte não bloqueia a abertura da página. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" media="print" data-fonte-inter>
+    <!-- Os dados ficam prontos antes dos componentes e da página. -->
     <script src="../js/dados.js" defer></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" async data-biblioteca="jquery"></script>
     <script src="../js/componentes.js" defer></script>
     <script src="../js/cadastro.js" defer></script>
     <link rel="stylesheet" href="../css/style.css">
@@ -22,7 +27,9 @@
 
     <main class="conteudo-principal pagina-cadastro" id="container-pagina-cadastro" data-perfil="cliente" data-passo="1" tabindex="-1">
 
-        <!-- Cartão Central de Cadastro em Passos -->
+        <h1 class="titulo-pagina-cadastro">Criar conta</h1>
+
+        <!-- O cadastro separa os dados em passos curtos. -->
         <section class="cartao-cadastro-etapas" aria-label="Fluxo de criação de conta">
 
             <!-- Alternador Superior: Entrar (abre o popup) | Cadastrar (ativo) -->
@@ -68,9 +75,10 @@
             </nav>
 
             <p class="mensagem-modal" id="mensagem-cadastro" role="status" tabindex="-1" hidden></p>
+            <!-- O HTML valida tipos e limites; o JS confere as regras do sistema. -->
             <form class="formulario-cadastro" id="formulario-cadastro-cliente" role="tabpanel" aria-labelledby="botao-tipo-cliente" novalidate>
 
-                <!-- PASSO 1 (CLIENTE): DADOS PESSOAIS -->
+                <!-- Passo 1 (cliente): dados pessoais -->
                 <fieldset class="etapa-cadastro" id="cliente-passo-1">
                     <legend class="titulo-etapa-cadastro">1. Seus Dados Pessoais</legend>
 
@@ -82,16 +90,16 @@
                     <div class="linha-formulario">
                         <div class="grupo-formulario">
                             <label for="cliente-whatsapp">WhatsApp</label>
-                            <input type="tel" id="cliente-whatsapp" name="whatsapp" placeholder="Ex: (54) 99985-3855" required data-mascara="telefone" maxlength="15" autocomplete="tel">
+                            <input type="tel" id="cliente-whatsapp" name="whatsapp" placeholder="Ex: (54) 99985-3855" required data-mascara="telefone" maxlength="15" autocomplete="tel" pattern="\([0-9]{2}\) [0-9]{4,5}-[0-9]{4}" title="Informe o telefone com DDD.">
                         </div>
                         <div class="grupo-formulario">
                             <label for="cliente-cidade">Cidade</label>
-                            <input type="text" id="cliente-cidade" name="cidade" placeholder="Ex: Erechim - RS" required>
+                            <input type="text" id="cliente-cidade" name="cidade" placeholder="Ex: Erechim - RS" required list="sugestoes-cidades" autocomplete="address-level2">
                         </div>
                     </div>
                 </fieldset>
 
-                <!-- PASSO 2 (CLIENTE): DADOS DE ACESSO -->
+                <!-- Passo 2 (cliente): dados de acesso -->
                 <fieldset class="etapa-cadastro" id="cliente-passo-2" hidden>
                     <legend class="titulo-etapa-cadastro">2. Dados de Acesso</legend>
 
@@ -103,11 +111,11 @@
                     <div class="linha-formulario">
                         <div class="grupo-formulario">
                             <label for="cliente-senha">Senha</label>
-                            <input type="password" id="cliente-senha" name="senha" placeholder="Ex: Mínimo 8 caracteres" required autocomplete="new-password">
+                            <input type="password" id="cliente-senha" name="senha" placeholder="Ex: Mínimo 8 caracteres" required autocomplete="new-password" minlength="8">
                         </div>
                         <div class="grupo-formulario">
                             <label for="cliente-confirmar-senha">Confirmar Senha</label>
-                            <input type="password" id="cliente-confirmar-senha" name="confirmar_senha" placeholder="Ex: Repita sua senha" required autocomplete="new-password">
+                            <input type="password" id="cliente-confirmar-senha" name="confirmar_senha" placeholder="Ex: Repita sua senha" required autocomplete="new-password" minlength="8" data-confirmar-com="cliente-senha">
                         </div>
                     </div>
                 </fieldset>
@@ -125,7 +133,7 @@
 
             <form class="formulario-cadastro" id="formulario-cadastro-barbearia" role="tabpanel" aria-labelledby="botao-tipo-barbearia" hidden novalidate>
 
-                <!-- PASSO 1 (BARBEARIA): DADOS DA EMPRESA -->
+                <!-- Passo 1 (barbearia): dados da empresa -->
                 <fieldset class="etapa-cadastro" id="barbearia-passo-1">
                     <legend class="titulo-etapa-cadastro">1. Dados da Barbearia</legend>
 
@@ -137,27 +145,27 @@
                     <div class="linha-formulario">
                         <div class="grupo-formulario">
                             <label for="barbearia-cnpj">CNPJ</label>
-                            <input type="text" id="barbearia-cnpj" name="cnpj" placeholder="Ex: 12.345.678/0001-90" required data-mascara="cnpj" maxlength="18" inputmode="numeric">
+                            <input type="text" id="barbearia-cnpj" name="cnpj" placeholder="Ex: 12.345.678/0001-90" required data-mascara="cnpj" maxlength="18" inputmode="numeric" pattern="[0-9]{2}\.[0-9]{3}\.[0-9]{3}/[0-9]{4}-[0-9]{2}" title="Use o CNPJ com 14 dígitos.">
                         </div>
                         <div class="grupo-formulario">
                             <label for="barbearia-whatsapp">WhatsApp Comercial</label>
-                            <input type="tel" id="barbearia-whatsapp" name="whatsapp" placeholder="Ex: (54) 99985-3855" required data-mascara="telefone" maxlength="15" autocomplete="tel">
+                            <input type="tel" id="barbearia-whatsapp" name="whatsapp" placeholder="Ex: (54) 99985-3855" required data-mascara="telefone" maxlength="15" autocomplete="tel" pattern="\([0-9]{2}\) [0-9]{4,5}-[0-9]{4}" title="Informe o telefone com DDD.">
                         </div>
                     </div>
                 </fieldset>
 
-                <!-- PASSO 2 (BARBEARIA): ENDEREÇO -->
+                <!-- Passo 2 (barbearia): endereço -->
                 <fieldset class="etapa-cadastro" id="barbearia-passo-2" hidden>
                     <legend class="titulo-etapa-cadastro">2. Localização da Barbearia</legend>
 
                     <div class="linha-formulario">
                         <div class="grupo-formulario">
                             <label for="barbearia-cep">CEP</label>
-                            <input type="text" id="barbearia-cep" name="cep" placeholder="Ex: 99700-000" required data-mascara="cep" maxlength="9" inputmode="numeric" autocomplete="postal-code">
+                            <input type="text" id="barbearia-cep" name="cep" placeholder="Ex: 99700-000" required data-mascara="cep" maxlength="9" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}-[0-9]{3}" title="Use o CEP com 8 dígitos.">
                         </div>
                         <div class="grupo-formulario">
                             <label for="barbearia-cidade">Cidade</label>
-                            <input type="text" id="barbearia-cidade" name="cidade" placeholder="Ex: Erechim - RS" required>
+                            <input type="text" id="barbearia-cidade" name="cidade" placeholder="Ex: Erechim - RS" required list="sugestoes-cidades" autocomplete="address-level2">
                         </div>
                     </div>
 
@@ -173,7 +181,7 @@
                     </div>
                 </fieldset>
 
-                <!-- PASSO 3 (BARBEARIA): DADOS DE ACESSO -->
+                <!-- Passo 3 (barbearia): dados de acesso -->
                 <fieldset class="etapa-cadastro" id="barbearia-passo-3" hidden>
                     <legend class="titulo-etapa-cadastro">3. Credenciais de Acesso</legend>
 
@@ -185,11 +193,11 @@
                     <div class="linha-formulario">
                         <div class="grupo-formulario">
                             <label for="barbearia-senha">Senha</label>
-                            <input type="password" id="barbearia-senha" name="senha" placeholder="Ex: Mínimo 8 caracteres" required autocomplete="new-password">
+                            <input type="password" id="barbearia-senha" name="senha" placeholder="Ex: Mínimo 8 caracteres" required autocomplete="new-password" minlength="8">
                         </div>
                         <div class="grupo-formulario">
                             <label for="barbearia-confirmar-senha">Confirmar Senha</label>
-                            <input type="password" id="barbearia-confirmar-senha" name="confirmar_senha" placeholder="Ex: Repita sua senha" required autocomplete="new-password">
+                            <input type="password" id="barbearia-confirmar-senha" name="confirmar_senha" placeholder="Ex: Repita sua senha" required autocomplete="new-password" minlength="8" data-confirmar-com="barbearia-senha">
                         </div>
                     </div>
                 </fieldset>
@@ -208,6 +216,9 @@
         </section>
 
     </main>
+
+    <!-- As sugestões ajudam a preencher; outra cidade também é aceita. -->
+    <datalist id="sugestoes-cidades"></datalist>
 
     <rodape-barberdeck></rodape-barberdeck>
 </body>

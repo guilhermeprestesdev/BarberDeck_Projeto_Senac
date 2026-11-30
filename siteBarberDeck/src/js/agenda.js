@@ -1,3 +1,4 @@
+// Agenda do cliente e da barbearia, com edição, bloqueios e avaliações.
 document.addEventListener('DOMContentLoaded', async () => {
     const dados = window.DadosBarberDeck;
     const ui = window.InterfaceBarberDeck;
@@ -14,6 +15,32 @@ document.addEventListener('DOMContentLoaded', async () => {
     let agendamentoEditado = null;
     let agendamentoAvaliado = null;
     let nota = 5;
+    const chaveFiltro = `barberdeck_agenda_${sessao.tipo}_${sessao.usuarioId}`;
+
+    // A data e o profissional são escolhas temporárias desta aba e desta conta.
+    function restaurarFiltro() {
+        if (!ehBarbearia) return;
+        try {
+            const filtro = JSON.parse(sessionStorage.getItem(chaveFiltro));
+            if (filtro?.data && dados.dataISO(filtro.data) === filtro.data) {
+                dataAgenda = new Date(filtro.data + 'T00:00:00');
+                barbeiroAtivo = filtro.barbeiroId;
+            }
+        } catch {
+            // Sem um filtro válido, a agenda abre no dia atual.
+        }
+    }
+
+    // Fechar a aba elimina este filtro; os agendamentos continuam no localStorage.
+    function guardarFiltro() {
+        try {
+            sessionStorage.setItem(chaveFiltro, JSON.stringify({
+                data: dados.dataISO(dataAgenda), barbeiroId: barbeiroAtivo
+            }));
+        } catch {
+            // A agenda continua funcionando se o navegador não puder guardar a preferência.
+        }
+    }
 
     const listaCliente = document.getElementById('lista-agendamentos-cliente');
     const listaLoja = document.getElementById('lista-agendamentos-barbearia');
@@ -24,6 +51,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const formularioBloqueio = document.getElementById('formulario-bloqueio-agenda');
     const formularioAvaliacao = document.getElementById('formulario-avaliacao-agenda');
 
+    // Mostra o erro dentro do formulário que tentou salvar.
     function erroFormulario(formulario, erro) {
         let mensagem = formulario.querySelector('.mensagem-modal');
         if (!mensagem) {
@@ -35,16 +63,24 @@ document.addEventListener('DOMContentLoaded', async () => {
         ui.exibirMensagem(mensagem, erro.message);
     }
 
+    // Abre o diálogo e esconde uma mensagem antiga, se houver.
     function abrirFormulario(formulario) {
         const mensagem = formulario.querySelector('.mensagem-modal');
         if (mensagem) mensagem.hidden = true;
         formulario.closest('dialog').showModal();
     }
 
+    // Monta uma ação com o identificador do agendamento correspondente.
     function botao(acao, id, rotulo, icone) {
-        return `<button type="button" class="botao-acao-item acao-${acao}" data-acao="${acao}" data-id="${escapar(id)}">${icone ? `<img src="../icons/icon-${icone}.svg" alt="" aria-hidden="true">` : ''}<span>${rotulo}</span></button>`;
+        return `
+            <button type="button" class="botao-acao-item acao-${acao}" data-acao="${acao}" data-id="${escapar(id)}">
+                ${icone ? `<img src="../icons/icon-${icone}.svg" alt="" aria-hidden="true">` : ''}
+                <span>${rotulo}</span>
+            </button>
+        `;
     }
 
+    // Monta o cartão e oferece as ações permitidas para seu status.
     function cartaoAgendamento(item) {
         const aberto = item.status === 'em-aberto';
         const rotulo = { 'em-aberto': 'Em aberto', concluido: 'Concluído', cancelado: 'Cancelado' }[item.status];
@@ -71,6 +107,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         return cartao;
     }
 
+    // Atualiza a lista do cliente ou a agenda diária da própria barbearia.
     function renderizar() {
         const estado = dados.obterEstado();
         if (!ehBarbearia) {
@@ -84,10 +121,22 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         const equipe = dados.listarBarbeiros(sessao.barbeariaId, false, estado);
         if (!equipe.some(item => item.id === barbeiroAtivo)) barbeiroAtivo = equipe[0]?.id;
-        abas.innerHTML = equipe.map(item => `<li><button type="button" class="botao-aba-barbeiro ${item.id === barbeiroAtivo ? 'ativo' : ''}" aria-pressed="${item.id === barbeiroAtivo}" data-barbeiro-id="${escapar(item.id)}">${escapar(item.nome)}</button></li>`).join('');
+        abas.replaceChildren(...equipe.map(item => {
+            const linha = document.createElement('li');
+            const botao = document.createElement('button');
+            botao.type = 'button';
+            botao.className = 'botao-aba-barbeiro';
+            botao.classList.toggle('ativo', item.id === barbeiroAtivo);
+            botao.setAttribute('aria-pressed', String(item.id === barbeiroAtivo));
+            botao.dataset.barbeiroId = item.id;
+            botao.textContent = item.nome;
+            linha.append(botao);
+            return linha;
+        }));
         const data = dados.formatarData(dataAgenda);
         document.getElementById('rotulo-data-agenda').textContent = `${dados.dataISO(dataAgenda) === dados.dataISO() ? 'HOJE ' : ''}(${data})`;
         document.getElementById('seletor-data-oculta').value = dados.dataISO(dataAgenda);
+        guardarFiltro();
         const agendamentos = estado.agendamentos.filter(item => item.barbeariaId === sessao.barbeariaId && item.barbeiroId === barbeiroAtivo && item.data === data);
         const bloqueios = estado.bloqueiosAgenda.filter(item => item.barbeariaId === sessao.barbeariaId && item.barbeiroId === barbeiroAtivo && item.data === data);
         const itens = [...agendamentos.map(item => ({ hora: item.hora, item })), ...bloqueios.map(item => ({ hora: item.inicio, item, bloqueio: true }))].sort((a, b) => a.hora.localeCompare(b.hora));
@@ -101,19 +150,34 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (!itens.length) listaLoja.innerHTML = '<p class="estado-vazio-agenda">Nenhum atendimento ou bloqueio para este profissional nesta data.</p>';
     }
 
+    // Oferece apenas serviços que o profissional escolhido realiza.
     function popularServicos(container, barbeariaId, ids = [], profissionalId) {
         const equipe = dados.listarBarbeiros(barbeariaId);
         const profissional = equipe.find(item => item.id === profissionalId);
         const servicos = dados.listarServicos(barbeariaId).filter(item => !profissional || profissional.servicosIds.includes(item.id));
-        container.innerHTML = servicos.map((item, indice) => `<label class="opcao-seletor-modal"><input type="checkbox" name="servicos_modal" value="${escapar(item.id)}" ${(ids.length ? ids.includes(item.id) : indice === 0) ? 'checked' : ''}><span>${escapar(item.nome)} (${dados.formatarMoeda(item.preco)})</span></label>`).join('');
+        container.replaceChildren(...servicos.map((item, indice) => {
+            const rotulo = document.createElement('label');
+            rotulo.className = 'opcao-seletor-modal';
+            const campo = document.createElement('input');
+            campo.type = 'checkbox';
+            campo.name = 'servicos_modal';
+            campo.value = item.id;
+            campo.checked = ids.length ? ids.includes(item.id) : indice === 0;
+            const texto = document.createElement('span');
+            texto.textContent = `${item.nome} (${dados.formatarMoeda(item.preco)})`;
+            rotulo.append(campo, texto);
+            return rotulo;
+        }));
         if (!servicos.length) container.textContent = 'Nenhum serviço disponível. Cadastre serviços e vincule-os ao profissional no painel.';
     }
 
+    // Preenche o seletor com os profissionais da própria equipe.
     function popularEquipe(seletor) {
         seletor.replaceChildren(...dados.listarBarbeiros(sessao.barbeariaId).map(item => new Option(item.nome, item.id, false, item.id === barbeiroAtivo)));
     }
 
     const selecionados = container => [...document.querySelectorAll(`#${container} input:checked`)].map(campo => campo.value);
+    // O clique sobe até a página, inclusive nos cartões criados depois.
     pagina.addEventListener('click', evento => {
         const botao = evento.target.closest('[data-acao]');
         if (!botao) return;
@@ -144,15 +208,22 @@ document.addEventListener('DOMContentLoaded', async () => {
         } catch (erro) { ui.exibirMensagem(mensagemPagina, erro.message); }
     });
 
+    // A mesma regra que cria reservas também confere uma edição.
     formularioEdicao.addEventListener('submit', evento => {
         evento.preventDefault();
         try {
-            dados.salvarAgendamento({ ...agendamentoEditado, servicosIds: selecionados('opcoes-editar-servicos'), data: document.getElementById('editar-data').value, hora: document.getElementById('editar-horario').value }, agendamentoEditado.id);
+            dados.salvarAgendamento({
+                ...agendamentoEditado,
+                servicosIds: selecionados('opcoes-editar-servicos'),
+                data: document.getElementById('editar-data').value,
+                hora: document.getElementById('editar-horario').value
+            }, agendamentoEditado.id);
             formularioEdicao.closest('dialog').close();
             renderizar();
         } catch (erro) { erroFormulario(formularioEdicao, erro); }
     });
 
+    // Pinta as estrelas até a nota escolhida pelo cliente.
     function atualizarEstrelas() {
         document.querySelectorAll('#seletor-estrelas button').forEach(botao => {
             const selecionado = Number(botao.dataset.nota) <= nota;
@@ -170,6 +241,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         } catch (erro) { erroFormulario(formularioAvaliacao, erro); }
     });
 
+    // Os controles de equipe, balcão e bloqueio só ficam ativos para a barbearia.
     if (ehBarbearia) {
         abas.addEventListener('click', evento => { const botao = evento.target.closest('[data-barbeiro-id]'); if (botao) { barbeiroAtivo = botao.dataset.barbeiroId; renderizar(); } });
         document.getElementById('botao-dia-anterior').addEventListener('click', () => { dataAgenda.setDate(dataAgenda.getDate() - 1); renderizar(); });
@@ -190,7 +262,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         formularioManual.addEventListener('submit', evento => {
             evento.preventDefault();
             try {
-                const item = dados.salvarAgendamento({ barbeariaId: sessao.barbeariaId, barbeiroId: seletorManual.value, clienteNome: document.getElementById('balcao-nome-cliente').value, clienteTelefone: document.getElementById('balcao-telefone-cliente').value, servicosIds: selecionados('opcoes-balcao-servicos'), data: document.getElementById('balcao-data').value, hora: document.getElementById('balcao-horario').value });
+                const item = dados.salvarAgendamento({
+                    barbeariaId: sessao.barbeariaId,
+                    barbeiroId: seletorManual.value,
+                    clienteNome: document.getElementById('balcao-nome-cliente').value,
+                    clienteTelefone: document.getElementById('balcao-telefone-cliente').value,
+                    servicosIds: selecionados('opcoes-balcao-servicos'),
+                    data: document.getElementById('balcao-data').value,
+                    hora: document.getElementById('balcao-horario').value
+                });
                 barbeiroAtivo = item.barbeiroId;
                 dataAgenda = new Date(dados.dataISO(item.data) + 'T00:00:00');
                 formularioManual.closest('dialog').close();
@@ -206,7 +286,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         formularioBloqueio.addEventListener('submit', evento => {
             evento.preventDefault();
             try {
-                dados.salvarBloqueio({ barbeiroId: document.getElementById('bloqueio-barbeiro').value, data: document.getElementById('bloqueio-data').value, inicio: document.getElementById('bloqueio-inicio').value, fim: document.getElementById('bloqueio-fim').value, motivo: document.getElementById('bloqueio-motivo').value });
+                dados.salvarBloqueio({
+                    barbeiroId: document.getElementById('bloqueio-barbeiro').value,
+                    data: document.getElementById('bloqueio-data').value,
+                    inicio: document.getElementById('bloqueio-inicio').value,
+                    fim: document.getElementById('bloqueio-fim').value,
+                    motivo: document.getElementById('bloqueio-motivo').value
+                });
                 barbeiroAtivo = document.getElementById('bloqueio-barbeiro').value;
                 dataAgenda = new Date(document.getElementById('bloqueio-data').value + 'T00:00:00');
                 formularioBloqueio.closest('dialog').close();
@@ -214,5 +300,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             } catch (erro) { erroFormulario(formularioBloqueio, erro); }
         });
     }
+    restaurarFiltro();
     renderizar();
 });

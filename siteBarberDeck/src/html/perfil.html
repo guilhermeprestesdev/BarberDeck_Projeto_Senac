@@ -2,12 +2,17 @@
 <html lang="pt-BR">
 
 <head>
+    <!-- Metadados da página e arquivos que ela usa. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="keywords" content="minha conta, editar perfil, configurações barbearia, BarberDeck">
     <meta name="description" content="Gerencie e edite os dados da sua conta de cliente ou da sua barbearia no BarberDeck.">
     <title>Editar Conta - BarberDeck</title>
+    <!-- A fonte não bloqueia a abertura da página. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" media="print" data-fonte-inter>
+    <!-- Os dados ficam prontos antes dos componentes e da página. -->
     <script src="../js/dados.js" defer></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" async data-biblioteca="jquery"></script>
     <script src="../js/componentes.js" defer></script>
     <script src="../js/perfil.js" defer></script>
     <link rel="stylesheet" href="../css/style.css">
@@ -22,11 +27,9 @@
 
     <main class="conteudo-principal pagina-perfil" id="container-pagina-perfil" data-modo-perfil="cliente" tabindex="-1" hidden>
 
-        <!-- Barra de alternância rápida para testar os estados de sessão e do Header -->
+        <!-- Mostra somente os dados da conta conectada. -->
 
-        <!-- =====================================================================
-             1. VISÃO DE EDIÇÃO DE CONTA — CLIENTE
-             ===================================================================== -->
+        <!-- 1. visão de edição de conta — cliente -->
         <section class="secao-perfil" id="visao-perfil-cliente" aria-labelledby="titulo-perfil-cliente">
             <header class="cabecalho-pagina-perfil">
                 <div>
@@ -37,7 +40,7 @@
 
             <div class="grade-layout-perfil">
 
-                <!-- COLUNA ESQUERDA: CARTÃO DE IDENTIDADE E FOTO DO CLIENTE -->
+                <!-- Coluna esquerda: cartão de identidade e foto do cliente -->
                 <aside class="cartao-resumo-perfil" aria-label="Identidade do cliente">
                     <div class="bloco-foto-cliente">
                         <figure class="moldura-retrato-grande">
@@ -76,17 +79,18 @@
                     </div>
                 </aside>
 
-                <!-- COLUNA DIREITA: FORMULÁRIOS DE EDIÇÃO DO CLIENTE -->
+                <!-- Coluna direita: formulários de edição do cliente -->
                 <div class="coluna-formularios-perfil">
 
-                    <!-- PAINEL 1: DADOS PESSOAIS -->
+                    <!-- Painel 1: dados pessoais -->
                     <article class="painel-edicao-perfil">
                         <header class="cabecalho-painel-edicao">
                             <h2>Dados Pessoais e Contato</h2>
                             <p>Essas informações são usadas para identificar seus agendamentos e enviar lembretes.</p>
                         </header>
 
-                        <form class="formulario-edicao-perfil" id="form-dados-cliente" novalidate>
+                        <!-- O HTML valida tipos e limites; o JS confere as regras do sistema. -->
+            <form class="formulario-edicao-perfil" id="form-dados-cliente" novalidate>
                             <p class="aviso-mensagem-perfil" id="mensagem-dados-cliente" role="status" aria-live="polite" hidden></p>
 
                             <div class="grupo-formulario largura-total">
@@ -97,11 +101,11 @@
                             <div class="linha-formulario">
                                 <div class="grupo-formulario">
                                     <label for="perfil-cliente-whatsapp">WhatsApp</label>
-                                    <input type="tel" id="perfil-cliente-whatsapp" name="whatsapp" placeholder="Ex: (54) 99985-3855" required data-mascara="telefone" maxlength="15" autocomplete="tel">
+                                    <input type="tel" id="perfil-cliente-whatsapp" name="whatsapp" placeholder="Ex: (54) 99985-3855" required data-mascara="telefone" maxlength="15" autocomplete="tel" pattern="\([0-9]{2}\) [0-9]{4,5}-[0-9]{4}" title="Informe o telefone com DDD.">
                                 </div>
                                 <div class="grupo-formulario">
                                     <label for="perfil-cliente-cidade">Cidade</label>
-                                    <input type="text" id="perfil-cliente-cidade" name="cidade" placeholder="Ex: Erechim - RS" required>
+                                    <input type="text" id="perfil-cliente-cidade" name="cidade" placeholder="Ex: Erechim - RS" required list="sugestoes-cidades" autocomplete="address-level2">
                                 </div>
                             </div>
 
@@ -116,7 +120,7 @@
                         </form>
                     </article>
 
-                    <!-- PAINEL 2: SEGURANÇA E SENHA -->
+                    <!-- Painel 2: segurança e senha -->
                     <article class="painel-edicao-perfil">
                         <header class="cabecalho-painel-edicao">
                             <h2>Segurança e Senha</h2>
@@ -128,17 +132,17 @@
 
                             <div class="grupo-formulario largura-total">
                                 <label for="cliente-senha-atual">Senha Atual</label>
-                                <input type="password" id="cliente-senha-atual" name="senha_atual" placeholder="Digite sua senha atual" required autocomplete="current-password">
+                                <input type="password" id="cliente-senha-atual" name="senha_atual" placeholder="Digite sua senha atual" required autocomplete="current-password" minlength="8">
                             </div>
 
                             <div class="linha-formulario">
                                 <div class="grupo-formulario">
                                     <label for="cliente-nova-senha">Nova Senha</label>
-                                    <input type="password" id="cliente-nova-senha" name="nova_senha" placeholder="Mínimo 8 caracteres" required autocomplete="new-password">
+                                    <input type="password" id="cliente-nova-senha" name="nova_senha" placeholder="Mínimo 8 caracteres" required autocomplete="new-password" minlength="8">
                                 </div>
                                 <div class="grupo-formulario">
                                     <label for="cliente-confirmar-nova-senha">Confirmar Nova Senha</label>
-                                    <input type="password" id="cliente-confirmar-nova-senha" name="confirmar_nova_senha" placeholder="Repita a nova senha" required autocomplete="new-password">
+                                    <input type="password" id="cliente-confirmar-nova-senha" name="confirmar_nova_senha" placeholder="Repita a nova senha" required autocomplete="new-password" minlength="8" data-confirmar-com="cliente-nova-senha">
                                 </div>
                             </div>
 
@@ -153,7 +157,7 @@
             </div>
         </section>
 
-        <!-- EEDIÇÃO DE CONTA -->
+        <!-- Eedição de conta -->
         <section class="secao-perfil" id="visao-perfil-barbearia" aria-labelledby="titulo-perfil-barbearia" hidden>
             <header class="cabecalho-pagina-perfil">
                 <div>
@@ -164,7 +168,7 @@
 
             <div class="grade-layout-perfil">
 
-                <!-- COLUNA ESQUERDA: VITRINE, FOTOS E PLANO DA BARBEARIA -->
+                <!-- Coluna esquerda: vitrine, fotos e plano da barbearia -->
                 <aside class="cartao-resumo-perfil" aria-label="Vitrine e plano da barbearia">
                     <div class="capa-vitrine-barbearia">
                         <img src="../images/imagem-topo-barber.jpg" alt="Computadores e celular exibindo um painel de agendamentos em uma barbearia." id="previa-capa-barbearia">
@@ -217,10 +221,10 @@
                     </div>
                 </aside>
 
-                <!-- COLUNA DIREITA: FORMULÁRIOS DE EDIÇÃO DA BARBEARIA -->
+                <!-- Coluna direita: formulários de edição da barbearia -->
                 <div class="coluna-formularios-perfil">
 
-                    <!-- PAINEL 1: DADOS DA EMPRESA E ENDEREÇO -->
+                    <!-- Painel 1: dados da empresa e endereço -->
                     <article class="painel-edicao-perfil">
                         <header class="cabecalho-painel-edicao">
                             <h2>Dados da Empresa e Localização</h2>
@@ -238,11 +242,11 @@
                             <div class="linha-formulario">
                                 <div class="grupo-formulario">
                                     <label for="perfil-barbearia-cnpj">CNPJ</label>
-                                    <input type="text" id="perfil-barbearia-cnpj" name="cnpj" placeholder="Ex: 12.345.678/0001-90" required data-mascara="cnpj" maxlength="18" inputmode="numeric">
+                                    <input type="text" id="perfil-barbearia-cnpj" name="cnpj" placeholder="Ex: 12.345.678/0001-90" required data-mascara="cnpj" maxlength="18" inputmode="numeric" pattern="[0-9]{2}\.[0-9]{3}\.[0-9]{3}/[0-9]{4}-[0-9]{2}" title="Use o CNPJ com 14 dígitos.">
                                 </div>
                                 <div class="grupo-formulario">
                                     <label for="perfil-barbearia-whatsapp">WhatsApp Comercial</label>
-                                    <input type="tel" id="perfil-barbearia-whatsapp" name="whatsapp" placeholder="Ex: (54) 99985-3855" required data-mascara="telefone" maxlength="15" autocomplete="tel">
+                                    <input type="tel" id="perfil-barbearia-whatsapp" name="whatsapp" placeholder="Ex: (54) 99985-3855" required data-mascara="telefone" maxlength="15" autocomplete="tel" pattern="\([0-9]{2}\) [0-9]{4,5}-[0-9]{4}" title="Informe o telefone com DDD.">
                                 </div>
                             </div>
 
@@ -259,11 +263,11 @@
                             <div class="linha-formulario">
                                 <div class="grupo-formulario">
                                     <label for="perfil-barbearia-cep">CEP</label>
-                                    <input type="text" id="perfil-barbearia-cep" name="cep" placeholder="Ex: 99700-000" required data-mascara="cep" maxlength="9" inputmode="numeric" autocomplete="postal-code">
+                                    <input type="text" id="perfil-barbearia-cep" name="cep" placeholder="Ex: 99700-000" required data-mascara="cep" maxlength="9" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}-[0-9]{3}" title="Use o CEP com 8 dígitos.">
                                 </div>
                                 <div class="grupo-formulario">
                                     <label for="perfil-barbearia-cidade">Cidade</label>
-                                    <input type="text" id="perfil-barbearia-cidade" name="cidade" placeholder="Ex: Erechim - RS" required>
+                                    <input type="text" id="perfil-barbearia-cidade" name="cidade" placeholder="Ex: Erechim - RS" required list="sugestoes-cidades" autocomplete="address-level2">
                                 </div>
                             </div>
 
@@ -284,7 +288,7 @@
                         </form>
                     </article>
 
-                    <!-- PAINEL 2: SEGURANÇA E SENHA DA BARBEARIA -->
+                    <!-- Painel 2: segurança e senha da barbearia -->
                     <article class="painel-edicao-perfil">
                         <header class="cabecalho-painel-edicao">
                             <h2>Segurança e Credenciais</h2>
@@ -296,17 +300,17 @@
 
                             <div class="grupo-formulario largura-total">
                                 <label for="barbearia-senha-atual">Senha Atual</label>
-                                <input type="password" id="barbearia-senha-atual" name="senha_atual" placeholder="Digite sua senha atual" required autocomplete="current-password">
+                                <input type="password" id="barbearia-senha-atual" name="senha_atual" placeholder="Digite sua senha atual" required autocomplete="current-password" minlength="8">
                             </div>
 
                             <div class="linha-formulario">
                                 <div class="grupo-formulario">
                                     <label for="barbearia-nova-senha">Nova Senha</label>
-                                    <input type="password" id="barbearia-nova-senha" name="nova_senha" placeholder="Mínimo 8 caracteres" required autocomplete="new-password">
+                                    <input type="password" id="barbearia-nova-senha" name="nova_senha" placeholder="Mínimo 8 caracteres" required autocomplete="new-password" minlength="8">
                                 </div>
                                 <div class="grupo-formulario">
                                     <label for="barbearia-confirmar-nova-senha">Confirmar Nova Senha</label>
-                                    <input type="password" id="barbearia-confirmar-nova-senha" name="confirmar_nova_senha" placeholder="Repita a nova senha" required autocomplete="new-password">
+                                    <input type="password" id="barbearia-confirmar-nova-senha" name="confirmar_nova_senha" placeholder="Repita a nova senha" required autocomplete="new-password" minlength="8" data-confirmar-com="barbearia-nova-senha">
                                 </div>
                             </div>
 
@@ -322,6 +326,9 @@
         </section>
 
     </main>
+
+    <!-- As sugestões ajudam a preencher; outra cidade também é aceita. -->
+    <datalist id="sugestoes-cidades"></datalist>
 
     <rodape-barberdeck></rodape-barberdeck>
 </body>

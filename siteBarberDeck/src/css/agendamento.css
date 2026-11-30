@@ -1,6 +1,5 @@
-/* ==========================================================================
-   1. NAVEGAÇÃO ESTRUTURAL E CABEÇALHO DA BARBEARIA
-   ========================================================================== */
+/* Organiza as escolhas do agendamento, o calendário e o resumo. */
+/* Navegação estrutural e cabeçalho da barbearia */
 .navegacao-estrutural {
     max-width: 1280px;
     width: 100%;
@@ -147,9 +146,7 @@
     filter: invert(72%) sepia(85%) saturate(1600%) hue-rotate(5deg);
 }
 
-/* ==========================================================================
-   2. INDICADOR DE PROGRESSO (STEPPER NUMERADO DE 1 A 4)
-   ========================================================================== */
+/* Indicador de progresso (stepper numerado de 1 a 4) */
 .navegacao-progresso {
     max-width: 1280px;
     width: 100%;
@@ -235,9 +232,7 @@
     box-shadow: 0 0 8px rgba(245, 158, 11, 0.35);
 }
 
-/* ==========================================================================
-   3. CONTAINER GERAL E CAMINHO PROGRESSIVO (OCULTAÇÃO POR ETAPA)
-   ========================================================================== */
+/* Container geral e caminho progressivo (ocultação por etapa) */
 .fluxo-agendamento {
     max-width: 1280px;
     width: 100%;
@@ -299,9 +294,7 @@
     clip: rect(0, 0, 0, 0);
 }
 
-/* ==========================================================================
-   4. PASSO 1: GRADE DE CARTÕES DE SERVIÇOS
-   ========================================================================== */
+/* Passo 1: grade de cartões de serviços */
 #lista-servicos {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -446,9 +439,7 @@
     color: var(--destaque-principal);
 }
 
-/* ==========================================================================
-   5. PASSO 2: GRADE DE CARTÕES DE BARBEIROS
-   ========================================================================== */
+/* Passo 2: grade de cartões de barbeiros */
 #lista-barbeiros {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -563,9 +554,7 @@
     color: var(--destaque-principal);
 }
 
-/* ==========================================================================
-   6. PASSO 3: CALENDÁRIO E GRADE DE HORÁRIOS
-   ========================================================================== */
+/* Passo 3: calendário e grade de horários */
 .selecao-data-hora {
     display: flex;
     flex-direction: column;
@@ -740,9 +729,7 @@
     font-size: 0.9rem;
 }
 
-/* ==========================================================================
-   7. PAINEL DE RESUMO E BOTÕES DE AÇÃO DINÂMICOS
-   ========================================================================== */
+/* Painel de resumo e botões de ação dinâmicos */
 .painel-resumo {
     display: flex;
     flex-direction: column;
@@ -769,7 +756,7 @@
     gap: 0.25rem;
 }
 
-.resumo-topo h3 {
+.resumo-topo h2 {
     font-size: 1.05rem;
     font-weight: 600;
     color: var(--texto-secundario);
@@ -788,21 +775,6 @@
     height: 1px;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
-}
-
-#resumo-lista-servicos {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-}
-
-#resumo-lista-servicos li {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 0.925rem;
-    color: var(--texto-secundario);
 }
 
 .item-servico {
@@ -914,9 +886,7 @@
     gap: 1rem;
 }
 
-/* ==========================================================================
-   8. RESPONSIVIDADE
-   ========================================================================== */
+/* Responsividade */
 @media (max-width: 1024px) {
     .fluxo-agendamento {
         grid-template-columns: 1fr;
@@ -955,5 +925,41 @@
 
     .fluxo-agendamento.confirmacao .acoes-navegacao {
         flex-direction: column;
+    }
+}
+
+/* A tabela mantém cada serviço alinhado com seu tempo e seu valor. */
+.tabela-resumo {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 0.8rem;
+
+    caption {
+        margin-bottom: 0.75rem;
+        text-align: left;
+        color: var(--texto-principal);
+        font-weight: 700;
+    }
+
+    th, td {
+        padding: 0.55rem 0.2rem;
+        border-bottom: 1px solid var(--borda-suave);
+        vertical-align: top;
+        overflow-wrap: anywhere;
+        text-align: left;
+    }
+
+    th {
+        color: var(--texto-secundario);
+        font-weight: 600;
+    }
+
+    th:first-child, td:first-child {
+        width: 45%;
+    }
+
+    th:last-child, td:last-child {
+        text-align: right;
     }
 }

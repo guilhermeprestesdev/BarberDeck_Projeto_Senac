@@ -1,4 +1,4 @@
-// CONTROLADOR DO FLUXO DE AGENDAMENTO EM 4 ETAPAS (agendamento.js)
+// Escolha de serviços, profissional, data e horário em quatro passos.
 document.addEventListener('DOMContentLoaded', async () => {
     if (!await window.DadosBarberDeck.pronto || !window.InterfaceBarberDeck.exigirSessao('cliente')) return;
     const dados = window.DadosBarberDeck;
@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
     }
 
-    // 1. Preenche o Cabeçalho da Barbearia e Breadcrumb
+    // Preenche a identificação da barbearia e o caminho de navegação.
     function preencherCabecalhoBarbearia() {
         const breadcrumbNome = document.getElementById('nome-barbearia');
         const resumoNomeBarb = document.getElementById('resumo-nome-barbearia');
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-    // 2. Renderiza os Cartões de Serviços (Passo 1) a partir do DadosBarberDeck
+    // O primeiro passo usa apenas os serviços ativos da barbearia.
     function renderizarServicos() {
         const estado = window.DadosBarberDeck.obterEstado();
         const servicosAtivos = dados.listarServicos(barbeariaAtual.id, true, estado);
@@ -108,7 +108,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         listaServicosEl.innerHTML = '<legend>Selecione um ou mais serviços</legend>';
 
         servicosAtivos.forEach((servico, indice) => {
-            const marcadoInicial = (indice === 0 || indice === 2); // Marca Corte Degradê e Barba Completa inicialmente
+            // O primeiro e o terceiro serviços começam marcados, mas podem ser alterados.
+            const marcadoInicial = (indice === 0 || indice === 2);
             const precoFormatado = window.DadosBarberDeck.formatarMoeda(servico.preco);
 
             const article = document.createElement('article');
@@ -145,6 +146,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    // Lê as opções marcadas e converte preço e duração em números.
     function obterServicosSelecionados() {
         const opcoes = Array.from(listaServicosEl.querySelectorAll('input[name="servicos"]:checked'));
         return opcoes.map(chk => ({
@@ -155,36 +157,37 @@ document.addEventListener('DOMContentLoaded', async () => {
         }));
     }
 
+    // A tabela usa os mesmos serviços e totais que serão confirmados na reserva.
     function atualizarResumoServicos() {
         const selecionados = obterServicosSelecionados();
-        resumoListaServicos.innerHTML = '';
+        resumoListaServicos.replaceChildren();
 
+        for (const servico of selecionados) {
+            const linha = document.createElement('tr');
+            for (const valor of [servico.nome, servico.duracao + ' min', dados.formatarMoeda(servico.preco)]) {
+                const celula = document.createElement('td');
+                celula.textContent = valor;
+                linha.append(celula);
+            }
+            resumoListaServicos.append(linha);
+        }
         if (selecionados.length === 0) {
-            resumoListaServicos.innerHTML = '<li><span class="item-servico">Nenhum serviço selecionado</span><span class="item-valor">R$ 0,00</span></li>';
-            resumoDuracaoTotal.textContent = '0 min';
-            resumoValorTotal.textContent = 'R$ 0,00';
-            return;
+            const linha = document.createElement('tr');
+            const celula = document.createElement('td');
+            celula.colSpan = 3;
+            celula.textContent = 'Nenhum serviço selecionado';
+            linha.append(celula);
+            resumoListaServicos.append(linha);
         }
 
-        let somaDuracao = 0;
-        let somaValor = 0;
-
-        selecionados.forEach((s) => {
-            somaDuracao += s.duracao;
-            somaValor += s.preco;
-            const li = document.createElement('li');
-            li.innerHTML = `
-                <span class="item-servico">${escapar(s.nome)}</span>
-                <span class="item-valor">${window.DadosBarberDeck.formatarMoeda(s.preco)}</span>
-            `;
-            resumoListaServicos.appendChild(li);
-        });
-
+        // reduce soma os números antes de formatar a saída para a tela.
+        const somaDuracao = selecionados.reduce((total, servico) => total + servico.duracao, 0);
+        const somaValor = selecionados.reduce((total, servico) => total + servico.preco, 0);
         resumoDuracaoTotal.textContent = `${somaDuracao} min`;
-        resumoValorTotal.textContent = window.DadosBarberDeck.formatarMoeda(somaValor);
+        resumoValorTotal.textContent = dados.formatarMoeda(somaValor);
     }
 
-    // 3. Renderiza os Barbeiros (Passo 2)
+    // O segundo passo mostra a equipe compatível com os serviços.
     function renderizarBarbeiros() {
         const estado = window.DadosBarberDeck.obterEstado();
         const servicos = obterServicosSelecionados();
@@ -232,6 +235,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderizarHorariosDisponiveis();
     });
 
+    // Encontra o profissional marcado no formulário.
     function obterBarbeiroSelecionado() {
         const radio = listaBarbeirosEl.querySelector('input[name="barbeiro"]:checked');
         if (!radio) return null;
@@ -243,6 +247,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         };
     }
 
+    // Atualiza a foto e os dados do profissional no resumo.
     function atualizarResumoBarbeiro() {
         const barb = obterBarbeiroSelecionado();
         resumoFotoBarbeiro.hidden = !barb;
@@ -254,13 +259,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         resumoEspecialidadeBarbeiro.textContent = barb?.especialidade || '';
     }
 
-    // 4. Renderiza o Calendário Mensal e os Horários Disponíveis (Passo 3)
+    // O terceiro passo reúne o calendário e os horários livres.
     function obterDataFormatadaSelecionada() {
-        const diaStr = String(diaSelecionadoNumero).padStart(2, '0');
-        const mesStr = String(mesCalendario + 1).padStart(2, '0');
-        return `${diaStr}/${mesStr}/${anoCalendario}`;
+        return dados.formatarData(new Date(anoCalendario, mesCalendario, diaSelecionadoNumero));
     }
 
+    // Desenha o mês e desabilita dias passados ou sem expediente.
     function renderizarCalendario() {
         if (!containerDiasMes || !mesAnoAtualEl) return;
         const estado = window.DadosBarberDeck.obterEstado();
@@ -329,6 +333,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderizarHorariosDisponiveis();
     }
 
+    // Pede as opções de horário à camada de dados e marca as disponíveis.
     function renderizarHorariosDisponiveis() {
         const servicos = obterServicosSelecionados();
         const barbeiro = obterBarbeiroSelecionado();
@@ -380,6 +385,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    // Mostra a data e a hora escolhidas no resumo.
     function atualizarTextoDataHora() {
         const dataStr = obterDataFormatadaSelecionada();
         if (resumoDataHoraTexto) {
@@ -390,6 +396,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         atualizarDisponibilidade();
     }
 
+    // Desabilita o avanço quando não há profissional ou horário compatível.
     function atualizarDisponibilidade() {
         const semBarbeiro = !obterBarbeiroSelecionado();
         const semHorario = !listaHorariosEl.querySelector('input:checked:not(:disabled)');
@@ -402,7 +409,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             : 'Não há horários disponíveis nesta data. Escolha outro dia ou profissional.';
     }
 
-    // 5. Controle de Navegação entre as 4 Etapas e Confirmação Final
+    // Avança pelos passos e só salva depois da confirmação.
     function atualizarEtapa(novoPasso) {
         passoAtual = Math.max(1, Math.min(4, novoPasso));
         containerAgendamento.dataset.passoAtual = String(passoAtual);
@@ -485,7 +492,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
-    // Inicialização
+    // Preenche a tela e começa no primeiro passo.
     preencherCabecalhoBarbearia();
     renderizarServicos();
     atualizarResumoServicos();

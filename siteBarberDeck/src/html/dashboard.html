@@ -2,13 +2,20 @@
 <html lang="pt-BR">
 
 <head>
+    <!-- Metadados da página e arquivos que ela usa. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="keywords" content="dashboard barbearia, gestão de horários, barbeiros, serviços, faturamento, BarberDeck">
     <meta name="description" content="Painel de controle da barbearia no BarberDeck: acompanhe métricas, edite horários de funcionamento, barbeiros e serviços.">
     <title>Painel - BarberDeck</title>
+    <!-- A fonte não bloqueia a abertura da página. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" media="print" data-fonte-inter>
+    <!-- Os dados ficam prontos antes dos componentes e da página. -->
     <script src="../js/dados.js" defer></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" async data-biblioteca="jquery"></script>
     <script src="../js/componentes.js" defer></script>
+    <!-- A biblioteca desenha o gráfico com os dados já salvos. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" async data-biblioteca="chart"></script>
     <script src="../js/dashboard.js" defer></script>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/header.css">
@@ -53,7 +60,7 @@
 
         <section class="grade-metricas-painel" aria-label="Indicadores de desempenho mensal">
 
-            <!-- CARTÃO 1: FATURAMENTO MENSAL -->
+            <!-- Cartão 1: faturamento mensal -->
             <article class="cartao-metrica">
                 <header class="topo-cartao-metrica">
                     <div class="caixa-icone-metrica" aria-hidden="true">
@@ -69,7 +76,7 @@
                 </p>
             </article>
 
-            <!-- CARTÃO 2: ATENDIMENTOS CONCLUÍDOS -->
+            <!-- Cartão 2: atendimentos concluídos -->
             <article class="cartao-metrica">
                 <header class="topo-cartao-metrica">
                     <div class="caixa-icone-metrica" aria-hidden="true">
@@ -85,7 +92,7 @@
                 </p>
             </article>
 
-            <!-- CARTÃO 3: TICKET MÉDIO -->
+            <!-- Cartão 3: ticket médio -->
             <article class="cartao-metrica">
                 <header class="topo-cartao-metrica">
                     <div class="caixa-icone-metrica" aria-hidden="true">
@@ -103,13 +110,24 @@
 
         </section>
 
+        <!-- Os serviços concluídos alimentam o gráfico e a lista de apoio. -->
+        <section class="painel-grafico" aria-labelledby="titulo-grafico-servicos">
+            <h2 id="titulo-grafico-servicos">Serviços realizados neste mês</h2>
+            <p>Veja quais serviços aparecem nos atendimentos concluídos.</p>
+            <div class="moldura-grafico" id="moldura-grafico" hidden>
+                <canvas id="grafico-servicos" role="img" aria-label="Quantidade de serviços realizados no mês"></canvas>
+            </div>
+            <ul id="resumo-grafico-servicos" class="lista-resumo-grafico"></ul>
+        </section>
+
         <section class="grade-paineis-gestao" aria-label="Configurações de horários, barbeiros e serviços">
 
-            <!-- COLUNA ESQUERDA: HORÁRIO DE FUNCIONAMENTO -->
+            <!-- Coluna esquerda: horário de funcionamento -->
             <div class="painel-gestao painel-horario-funcionamento">
                 <h2 class="titulo-painel-gestao">Horário de funcionamento</h2>
 
-                <form class="formulario-horarios" id="formulario-horarios" novalidate>
+                <!-- O HTML valida tipos e limites; o JS confere as regras do sistema. -->
+            <form class="formulario-horarios" id="formulario-horarios" novalidate>
                     <ul class="lista-dias-funcionamento" id="lista-dias-funcionamento">
 
                         <!-- Segunda-feira -->
@@ -241,7 +259,7 @@
                 </form>
             </div>
 
-            <!-- COLUNA DIREITA: GESTÃO DE BARBEIROS E SERVIÇOS -->
+            <!-- Coluna direita: gestão de barbeiros e serviços -->
             <div class="painel-gestao painel-barbeiros-servicos">
 
                 <!-- Cabeçalho com botão de adicionar item e seletor em pílula (Barbeiros | Serviços) -->
@@ -278,7 +296,7 @@
 
     </main>
 
-    <!-- MODAL PARA ADICIONAR / EDITAR BARBEIRO -->
+    <!-- Modal para adicionar / editar barbeiro -->
     <dialog class="modal-painel" id="modal-painel-barbeiro" aria-label="Painel barbeiro">
         <div class="cartao-modal-painel">
             <button type="button" class="botao-fechar" id="fechar-modal-barbeiro" aria-label="Fechar">
@@ -325,7 +343,7 @@
         </div>
     </dialog>
 
-    <!-- MODAL PARA ADICIONAR / EDITAR SERVIÇO -->
+    <!-- Modal para adicionar / editar serviço -->
     <dialog class="modal-painel" id="modal-painel-servico" aria-label="Painel servico">
         <div class="cartao-modal-painel">
             <button type="button" class="botao-fechar" id="fechar-modal-servico" aria-label="Fechar">
@@ -360,7 +378,7 @@
 
                     <div class="grupo-formulario">
                         <label for="campo-duracao-servico">Duração (min)</label>
-                        <input type="number" id="campo-duracao-servico" name="duracao_servico" min="5" step="5" value="30" placeholder="Ex: 45" required>
+                        <input type="number" id="campo-duracao-servico" name="duracao_servico" min="5" step="5" value="30" placeholder="Ex: 45" required max="1440">
                     </div>
 
                     <div class="grupo-formulario">
@@ -377,6 +395,53 @@
         </div>
     </dialog>
 
+    <!-- Cada modelo representa um item. O JS só preenche os dados e as ações. -->
+    <template id="modelo-barbeiro-painel">
+        <li class="item-lista-painel item-barbeiro">
+            <div class="bloco-esquerdo-barbeiro">
+                <figure class="foto-barbeiro-painel"><img alt="" loading="lazy"></figure>
+                <div class="dados-item-painel">
+                    <h3 class="titulo-item-painel"></h3>
+                    <p class="subtitulo-item-painel"></p>
+                    <span class="meta-item-painel"></span>
+                </div>
+            </div>
+            <div class="controles-item-painel">
+                <label class="chave-seletora">
+                    <input type="checkbox" class="seletor-status-item">
+                    <span class="trilho-chave"></span>
+                </label>
+                <div class="acoes-icone-painel">
+                    <button type="button" class="botao-icone-painel acao-editar" data-acao="editar" aria-label="Editar profissional"><img src="../icons/icon-editar.svg" alt="" aria-hidden="true"></button>
+                    <button type="button" class="botao-icone-painel acao-excluir" data-acao="excluir" aria-label="Excluir profissional"><img src="../icons/icon-excluir.svg" alt="" aria-hidden="true"></button>
+                </div>
+            </div>
+        </li>
+    </template>
+
+    <template id="modelo-servico-painel">
+        <li class="item-lista-painel item-servico">
+            <div class="dados-item-painel">
+                <div class="linha-titulo-servico">
+                    <h3 class="titulo-item-painel"></h3>
+                    <span class="etiqueta-categoria-servico"></span>
+                    <span class="etiqueta-duracao-servico"></span>
+                </div>
+                <p class="subtitulo-item-painel"></p>
+                <strong class="preco-item-servico"></strong>
+            </div>
+            <div class="controles-item-painel">
+                <label class="chave-seletora">
+                    <input type="checkbox" class="seletor-status-item">
+                    <span class="trilho-chave"></span>
+                </label>
+                <div class="acoes-icone-painel">
+                    <button type="button" class="botao-icone-painel acao-editar" data-acao="editar" aria-label="Editar serviço"><img src="../icons/icon-editar.svg" alt="" aria-hidden="true"></button>
+                    <button type="button" class="botao-icone-painel acao-excluir" data-acao="excluir" aria-label="Excluir serviço"><img src="../icons/icon-excluir.svg" alt="" aria-hidden="true"></button>
+                </div>
+            </div>
+        </li>
+    </template>
     <rodape-barberdeck></rodape-barberdeck>
 </body>
 

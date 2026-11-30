@@ -2,12 +2,17 @@
 <html lang="pt-BR">
 
 <head>
+    <!-- Metadados da página e arquivos que ela usa. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="keywords" content="agenda barbearia, meus agendamentos, reagendar corte, BarberDeck">
     <meta name="description" content="Visualize, edite, avalie e gerencie seus agendamentos no BarberDeck.">
     <title>Agenda - BarberDeck</title>
+    <!-- A fonte não bloqueia a abertura da página. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" media="print" data-fonte-inter>
+    <!-- Os dados ficam prontos antes dos componentes e da página. -->
     <script src="../js/dados.js" defer></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" async data-biblioteca="jquery"></script>
     <script src="../js/componentes.js" defer></script>
     <script src="../js/agenda.js" defer></script>
     <link rel="stylesheet" href="../css/style.css">
@@ -24,9 +29,7 @@
         <p class="mensagem-modal" id="mensagem-agenda" role="status" hidden></p>
 
 
-        <!-- =====================================================================
-             1. VISÃO DA AGENDA DO CLIENTE
-             ===================================================================== -->
+        <!-- 1. visão da agenda do cliente -->
         <section class="secao-agenda" id="visao-agenda-cliente" aria-labelledby="titulo-agenda-cliente">
             <header class="cabecalho-pagina-agenda">
                 <h1 id="titulo-agenda-cliente" class="titulo-agenda">Meus Agendamentos (Cliente)</h1>
@@ -38,9 +41,7 @@
             </div>
         </section>
 
-        <!-- =====================================================================
-             2. VISÃO DA AGENDA DA BARBEARIA / BARBEIROS
-             ===================================================================== -->
+        <!-- 2. visão da agenda da barbearia / barbeiros -->
         <section class="secao-agenda" id="visao-agenda-barbearia" aria-labelledby="titulo-agenda-barbearia" hidden>
             <header class="cabecalho-pagina-agenda">
                 <h1 id="titulo-agenda-barbearia" class="titulo-agenda">Agenda Operacional (Barbearia)</h1>
@@ -85,18 +86,17 @@
 
     </main>
 
-    <!-- =========================================================================
-         MODAL 1: EDITAR AGENDAMENTO EM ABERTO (CLIENTE OU BARBEARIA)
-         ========================================================================= -->
+    <!-- Modal 1: editar agendamento em aberto (cliente ou barbearia) -->
     <dialog class="modal-edicao-agenda" id="modal-edicao-agenda" aria-label="Edicao agenda">
         <div class="cartao-modal-agenda">
             <button type="button" class="botao-fechar" id="fechar-modal-agenda" aria-label="Fechar">
                 <img src="../icons/icon-x.svg" alt="" aria-hidden="true">
             </button>
 
-            <h3 class="titulo-modal-agenda" id="titulo-modal-agenda">Editar Agendamento</h3>
+            <h2 class="titulo-modal-agenda" id="titulo-modal-agenda">Editar Agendamento</h2>
             <p class="subtitulo-modal-agenda" id="subtitulo-modal-agenda">Altere a data, o horário ou os serviços selecionados</p>
 
+            <!-- O HTML valida tipos e limites; o JS confere as regras do sistema. -->
             <form class="formulario-modal-agenda" id="formulario-modal-agenda">
                 <div class="linha-formulario">
                     <div class="grupo-formulario">
@@ -124,16 +124,14 @@
         </div>
     </dialog>
 
-    <!-- =========================================================================
-         MODAL 2: NOVO AGENDAMENTO MANUAL / BALCÃO (MODO BARBEARIA)
-         ========================================================================= -->
+    <!-- Modal 2: novo agendamento manual / balcão (modo barbearia) -->
     <dialog class="modal-edicao-agenda" id="modal-agendamento-manual" aria-label="Agendamento manual">
         <div class="cartao-modal-agenda">
             <button type="button" class="botao-fechar" id="fechar-modal-balcao" aria-label="Fechar">
                 <img src="../icons/icon-x.svg" alt="" aria-hidden="true">
             </button>
 
-            <h3 class="titulo-modal-agenda">Novo Agendamento (Balcão / Telefone)</h3>
+            <h2 class="titulo-modal-agenda">Novo Agendamento (Balcão / Telefone)</h2>
             <p class="subtitulo-modal-agenda">Encaixe rapidamente um cliente presencial ou por WhatsApp</p>
 
             <form class="formulario-modal-agenda" id="formulario-agendamento-manual">
@@ -145,7 +143,7 @@
                 <div class="linha-formulario">
                     <div class="grupo-formulario">
                         <label for="balcao-telefone-cliente">WhatsApp do Cliente</label>
-                        <input type="tel" id="balcao-telefone-cliente" placeholder="Ex: (54) 99988-7766" required data-mascara="telefone" maxlength="15" autocomplete="tel">
+                        <input type="tel" id="balcao-telefone-cliente" placeholder="Ex: (54) 99988-7766" required data-mascara="telefone" maxlength="15" autocomplete="tel" pattern="\([0-9]{2}\) [0-9]{4,5}-[0-9]{4}" title="Informe o telefone com DDD.">
                     </div>
                     <div class="grupo-formulario">
                         <label for="balcao-barbeiro">Barbeiro</label>
@@ -177,16 +175,14 @@
         </div>
     </dialog>
 
-    <!-- =========================================================================
-         MODAL 3: BLOQUEIO DE HORÁRIO NA AGENDA (ALMOÇO, FOLGA, COMPROMISSO)
-         ========================================================================= -->
+    <!-- Modal 3: bloqueio de horário na agenda (almoço, folga, compromisso) -->
     <dialog class="modal-edicao-agenda" id="modal-bloqueio-agenda" aria-label="Bloqueio agenda">
         <div class="cartao-modal-agenda">
             <button type="button" class="botao-fechar" id="fechar-modal-bloqueio" aria-label="Fechar">
                 <img src="../icons/icon-x.svg" alt="" aria-hidden="true">
             </button>
 
-            <h3 class="titulo-modal-agenda">Bloquear Horário na Agenda</h3>
+            <h2 class="titulo-modal-agenda">Bloquear Horário na Agenda</h2>
             <p class="subtitulo-modal-agenda">Reserve um intervalo para almoço, folga ou compromisso externo</p>
 
             <form class="formulario-modal-agenda" id="formulario-bloqueio-agenda">
@@ -223,16 +219,14 @@
         </div>
     </dialog>
 
-    <!-- =========================================================================
-         MODAL 4: AVALIAR ATENDIMENTO CONCLUÍDO (MODO CLIENTE)
-         ========================================================================= -->
+    <!-- Modal 4: avaliar atendimento concluído (modo cliente) -->
     <dialog class="modal-edicao-agenda" id="modal-avaliacao-agenda" aria-label="Avaliacao agenda">
         <div class="cartao-modal-agenda">
             <button type="button" class="botao-fechar" id="fechar-modal-avaliacao" aria-label="Fechar">
                 <img src="../icons/icon-x.svg" alt="" aria-hidden="true">
             </button>
 
-            <h3 class="titulo-modal-agenda">Avaliar Atendimento</h3>
+            <h2 class="titulo-modal-agenda">Avaliar Atendimento</h2>
             <p class="subtitulo-modal-agenda" id="subtitulo-modal-avaliacao">Como foi sua experiência na barbearia?</p>
 
             <form class="formulario-modal-agenda" id="formulario-avaliacao-agenda">

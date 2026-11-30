@@ -42,16 +42,16 @@
     </div>
 </header>
 
-<!-- POPUP DE LOGIN E RECUPERAÇÃO DE SENHA -->
+<!-- Popup de login e recuperação de senha -->
 <dialog class="modal-autenticacao" id="modal-autenticacao" aria-label="Entrar ou recuperar senha">
     <div class="cartao-modal">
 
-        <!-- BOTÃO FECHAR: X -->
+        <!-- Botão fechar: x -->
         <button type="button" class="botao-fechar" id="botao-fechar-modal" aria-label="Fechar">
             <img src="../icons/icon-x.svg" alt="" aria-hidden="true">
         </button>
 
-        <!-- ALTERNADOR ENTRAR (ATIVO) / IR PARA PÁGINA DE CADASTRO -->
+        <!-- Alternador entrar (ativo) / ir para página de cadastro -->
         <div class="abas-alternancia" role="navigation" aria-label="Modo de autenticação">
             <button type="button" class="botao-aba ativo" id="aba-entrar" aria-current="true">
                 Entrar
@@ -61,7 +61,7 @@
             </a>
         </div>
 
-        <!-- FORMULÁRIO DE ENTRADA -->
+        <!-- Formulário de entrada -->
         <form class="formulario-autenticacao" id="formulario-entrar" novalidate>
             <p class="mensagem-modal" id="mensagem-login" role="status" aria-live="polite" hidden></p>
 
@@ -72,7 +72,7 @@
 
             <div class="grupo-formulario">
                 <label for="entrar-senha">Senha</label>
-                <input type="password" id="entrar-senha" name="senha" placeholder="Ex: Digite sua senha" required autocomplete="current-password">
+                <input type="password" id="entrar-senha" name="senha" placeholder="Ex: Digite sua senha" required autocomplete="current-password" minlength="8">
                 <button type="button" class="link-esqueci-senha" id="botao-esqueci-senha">esqueci a senha</button>
             </div>
 
@@ -91,9 +91,9 @@
             </div>
         </form>
 
-        <!-- FORMULÁRIO DE RECUPERAÇÃO DE SENHA (OCULTO POR PADRÃO) -->
+        <!-- Formulário de recuperação de senha (oculto por padrão) -->
         <form class="formulario-autenticacao" id="formulario-recuperar-senha" hidden novalidate>
-            <h3 class="titulo-recuperar-senha">Recuperar Senha</h3>
+            <h2 class="titulo-recuperar-senha">Recuperar Senha</h2>
             <p class="descricao-recuperar-senha">Informe o e-mail cadastrado. Nesta versão, o código aparece aqui para você testar a redefinição.</p>
             <p class="mensagem-modal" id="mensagem-recuperacao" role="status" aria-live="polite" hidden></p>
 
@@ -114,7 +114,7 @@
                 </div>
                 <div class="grupo-formulario">
                     <label for="recuperar-confirmar-senha">Confirmar nova senha</label>
-                    <input type="password" id="recuperar-confirmar-senha" minlength="8" autocomplete="new-password" required>
+                    <input type="password" id="recuperar-confirmar-senha" minlength="8" autocomplete="new-password" required data-confirmar-com="recuperar-nova-senha">
                 </div>
             </fieldset>
             <button type="submit" class="botao botao-primario botao-enviar">Gerar código de teste</button>

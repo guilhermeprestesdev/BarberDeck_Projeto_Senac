@@ -1,3 +1,4 @@
+# Confere referências e cuidados básicos do HTML/CSS sem precisar abrir um navegador.
 """Confere referências locais e acessibilidade básica sem instalar dependências."""
 from html.parser import HTMLParser
 from pathlib import Path
@@ -8,6 +9,7 @@ RAIZ = Path(__file__).resolve().parents[1] / 'siteBarberDeck' / 'src'
 ERROS = []
 
 
+# Reúne tags, IDs, rótulos e campos para conferir as relações entre eles.
 class Documento(HTMLParser):
     def __init__(self, arquivo):
         super().__init__()
@@ -40,6 +42,7 @@ class Documento(HTMLParser):
             self.rotulos_abertos -= 1
 
 
+# Carrega todas as páginas, incluindo os fragmentos de cabeçalho e rodapé.
 documentos = {arquivo.resolve(): Documento(arquivo) for arquivo in (RAIZ / 'html').glob('*.html')}
 for arquivo, documento in documentos.items():
     fragmento = arquivo.stem in {'header', 'footer'}
@@ -57,7 +60,10 @@ for arquivo, documento in documentos.items():
         if '<cabecalho-barberdeck>' not in texto or '<rodape-barberdeck>' not in texto:
             ERROS.append(f'{arquivo.name}: cabeçalho ou rodapé ausente')
         scripts = [a['src'] for t, a in documento.elementos if t == 'script' and 'src' in a]
-        if scripts[:2] != ['../js/dados.js', '../js/componentes.js']:
+        # Dados e componentes vêm antes da página. Bibliotecas externas podem aparecer entre eles.
+        esperados = ['../js/dados.js', '../js/componentes.js', f'../js/{arquivo.stem}.js']
+        posicoes = [scripts.index(script) for script in esperados if script in scripts]
+        if len(posicoes) != len(esperados) or posicoes != sorted(posicoes):
             ERROS.append(f'{arquivo.name}: ordem dos scripts compartilhados incorreta')
     for campo in documento.campos_sem_rotulo:
         if campo not in documento.rotulos:
@@ -81,6 +87,7 @@ for arquivo, documento in documentos.items():
             elif url.fragment and destino.suffix == '.html' and url.fragment not in documentos[destino].ids:
                 ERROS.append(f'{arquivo.name}: âncora inexistente: {referencia}')
 
+# Confere variáveis, recursos locais e os tamanhos de adaptação combinados.
 css = '\n'.join(arquivo.read_text(encoding='utf-8') for arquivo in (RAIZ / 'css').glob('*.css'))
 declaradas = set(re.findall(r'(--[\w-]+)\s*:', css))
 usadas = set(re.findall(r'var\((--[\w-]+)', css))

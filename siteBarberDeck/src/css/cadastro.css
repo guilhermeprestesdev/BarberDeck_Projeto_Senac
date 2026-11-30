@@ -1,3 +1,4 @@
+/* Organiza o cartão de cadastro, as abas e os passos do formulário. */
 .pagina-cadastro {
     max-width: 1280px;
     margin: 0 auto;
@@ -18,9 +19,7 @@
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(245, 158, 11, 0.14);
 }
 
-/* ==========================================================================
-   1. SELETOR DE PERFIL (CLIENTE / BARBEARIA)
-   ========================================================================== */
+/* Seletor de perfil (cliente / barbearia) */
 .seletor-perfil {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -86,9 +85,7 @@
     line-height: 1.3;
 }
 
-/* ==========================================================================
-   2. INDICADOR DE PASSOS DO CADASTRO (STEPPER COMPACTO)
-   ========================================================================== */
+/* Indicador de passos do cadastro (stepper compacto) */
 .navegacao-passos-cadastro {
     margin: 0 auto 1.85rem;
     display: flex;
@@ -168,9 +165,7 @@
     background-color: var(--destaque-principal);
 }
 
-/* ==========================================================================
-   3. ETAPAS DO FORMULÁRIO E CAMPOS
-   ========================================================================== */
+/* Etapas do formulário e campos */
 .formulario-cadastro {
     display: flex;
     flex-direction: column;
@@ -210,9 +205,7 @@
     max-width: 260px;
 }
 
-/* ==========================================================================
-   4. RESPONSIVIDADE
-   ========================================================================== */
+/* Responsividade */
 @media (max-width: 768px) {
     .pagina-cadastro {
         padding: 0.75rem 0.85rem 1.5rem;
@@ -303,4 +296,11 @@
         font-size: 0.85rem;
         max-width: 100%;
     }
+}
+
+/* O título identifica a página sem depender das legendas dos passos. */
+.titulo-pagina-cadastro {
+    font-size: 1.5rem;
+    text-align: center;
+    color: var(--texto-principal);
 }
