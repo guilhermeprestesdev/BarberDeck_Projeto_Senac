@@ -52,3 +52,28 @@
 Tente utilizar CSS nesting para reduzir o código. Também é bastante válido reduzir usando classes para componentes com estilo comum ao invés de ID.
 
 - Identificar componentes e códigos CSS que podem ser reusados, já que ficou bastante longo (por exemplo, css de botao há muito estilo separado para cada botão existente, se você pesquisar por `botao` verá que há uma quantidade enorme de css apenas para botões). Alguns casos o CSS nesting pode ajudar a reduzir código. Também, padronizar um ou dois estilos de botão para o site ajuda a definir com clareza os estilos possíveis, e ajuda na manutenção.
+
+
+
+# JAVASCRIPT
+
+### PONTOS POSITIVOS
+
+- Uso de nullish coalescing e optional chaining, assim como ternário
+- Bom uso de .map, .reduce e similares
+- Formatação de datas e números
+- Usou storage
+- Bom reuso de funções
+- Ótimo ter usado validações nos campos
+- Uso de libs para gráficos
+- Uso de promises
+
+### SUGESTÕES DE MELHORIAS
+
+- Procura usar um mesmo padrão para tudo, ou validação do navegador ou jQuery
+
+- Existem validações repetidas, por exemplo na validação de senha
+
+- O arquivo dados.js está bem grande e fazendo diversas funções, poderia ser separado em mais arquivos cada um com sua função mais específica.
+
+- Poderia usar cookies para guardar tokens e senhas ao invés do localStorage
