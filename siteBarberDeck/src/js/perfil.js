@@ -47,7 +47,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Salva apenas os campos do perfil que está visível.
     formulario.addEventListener('submit', evento => {
         evento.preventDefault();
-        if (!formulario.reportValidity()) return;
         try {
             const alteracoes = {};
             for (const campo of campos) {
@@ -85,7 +84,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     // A senha atual deve conferir antes de aceitar a nova senha.
     formularioSenha.addEventListener('submit', evento => {
         evento.preventDefault();
-        if (!formularioSenha.reportValidity()) return;
         try {
             dados.alterarSenha(document.getElementById(`${tipo}-senha-atual`).value, document.getElementById(`${tipo}-nova-senha`).value, document.getElementById(`${tipo}-confirmar-nova-senha`).value);
             formularioSenha.reset();

@@ -319,7 +319,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     for (const [tipo, formulario] of [['servico', formularioServico], ['barbeiro', formularioBarbeiro]]) {
         formulario.addEventListener('submit', evento => {
             evento.preventDefault();
-            if (!formulario.reportValidity()) return;
             try {
                 const entrada = { nome: document.getElementById(`campo-nome-${tipo}`).value };
                 if (tipo === 'servico') {

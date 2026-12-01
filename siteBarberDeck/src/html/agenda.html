@@ -11,8 +11,13 @@
     <!-- A fonte não bloqueia a abertura da página. -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" media="print" data-fonte-inter>
     <!-- Os dados ficam prontos antes dos componentes e da página. -->
+    <script src="../js/utilitarios.js" defer></script>
+    <script src="../js/validacoes.js" defer></script>
     <script src="../js/dados.js" defer></script>
-    <script src="https://code.jquery.com/jquery-4.0.0.min.js" async data-biblioteca="jquery"></script>
+    <script src="../js/contas.js" defer></script>
+    <script src="../js/agendamentos.js" defer></script>
+    <script src="../js/catalogo.js" defer></script>
+    <script src="../js/relatorios.js" defer></script>
     <script src="../js/componentes.js" defer></script>
     <script src="../js/agenda.js" defer></script>
     <link rel="stylesheet" href="../css/style.css">
@@ -97,7 +102,7 @@
             <p class="subtitulo-modal-agenda" id="subtitulo-modal-agenda">Altere a data, o horário ou os serviços selecionados</p>
 
             <!-- O HTML valida tipos e limites; o JS confere as regras do sistema. -->
-            <form class="formulario-modal-agenda" id="formulario-modal-agenda">
+            <form class="formulario-modal-agenda" id="formulario-modal-agenda" novalidate>
                 <div class="linha-formulario">
                     <div class="grupo-formulario">
                         <label for="editar-data">Nova Data</label>
@@ -134,7 +139,7 @@
             <h2 class="titulo-modal-agenda">Novo Agendamento (Balcão / Telefone)</h2>
             <p class="subtitulo-modal-agenda">Encaixe rapidamente um cliente presencial ou por WhatsApp</p>
 
-            <form class="formulario-modal-agenda" id="formulario-agendamento-manual">
+            <form class="formulario-modal-agenda" id="formulario-agendamento-manual" novalidate>
                 <div class="grupo-formulario">
                     <label for="balcao-nome-cliente">Nome do Cliente</label>
                     <input type="text" id="balcao-nome-cliente" placeholder="Ex: Marcos Vinícius" required>
@@ -185,7 +190,7 @@
             <h2 class="titulo-modal-agenda">Bloquear Horário na Agenda</h2>
             <p class="subtitulo-modal-agenda">Reserve um intervalo para almoço, folga ou compromisso externo</p>
 
-            <form class="formulario-modal-agenda" id="formulario-bloqueio-agenda">
+            <form class="formulario-modal-agenda" id="formulario-bloqueio-agenda" novalidate>
                 <div class="grupo-formulario">
                     <label for="bloqueio-data">Data do bloqueio</label>
                     <input type="date" id="bloqueio-data" required>
@@ -229,7 +234,7 @@
             <h2 class="titulo-modal-agenda">Avaliar Atendimento</h2>
             <p class="subtitulo-modal-agenda" id="subtitulo-modal-avaliacao">Como foi sua experiência na barbearia?</p>
 
-            <form class="formulario-modal-agenda" id="formulario-avaliacao-agenda">
+            <form class="formulario-modal-agenda" id="formulario-avaliacao-agenda" novalidate>
                 <fieldset class="grupo-formulario grupo-opcoes">
                     <legend>Sua Nota (1 a 5 estrelas)</legend>
                     <div class="seletor-estrelas-avaliacao" id="seletor-estrelas">

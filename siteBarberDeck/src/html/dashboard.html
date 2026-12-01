@@ -11,8 +11,13 @@
     <!-- A fonte não bloqueia a abertura da página. -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" media="print" data-fonte-inter>
     <!-- Os dados ficam prontos antes dos componentes e da página. -->
+    <script src="../js/utilitarios.js" defer></script>
+    <script src="../js/validacoes.js" defer></script>
     <script src="../js/dados.js" defer></script>
-    <script src="https://code.jquery.com/jquery-4.0.0.min.js" async data-biblioteca="jquery"></script>
+    <script src="../js/contas.js" defer></script>
+    <script src="../js/agendamentos.js" defer></script>
+    <script src="../js/catalogo.js" defer></script>
+    <script src="../js/relatorios.js" defer></script>
     <script src="../js/componentes.js" defer></script>
     <!-- A biblioteca desenha o gráfico com os dados já salvos. -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" async data-biblioteca="chart"></script>
@@ -306,7 +311,7 @@
             <h3 class="titulo-modal-painel" id="titulo-modal-barbeiro">Editar Barbeiro</h3>
             <p class="subtitulo-modal-painel">Configure os dados, a foto e os serviços realizados pelo profissional</p>
 
-            <form class="formulario-modal-painel" id="formulario-modal-barbeiro">
+            <form class="formulario-modal-painel" id="formulario-modal-barbeiro" novalidate>
                 <div class="bloco-foto-modal-barbeiro">
                     <figure class="previa-retrato-modal">
                         <img src="../images/imagem-topo-barber.jpg" alt="Computadores e celular exibindo um painel de agendamentos em uma barbearia." id="previa-foto-modal-barbeiro">
@@ -353,7 +358,7 @@
             <h3 class="titulo-modal-painel" id="titulo-modal-servico">Editar Serviço</h3>
             <p class="subtitulo-modal-painel">Configure nome, descrição, categoria, duração em minutos e valor</p>
 
-            <form class="formulario-modal-painel" id="formulario-modal-servico">
+            <form class="formulario-modal-painel" id="formulario-modal-servico" novalidate>
                 <div class="grupo-formulario">
                     <label for="campo-nome-servico">Nome do Serviço</label>
                     <input type="text" id="campo-nome-servico" name="nome_servico" placeholder="Ex: Corte Degradê" required>

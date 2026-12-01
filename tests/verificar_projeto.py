@@ -61,7 +61,7 @@ for arquivo, documento in documentos.items():
             ERROS.append(f'{arquivo.name}: cabeçalho ou rodapé ausente')
         scripts = [a['src'] for t, a in documento.elementos if t == 'script' and 'src' in a]
         # Dados e componentes vêm antes da página. Bibliotecas externas podem aparecer entre eles.
-        esperados = ['../js/dados.js', '../js/componentes.js', f'../js/{arquivo.stem}.js']
+        esperados = ['../js/utilitarios.js', '../js/validacoes.js', '../js/dados.js', '../js/contas.js', '../js/agendamentos.js', '../js/catalogo.js', '../js/relatorios.js', '../js/componentes.js'] + [f'../js/{arquivo.stem}.js']
         posicoes = [scripts.index(script) for script in esperados if script in scripts]
         if len(posicoes) != len(esperados) or posicoes != sorted(posicoes):
             ERROS.append(f'{arquivo.name}: ordem dos scripts compartilhados incorreta')

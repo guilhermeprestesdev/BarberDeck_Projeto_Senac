@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const codigo = fs.readFileSync(path.resolve(__dirname, '../siteBarberDeck/src/js/dados.js'), 'utf8');
+const arquivos = ["utilitarios.js", "validacoes.js", "dados.js", "contas.js", "agendamentos.js", "catalogo.js", "relatorios.js"];
+const codigo = arquivos.map(arquivo => fs.readFileSync(path.resolve(__dirname, '../siteBarberDeck/src/js', arquivo), 'utf8')).join('\n');
 const exemplo = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../siteBarberDeck/src/dados/banco.json'), 'utf8'));
 
 // Simula localStorage e fetch para executar a mesma camada de dados usada no site.
@@ -40,6 +41,39 @@ function reserva(dados, extra = {}) {
     return entrada;
 }
 const novaConta = { nome: 'Cliente novo', email: 'novo@exemplo.com', senha: 'nova12345', whatsapp: '54999887766', cidade: 'Erechim' };
+
+test('cadastro usa a regra compartilhada de tamanho e confirmação da senha', async () => {
+    const { dados } = await iniciar();
+    assert.throws(() => dados.cadastrarConta('cliente', { ...novaConta, senha: 'curta' }), /mínimo 8/);
+    assert.throws(() => dados.cadastrarConta('cliente', { ...novaConta, confirmarSenha: 'diferente' }), /não conferem/);
+    assert.equal(dados.obterEstado().clientes.length, 2);
+    assert.equal(dados.obterSessao().tipo, 'visitante');
+    dados.cadastrarConta('cliente', { ...novaConta, confirmarSenha: novaConta.senha });
+    assert.equal(dados.obterClienteAtual().email, novaConta.email);
+});
+
+test('troca de senha rejeita tamanho ou confirmação inválida sem alterar a senha atual', async () => {
+    const { dados } = await iniciar();
+    cliente(dados);
+    assert.throws(() => dados.alterarSenha('12345678', 'curta', 'curta'), /mínimo 8/);
+    assert.throws(() => dados.alterarSenha('12345678', 'nova12345', 'outra12345'), /não conferem/);
+    assert.equal(dados.obterClienteAtual().senha, '12345678');
+    dados.alterarSenha('12345678', 'nova12345', 'nova12345');
+    assert.equal(dados.obterClienteAtual().senha, 'nova12345');
+});
+
+test('recuperação mantém o código disponível quando a nova senha é inválida', async () => {
+    const { dados } = await iniciar();
+    const email = 'joao.silva@email.com';
+    const codigo = dados.solicitarRecuperacao(email);
+    assert.throws(() => dados.redefinirSenha(email, codigo, 'curta', 'curta'), /mínimo 8/);
+    assert.throws(() => dados.redefinirSenha(email, codigo, 'nova12345', 'outra12345'), /não conferem/);
+    assert.equal(dados.obterEstado().recuperacoes.length, 1);
+    dados.redefinirSenha(email, codigo, 'nova12345', 'nova12345');
+    assert.equal(dados.obterEstado().recuperacoes.length, 0);
+    dados.entrar(email, 'nova12345');
+    assert.equal(dados.obterClienteAtual().id, 1);
+});
 
 // Fixa o dia para conferir os exemplos do painel inclusive na virada do mês e do ano.
 function relogioEm(instante) {

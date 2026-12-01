@@ -67,32 +67,6 @@ window.InterfaceBarberDeck = {
         return nome ? `Imagem do perfil de ${nome}` : 'Imagem da barbearia';
     },
 
-    // Mostra o problema perto do campo, sem interromper a digitação com um popup.
-    validarCampo(campo) {
-        if (!campo.id || !campo.willValidate) return true;
-        campo.setCustomValidity('');
-        const outraSenha = document.getElementById(campo.dataset.confirmarCom);
-        if (outraSenha && campo.value && campo.value !== outraSenha.value) {
-            campo.setCustomValidity('As senhas digitadas não conferem.');
-        }
-        const valido = campo.checkValidity();
-        campo.setAttribute('aria-invalid', String(!valido));
-        let aviso = document.getElementById(`aviso-${campo.id}`);
-        if (!aviso) {
-            aviso = document.createElement('small');
-            aviso.id = `aviso-${campo.id}`;
-            aviso.className = 'aviso-campo';
-            aviso.setAttribute('aria-live', 'polite');
-            campo.insertAdjacentElement('afterend', aviso);
-            const descricoes = (campo.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
-            descricoes.push(aviso.id);
-            campo.setAttribute('aria-describedby', descricoes.join(' '));
-        }
-        aviso.textContent = valido ? '' : campo.validationMessage;
-        aviso.hidden = valido;
-        return valido;
-    },
-
     // A lista sugere cidades já cadastradas, mas não limita o que pode ser digitado.
     preencherCidades() {
         const lista = document.getElementById('sugestoes-cidades');
@@ -104,25 +78,8 @@ window.InterfaceBarberDeck = {
     }
 };
 
-// O jQuery acompanha a saída do campo. A validação continua sendo a do navegador.
+// As sugestões ficam prontas assim que o banco é carregado.
 document.addEventListener('DOMContentLoaded', () => {
-    const campos = 'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]), textarea, select';
-    const aoSair = campo => {
-        campo.dataset.validado = 'true';
-        window.InterfaceBarberDeck.validarCampo(campo);
-    };
-    let usaJQuery = false;
-    // Até a biblioteca chegar, o navegador já consegue cuidar do mesmo evento.
-    document.addEventListener('blur', evento => {
-        if (!usaJQuery && evento.target.matches(campos)) aoSair(evento.target);
-    }, true);
-    function ligarJQuery() {
-        if (!window.jQuery || usaJQuery) return;
-        window.jQuery(document).on('blur', campos, function () { aoSair(this); });
-        usaJQuery = true;
-    }
-    document.querySelector('[data-biblioteca="jquery"]').addEventListener('load', ligarJQuery);
-    ligarJQuery();
     window.DadosBarberDeck.pronto.then(pronto => {
         if (pronto) window.InterfaceBarberDeck.preencherCidades();
     });
@@ -130,7 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 document.addEventListener('input', (evento) => {
     const campo = evento.target;
-    if ('setCustomValidity' in campo) campo.setCustomValidity('');
     const mascaras = {
         telefone: 'aplicarMascaraTelefone',
         cnpj: 'aplicarMascaraCNPJ',
@@ -138,24 +94,10 @@ document.addEventListener('input', (evento) => {
     };
     const metodo = mascaras[campo.dataset.mascara];
     if (metodo) campo.value = window.DadosBarberDeck[metodo](campo.value);
-    if (campo.dataset.validado) window.InterfaceBarberDeck.validarCampo(campo);
-    // Se a senha mudou, a confirmação já preenchida precisa ser conferida de novo.
-    document.querySelectorAll('[data-confirmar-com]').forEach(confirmar => {
-        if (confirmar.dataset.confirmarCom === campo.id && confirmar.dataset.validado) {
-            window.InterfaceBarberDeck.validarCampo(confirmar);
-        }
-    });
 });
 
-// Ao limpar ou reabrir um formulário, também limpa as mensagens da tentativa anterior.
-document.addEventListener('reset', evento => {
-    evento.target.querySelectorAll('[data-validado]').forEach(campo => {
-        delete campo.dataset.validado;
-        campo.removeAttribute('aria-invalid');
-        campo.setCustomValidity('');
-    });
-    evento.target.querySelectorAll('.aviso-campo').forEach(aviso => aviso.hidden = true);
-});
+// Todos os formulários usam a mesma validação nativa.
+window.ValidacaoBarberDeck.iniciar();
 
 document.addEventListener('click', (evento) => {
     const botao = evento.target.closest('.botao-fechar, .botao-cancelar-modal');
@@ -295,7 +237,6 @@ class CabecalhoBarberDeck extends ComponenteBarberDeck {
 
         formularioRecuperar.addEventListener('submit', evento => {
             evento.preventDefault();
-            if (!formularioRecuperar.reportValidity()) return;
             try {
                 if (camposRecuperacao.disabled) {
                     const codigo = dados.solicitarRecuperacao(emailRecuperacao.value);
@@ -315,7 +256,6 @@ class CabecalhoBarberDeck extends ComponenteBarberDeck {
 
         formularioEntrar.addEventListener('submit', evento => {
             evento.preventDefault();
-            if (!formularioEntrar.reportValidity()) return;
             try {
                 const sessao = dados.entrar(this.querySelector('#entrar-email').value, this.querySelector('#entrar-senha').value);
                 modal.close();

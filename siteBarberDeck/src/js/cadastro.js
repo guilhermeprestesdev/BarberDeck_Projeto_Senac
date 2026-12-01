@@ -46,26 +46,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
-    // Confere apenas os campos do passo atual antes de avançar.
-    function validarEtapa(perfil) {
-        for (const campo of perfil.etapas[perfil.passo].querySelectorAll('input[required]')) {
-            campo.setCustomValidity('');
-            if (!campo.reportValidity()) return false;
-        }
-        if (perfil.passo !== perfil.etapas.length - 1) return true;
-        const senha = document.getElementById(`${perfilAtual}-senha`);
-        const confirmar = document.getElementById(`${perfilAtual}-confirmar-senha`);
-        if (senha.value.length < 8) {
-            senha.setCustomValidity('A senha deve ter no mínimo 8 caracteres.');
-            return senha.reportValidity();
-        }
-        if (senha.value !== confirmar.value) {
-            confirmar.setCustomValidity('As senhas digitadas não conferem.');
-            return confirmar.reportValidity();
-        }
-        return true;
-    }
-
     // Lê os campos do perfil escolhido e pede à camada de dados para salvar.
     function criarConta() {
         const campos = perfilAtual === 'cliente'
@@ -76,6 +56,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         for (const campo of campos) {
             entrada[campo] = document.getElementById(`${perfilAtual}-${campo}`).value;
         }
+        entrada.confirmarSenha = document.getElementById(`${perfilAtual}-confirmar-senha`).value;
         entrada.plano = parametros.get('plano') || 'inicial';
         try {
             window.DadosBarberDeck.cadastrarConta(perfilAtual, entrada);
@@ -99,7 +80,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
         perfil.formulario.addEventListener('submit', (evento) => {
             evento.preventDefault();
-            if (!validarEtapa(perfil)) return;
             if (perfil.passo === perfil.etapas.length - 1) criarConta();
             else {
                 perfil.passo += 1;
