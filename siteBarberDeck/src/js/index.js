@@ -1,4 +1,7 @@
 // Busca de barbearias e preenchimento dos cartões da página inicial.
+/* Recebe: evento de DOMContentLoaded, sem usar seu parâmetro.
+ * Faz: Prepara a pesquisa e monta os cartões de barbearias.
+ * Retorna: Promise sem valor. */
 document.addEventListener('DOMContentLoaded', async () => {
     if (!await window.DadosBarberDeck.pronto) return;
     const formulario = document.getElementById('form-busca-barbearias');
@@ -11,9 +14,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     const modelo = document.getElementById('modelo-cartao-barbearia');
 
     // A busca ignora espaços extras, maiúsculas e acentos.
+    /* Recebe: texto opcional.
+     * Faz: Remove espaços nas pontas, maiúsculas e acentos para facilitar a busca.
+     * Retorna: string normalizada. */
     const normalizar = (texto = '') => texto.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
     // Clona o modelo HTML e preenche uma barbearia por vez.
+    /* Recebe: objeto de uma barbearia.
+     * Faz: Clona o modelo HTML e preenche textos, foto, nota e link.
+     * Retorna: elemento HTML do cartão. */
     function criarCartao(barbearia) {
         const cartao = modelo.content.firstElementChild.cloneNode(true);
         cartao.dataset.barbeariaId = barbearia.id;
@@ -32,6 +41,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // Filtra as barbearias pelo texto digitado e atualiza os resultados.
+    /* Recebe: nenhum argumento.
+     * Faz: Lê os filtros e atualiza os cartões e a quantidade de resultados.
+     * Retorna: nenhum valor; atualiza o conteúdo da página. */
     function renderizarVitrine() {
         const todas = window.DadosBarberDeck.obterEstado().barbearias;
         const nome = normalizar(campoNome.value);
@@ -40,12 +52,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         aviso.hidden = !temFiltro;
         document.getElementById('barbearias-novas').hidden = temFiltro;
         document.getElementById('divisor-barbearias-novas').hidden = temFiltro;
-        const filtradas = temFiltro ? todas.filter((barbearia) =>
+        const filtradas = temFiltro ? todas.filter(/* Recebe: objeto de uma barbearia.
+         * Faz: Compara nome e localização com os termos normalizados da pesquisa.
+         * Retorna: true quando a condição é atendida; false nos demais casos. */ (barbearia) =>
             (!nome || normalizar(`${barbearia.nome} ${barbearia.descricao}`).includes(nome)) &&
             (!cidade || normalizar(`${barbearia.cidade} ${barbearia.bairro}`).includes(cidade))
-        ) : todas.filter(barbearia => barbearia.destaque || !barbearia.nova).slice(0, 3);
+        ) : todas.filter(/* Recebe: objeto de uma barbearia.
+         * Faz: Confere se a barbearia deve aparecer nesta parte da vitrine.
+         * Retorna: true quando a condição é atendida; false nos demais casos. */ barbearia => barbearia.destaque || !barbearia.nova).slice(0, 3);
         destaque.replaceChildren(...filtradas.map(criarCartao));
-        novas.replaceChildren(...todas.filter(barbearia => barbearia.nova).slice(-3).reverse().map(criarCartao));
+        novas.replaceChildren(...todas.filter(/* Recebe: objeto de uma barbearia.
+         * Faz: Confere se a barbearia deve aparecer nesta parte da vitrine.
+         * Retorna: true quando a condição é atendida; false nos demais casos. */ barbearia => barbearia.nova).slice(-3).reverse().map(criarCartao));
         resultado.textContent = `Encontradas ${filtradas.length} barbearia(s) para sua pesquisa.`;
         if (filtradas.length === 0) {
             const vazio = document.createElement('div');
@@ -57,12 +75,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // Apaga os filtros e volta a mostrar a vitrine inicial.
+    /* Recebe: nenhum argumento.
+     * Faz: Limpa os campos e refaz a vitrine sem o filtro anterior.
+     * Retorna: nenhum valor; atualiza a busca. */
     function limparBusca() {
         formulario.reset();
         renderizarVitrine();
     }
 
     // Buscar e digitar usam o mesmo filtro, sem recarregar a página.
+    /* Recebe: evento de submit.
+     * Faz: Lê os filtros e atualiza os cartões e a quantidade de resultados.
+     * Retorna: nenhum valor. */
     formulario.addEventListener('submit', (evento) => {
         evento.preventDefault();
         renderizarVitrine();

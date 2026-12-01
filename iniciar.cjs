@@ -8,6 +8,9 @@ const raiz = path.resolve(__dirname, 'siteBarberDeck');
 const porta = Number(process.env.PORT || 8000);
 const tipos = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 
+/* Recebe: pedido HTTP e objeto da resposta.
+ * Faz: Localiza o arquivo solicitado e envia o conteúdo ou um erro HTTP.
+ * Retorna: Promise sem valor; o conteúdo é enviado pela resposta HTTP. */
 const servidor = http.createServer(async (pedido, resposta) => {
     try {
         // Este servidor só entrega arquivos. Ele não cria contas ou reservas.
@@ -31,10 +34,16 @@ const servidor = http.createServer(async (pedido, resposta) => {
 });
 
 // Explica erros comuns, como outra cópia já usando a porta.
+/* Recebe: objeto do erro do servidor.
+ * Faz: Mostra a causa da falha, como porta ocupada, e define o código de saída.
+ * Retorna: nenhum valor. */
 servidor.on('error', erro => {
     console.error(erro.code === 'EADDRINUSE' ? `A porta ${porta} já está em uso. Feche a outra instância ou escolha outra porta na variável PORT.` : erro.message);
     process.exitCode = 1;
 });
+/* Recebe: nenhum argumento.
+ * Faz: Mostra o endereço do site e a instrução para encerrar o servidor.
+ * Retorna: nenhum valor. */
 servidor.listen(porta, '127.0.0.1', () => {
     console.log(`Site: http://127.0.0.1:${porta}/`);
     console.log('Pressione Ctrl+C para encerrar.');

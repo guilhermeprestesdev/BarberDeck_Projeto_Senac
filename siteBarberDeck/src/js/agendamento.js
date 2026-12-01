@@ -1,4 +1,7 @@
 // Escolha de serviços, profissional, data e horário em quatro passos.
+/* Recebe: evento de DOMContentLoaded, sem usar seu parâmetro.
+ * Faz: Prepara os passos da reserva e as escolhas de serviços, profissional e horário.
+ * Retorna: Promise sem valor. */
 document.addEventListener('DOMContentLoaded', async () => {
     if (!await window.DadosBarberDeck.pronto || !window.InterfaceBarberDeck.exigirSessao('cliente')) return;
     const dados = window.DadosBarberDeck;
@@ -66,6 +69,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // Preenche a identificação da barbearia e o caminho de navegação.
+    /* Recebe: nenhum argumento.
+     * Faz: Preenche foto, nome, avaliação, endereço e contato da barbearia escolhida.
+     * Retorna: nenhum valor; atualiza a vitrine do agendamento. */
     function preencherCabecalhoBarbearia() {
         const breadcrumbNome = document.getElementById('nome-barbearia');
         const resumoNomeBarb = document.getElementById('resumo-nome-barbearia');
@@ -101,13 +107,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // O primeiro passo usa apenas os serviços ativos da barbearia.
+    /* Recebe: nenhum argumento.
+     * Faz: Monta as opções de serviços ativos e liga a atualização do resumo.
+     * Retorna: nenhum valor; preenche a lista de serviços. */
     function renderizarServicos() {
         const estado = window.DadosBarberDeck.obterEstado();
         const servicosAtivos = dados.listarServicos(barbeariaAtual.id, true, estado);
 
         listaServicosEl.innerHTML = '<legend>Selecione um ou mais serviços</legend>';
 
-        servicosAtivos.forEach((servico, indice) => {
+        servicosAtivos.forEach(/* Recebe: objeto de um serviço; posição do item na lista.
+         * Faz: Cria os elementos e preenche a opção ou o cartão deste item.
+         * Retorna: nenhum valor. */ (servico, indice) => {
             // O primeiro e o terceiro serviços começam marcados, mas podem ser alterados.
             const marcadoInicial = (indice === 0 || indice === 2);
             const precoFormatado = window.DadosBarberDeck.formatarMoeda(servico.preco);
@@ -138,6 +149,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             listaServicosEl.appendChild(article);
         });
 
+        /* Recebe: evento de change, sem usar seu parâmetro.
+         * Faz: Atualiza o resumo, os profissionais compatíveis e os horários após mudar os serviços.
+         * Retorna: nenhum valor. */
         listaServicosEl.addEventListener('change', () => {
             if (avisoErroServicos) avisoErroServicos.hidden = true;
             atualizarResumoServicos();
@@ -147,9 +161,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // Lê as opções marcadas e converte preço e duração em números.
+    /* Recebe: nenhum argumento.
+     * Faz: Lê os checkboxes marcados e converte os totais de texto em números.
+     * Retorna: array de objetos com os serviços selecionados. */
     function obterServicosSelecionados() {
         const opcoes = Array.from(listaServicosEl.querySelectorAll('input[name="servicos"]:checked'));
-        return opcoes.map(chk => ({
+        return opcoes.map(/* Recebe: checkbox de serviço.
+         * Faz: Lê os dados da opção marcada e organiza o objeto usado no resumo.
+         * Retorna: objeto com id, nome, duracao, preco. */ chk => ({
             id: chk.value,
             nome: chk.getAttribute('data-nome'),
             duracao: Number(chk.getAttribute('data-duracao')) || 30,
@@ -158,6 +177,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // A tabela usa os mesmos serviços e totais que serão confirmados na reserva.
+    /* Recebe: nenhum argumento.
+     * Faz: Preenche a tabela e soma preço e duração dos serviços marcados.
+     * Retorna: nenhum valor; atualiza o resumo. */
     function atualizarResumoServicos() {
         const selecionados = obterServicosSelecionados();
         resumoListaServicos.replaceChildren();
@@ -181,26 +203,41 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         // reduce soma os números antes de formatar a saída para a tela.
-        const somaDuracao = selecionados.reduce((total, servico) => total + servico.duracao, 0);
-        const somaValor = selecionados.reduce((total, servico) => total + servico.preco, 0);
+        const somaDuracao = selecionados.reduce(/* Recebe: total acumulado; objeto de um serviço.
+         * Faz: Soma a duração ao total que já foi acumulado.
+         * Retorna: número com o total acumulado até este item. */ (total, servico) => total + servico.duracao, 0);
+        const somaValor = selecionados.reduce(/* Recebe: total acumulado; objeto de um serviço.
+         * Faz: Soma o preço ao total que já foi acumulado.
+         * Retorna: número com o total acumulado até este item. */ (total, servico) => total + servico.preco, 0);
         resumoDuracaoTotal.textContent = `${somaDuracao} min`;
         resumoValorTotal.textContent = dados.formatarMoeda(somaValor);
     }
 
     // O segundo passo mostra a equipe compatível com os serviços.
+    /* Recebe: nenhum argumento.
+     * Faz: Monta os profissionais compatíveis com os serviços escolhidos.
+     * Retorna: nenhum valor; atualiza as opções de profissional. */
     function renderizarBarbeiros() {
         const estado = window.DadosBarberDeck.obterEstado();
         const servicos = obterServicosSelecionados();
-        const barbeirosAtivos = dados.listarBarbeiros(barbeariaAtual.id, true, estado).filter(barbeiro =>
-            barbeiro.ativo && servicos.every(servico => !barbeiro.servicosIds || barbeiro.servicosIds.includes(servico.id))
+        const barbeirosAtivos = dados.listarBarbeiros(barbeariaAtual.id, true, estado).filter(/* Recebe: objeto de um profissional.
+         * Faz: Confere se o profissional está ativo e atende a todos os serviços escolhidos.
+         * Retorna: true quando a condição é atendida; false nos demais casos. */ barbeiro =>
+            barbeiro.ativo && servicos.every(/* Recebe: objeto de um serviço.
+             * Faz: Confere se o profissional atende ao serviço selecionado.
+             * Retorna: true quando a condição é atendida; false nos demais casos. */ servico => !barbeiro.servicosIds || barbeiro.servicosIds.includes(servico.id))
         );
         const radioAtual = listaBarbeirosEl.querySelector('input[name="barbeiro"]:checked');
-        const idSelecionadoAntes = radioAtual && barbeirosAtivos.some(barbeiro => barbeiro.id === radioAtual.value)
+        const idSelecionadoAntes = radioAtual && barbeirosAtivos.some(/* Recebe: objeto de um profissional.
+         * Faz: Confere se o profissional antes selecionado continua disponível.
+         * Retorna: true quando a condição é atendida; false nos demais casos. */ barbeiro => barbeiro.id === radioAtual.value)
             ? radioAtual.value : barbeirosAtivos[0]?.id;
 
         listaBarbeirosEl.innerHTML = '<legend>Selecione um profissional</legend>';
 
-        barbeirosAtivos.forEach((barb, indice) => {
+        barbeirosAtivos.forEach(/* Recebe: objeto de um profissional e posição na lista.
+         * Faz: Monta o cartão do profissional e preserva a seleção quando possível.
+         * Retorna: nenhum valor. */ (barb, indice) => {
             const deveMarcar = idSelecionadoAntes ? (barb.id === idSelecionadoAntes) : (indice === 0);
             const notaFormatada = Number(barb.nota ?? 0).toFixed(1);
 
@@ -230,12 +267,18 @@ document.addEventListener('DOMContentLoaded', async () => {
         atualizarResumoBarbeiro();
     }
 
+    /* Recebe: evento de change, sem usar seu parâmetro.
+     * Faz: Atualiza o resumo do profissional e consulta os horários novamente.
+     * Retorna: nenhum valor. */
     listaBarbeirosEl.addEventListener('change', () => {
         atualizarResumoBarbeiro();
         renderizarHorariosDisponiveis();
     });
 
     // Encontra o profissional marcado no formulário.
+    /* Recebe: nenhum argumento.
+     * Faz: Lê o radio marcado do profissional.
+     * Retorna: objeto com os dados do profissional ou null se não houver seleção. */
     function obterBarbeiroSelecionado() {
         const radio = listaBarbeirosEl.querySelector('input[name="barbeiro"]:checked');
         if (!radio) return null;
@@ -248,6 +291,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // Atualiza a foto e os dados do profissional no resumo.
+    /* Recebe: nenhum argumento.
+     * Faz: Mostra no resumo o nome, a foto e a especialidade selecionados.
+     * Retorna: nenhum valor; atualiza a área do profissional. */
     function atualizarResumoBarbeiro() {
         const barb = obterBarbeiroSelecionado();
         resumoFotoBarbeiro.hidden = !barb;
@@ -260,11 +306,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // O terceiro passo reúne o calendário e os horários livres.
+    /* Recebe: nenhum argumento.
+     * Faz: Usa ano, mês e dia escolhidos para formatar a data.
+     * Retorna: string de data no padrão brasileiro. */
     function obterDataFormatadaSelecionada() {
         return dados.formatarData(new Date(anoCalendario, mesCalendario, diaSelecionadoNumero));
     }
 
     // Desenha o mês e desabilita dias passados ou sem expediente.
+    /* Recebe: nenhum argumento.
+     * Faz: Desenha os dias do mês e os estados disponíveis do calendário.
+     * Retorna: nenhum valor; atualiza o calendário. */
     function renderizarCalendario() {
         if (!containerDiasMes || !mesAnoAtualEl) return;
         const estado = window.DadosBarberDeck.obterEstado();
@@ -310,9 +362,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                     btn.classList.add('selecionado');
                     encontrouDiaValido = true;
                 }
+                /* Recebe: evento de click, sem usar seu parâmetro.
+                 * Faz: Seleciona o dia e refaz as opções de horários.
+                 * Retorna: nenhum valor. */
                 btn.addEventListener('click', () => {
                     diaSelecionadoNumero = dia;
-                    containerDiasMes.querySelectorAll('.botao-dia-calendario').forEach(b => b.classList.remove('selecionado'));
+                    containerDiasMes.querySelectorAll('.botao-dia-calendario').forEach(/* Recebe: elemento do botão de um dia.
+                     * Faz: Remove a marca de seleção dos outros dias.
+                     * Retorna: nenhum valor. */ b => b.classList.remove('selecionado'));
                     btn.classList.add('selecionado');
                     renderizarHorariosDisponiveis();
                 });
@@ -334,20 +391,33 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // Pede as opções de horário à camada de dados e marca as disponíveis.
+    /* Recebe: nenhum argumento.
+     * Faz: Consulta a disponibilidade e monta os radios dos horários.
+     * Retorna: nenhum valor; atualiza as opções de hora. */
     function renderizarHorariosDisponiveis() {
         const servicos = obterServicosSelecionados();
         const barbeiro = obterBarbeiroSelecionado();
         const data = obterDataFormatadaSelecionada();
         const horarios = barbeiro ? dados.obterDisponibilidade({
             barbeariaId: barbeariaAtual.id, barbeiroId: barbeiro.id,
-            servicosIds: servicos.map(servico => servico.id), data
+            servicosIds: servicos.map(/* Recebe: objeto de um serviço.
+             * Faz: Extrai o identificador do item ou localiza o cadastro correspondente.
+             * Retorna: identificador do registro. */ servico => servico.id), data
         }) : [];
         const configuracao = dados.obterHorarios(barbeariaAtual.id)[CHAVES_DIAS_SEMANA[new Date(anoCalendario, mesCalendario, diaSelecionadoNumero).getDay()]];
         subtituloJanela.textContent = configuracao?.ativo
-            ? `Expediente: ${configuracao.inicio} às ${configuracao.fim} • Duração: ${servicos.reduce((total, servico) => total + servico.duracao, 0)} min`
+            ? `Expediente: ${configuracao.inicio} às ${configuracao.fim} • Duração: ${servicos.reduce(/* Recebe: total acumulado; objeto de um serviço.
+             * Faz: Soma a duração ao total que já foi acumulado.
+             * Retorna: número com o total acumulado até este item. */ (total, servico) => total + servico.duracao, 0)} min`
             : 'Escolha uma data de funcionamento.';
-        if (!horarios.some(item => item.disponivel && item.hora === horarioSelecionadoValor)) horarioSelecionadoValor = horarios.find(item => item.disponivel)?.hora || '';
-        listaHorariosEl.innerHTML = horarios.map(item => `
+        if (!horarios.some(/* Recebe: objeto com a hora e a disponibilidade.
+         * Faz: Confere se o horário escolhido continua livre.
+         * Retorna: true quando a condição é atendida; false nos demais casos. */ item => item.disponivel && item.hora === horarioSelecionadoValor)) horarioSelecionadoValor = horarios.find(/* Recebe: objeto com a hora e a disponibilidade.
+         * Faz: Confere se esta opção de horário está livre.
+         * Retorna: true quando a condição é atendida; false nos demais casos. */ item => item.disponivel)?.hora || '';
+        listaHorariosEl.innerHTML = horarios.map(/* Recebe: objeto com a hora e a disponibilidade.
+         * Faz: Monta a opção de horário com os estados livre, ocupado e selecionado.
+         * Retorna: string com o HTML da opção de horário. */ item => `
             <label class="cartao-horario ${item.disponivel ? '' : 'ocupado'}">
                 <input type="radio" name="horario" value="${item.hora}" ${item.disponivel ? '' : 'disabled'} ${item.hora === horarioSelecionadoValor ? 'checked' : ''}>
                 <span>${item.hora}</span>
@@ -356,6 +426,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         atualizarTextoDataHora();
     }
 
+    /* Recebe: evento de change.
+     * Faz: Mostra no resumo a data e o horário selecionados.
+     * Retorna: nenhum valor. */
     listaHorariosEl.addEventListener('change', (evento) => {
         if (evento.target.matches('input[name="horario"]')) {
             horarioSelecionadoValor = evento.target.value;
@@ -364,6 +437,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     if (botaoMesAnterior) {
+        /* Recebe: evento de click, sem usar seu parâmetro.
+         * Faz: Muda o mês exibido e atualiza o calendário e os horários.
+         * Retorna: nenhum valor. */
         botaoMesAnterior.addEventListener('click', () => {
             mesCalendario -= 1;
             if (mesCalendario < 0) {
@@ -375,6 +451,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     if (botaoProximoMes) {
+        /* Recebe: evento de click, sem usar seu parâmetro.
+         * Faz: Muda o mês exibido e atualiza o calendário e os horários.
+         * Retorna: nenhum valor. */
         botaoProximoMes.addEventListener('click', () => {
             mesCalendario += 1;
             if (mesCalendario > 11) {
@@ -386,6 +465,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // Mostra a data e a hora escolhidas no resumo.
+    /* Recebe: nenhum argumento.
+     * Faz: Mostra no resumo a data e o horário selecionados.
+     * Retorna: nenhum valor; altera os textos do resumo. */
     function atualizarTextoDataHora() {
         const dataStr = obterDataFormatadaSelecionada();
         if (resumoDataHoraTexto) {
@@ -397,6 +479,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // Desabilita o avanço quando não há profissional ou horário compatível.
+    /* Recebe: nenhum argumento.
+     * Faz: Refaz o calendário e os horários após uma mudança de seleção.
+     * Retorna: nenhum valor; atualiza as escolhas disponíveis. */
     function atualizarDisponibilidade() {
         const semBarbeiro = !obterBarbeiroSelecionado();
         const semHorario = !listaHorariosEl.querySelector('input:checked:not(:disabled)');
@@ -410,6 +495,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // Avança pelos passos e só salva depois da confirmação.
+    /* Recebe: número do passo que deve aparecer.
+     * Faz: Atualiza etapas, botões, resumo e confirmação do agendamento.
+     * Retorna: nenhum valor; altera o passo visível. */
     function atualizarEtapa(novoPasso) {
         passoAtual = Math.max(1, Math.min(4, novoPasso));
         containerAgendamento.dataset.passoAtual = String(passoAtual);
@@ -428,7 +516,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         divisorDataHora.hidden = !exibirDataHora;
         resumoSecaoDataHora.hidden = !exibirDataHora;
 
-        indicadores.forEach((item, indice) => {
+        indicadores.forEach(/* Recebe: item da lista; posição do item na lista.
+         * Faz: Atualiza classes e atributos visuais do item conforme a seleção.
+         * Retorna: nenhum valor. */ (item, indice) => {
             const numeroEtapa = indice + 1;
             item.classList.toggle('ativo', numeroEtapa === passoAtual);
             if (numeroEtapa === passoAtual) item.setAttribute('aria-current', 'step');
@@ -449,6 +539,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         atualizarDisponibilidade();
     }
 
+    /* Recebe: evento de click, sem usar seu parâmetro.
+     * Faz: Confere as escolhas e solicita a criação ou edição da reserva.
+     * Retorna: nenhum valor. */
     botaoPrincipal.addEventListener('click', () => {
         const servicosEscolhidos = obterServicosSelecionados();
         if (servicosEscolhidos.length === 0) {
@@ -467,7 +560,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             dados.salvarAgendamento({
                 barbeariaId: barbeariaAtual.id,
                 barbeiroId: obterBarbeiroSelecionado()?.id,
-                servicosIds: servicosEscolhidos.map(servico => servico.id),
+                servicosIds: servicosEscolhidos.map(/* Recebe: objeto de um serviço.
+                 * Faz: Extrai o identificador do item ou localiza o cadastro correspondente.
+                 * Retorna: identificador do registro. */ servico => servico.id),
                 data: obterDataFormatadaSelecionada(),
                 hora: horarioSelecionadoValor
             });
@@ -480,6 +575,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     });
 
+    /* Recebe: evento de click, sem usar seu parâmetro.
+     * Faz: Volta ao passo anterior, reinicia o agendamento concluído ou retorna à página inicial.
+     * Retorna: nenhum valor. */
     botaoSecundario.addEventListener('click', () => {
         if (passoAtual === 1) {
             window.location.href = 'index.html';
